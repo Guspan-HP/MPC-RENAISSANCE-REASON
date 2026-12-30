@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/75c27648-2b30-49a4-be6e-e73e2d0aadac
+
 <p align="center"><img src="../docs/logo.png" width="180" alt="HP Studio logo: a cube with the letters H and P on a mixing desk"></p>
 
 # MPC Renaissance + Reason
