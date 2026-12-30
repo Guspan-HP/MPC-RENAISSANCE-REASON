@@ -120,6 +120,14 @@ PANTALLAS = {
     { "MUTE", {"SOLO 1","SOLO 2","SOLO 3","SOLO 4","MUTE 1","MUTE 2","MUTE 3","MUTE 4","SOLO 5","SOLO 6","SOLO 7","SOLO 8","MUTE 5","MUTE 6","MUTE 7","MUTE 8"}, {} },
     { "MASTER", {"RET 1","RET 2","RET 3","RET 4","LEVEL","CTRL RM","THRESH","RATIO","RET 5","RET 6","RET 7","RET 8","ATTACK","RELEASE","MAKE UP","COMP ON"}, {} },
   },
+  ["MIDI OUT"] = {
+    { "GENERAL", {"SUSTAIN","PORTA T","PORTA","AFTER","VOLUME","PAN","EXPRES","MOD"}, {} },
+    { "S5000", {"BREATH","FOOT","EXPRES","AFTER","VOLUME","PAN","MOD","SUSTAIN"}, {} },
+    { "MC-909", {"VOLUME","PAN","EXPRES","REVERB","CUTOFF","RESON","ATTACK","DECAY","BALANCE","SUSTAIN","BREATH","FOOT","RELEASE","MOD","PORTA T","PORTA"}, {} },
+    { "OP-1", {"","","","","CC 1","CC 2","CC 3","CC 4"}, {} },
+    { "CC", {"CC 80","CC 81","CC 82","CC 83","CC 12","CC 13","CC 16","CC 17","CC 91","CC 93","CC 94","CC 95","CC 18","CC 19","CC 20","CC 21"}, {} },
+    { "PADS", {}, {{"P",0}} },
+  },
   ["CHANNEL"] = {
     { "CHANNEL", {"FX ON 2","SEND 2","","","LEVEL","PAN","WIDTH","GAIN","","","","","MUTE","SOLO","FX ON 1","SEND 1"}, {} },
     { "EQ", {"LMF Q","LF GAIN","LF FREQ","LPF ON","EQ ON","HF GAIN","HF FREQ","HMF GN","LPF","HPF ON","HPF","","HMF FRQ","HMF Q","LMF GN","LMF FRQ"}, {} },
@@ -161,21 +169,25 @@ SALTOS = {[2]={"FILTER","DRUM","LEVEL"},[3]={"GLOBAL","MASTER","LEVEL","CHANNEL"
 ESCALAS = {{"CHROMATIC",{0,1,2,3,4,5,6,7,8,9,10,11}},{"MAJOR",{0,2,4,5,7,9,11}},{"MINOR",{0,2,3,5,7,8,10}},
            {"MINOR PENTA",{0,3,5,7,10}},{"BLUES",{0,3,5,6,7,10}}}
 VISIBLE = {COMPAS="BAR",PISTA="TRACK",PRECUENTA="PRECOUNT",CUANTIZAR="AUTO-QUANTIZE"}
-FIGURAS = {{"1/4",1},{"1/8",2},{"1/8T",3},{"1/16",4},{"1/16T",6},{"1/32",8}}
+FIGURAS = {{"1/4",1},{"1/8",2},{"1/8T",3},{"1/16",4},{"1/16T",6},{"1/32",8},{"1/32T",12},{"1/64",16}}
 modo = ""                  -- modo de los pads: "", MUTE, SOLO o PATRON
 rueda, escala, raiz, fino, cancion = 46, 1, 0, false, false
-repetir, figura, nr_pulsado, siguiente = false, 4, false, {}
+repetir, figura, nr_pulsado, siguiente, ultgolpe = false, 4, false, {}, {}
 tecla = {}                 -- pagina que pidio cada F al pulsarla
 PPQ = 15360                -- pulsos por negra de Reason
 ritmo = {}                 -- fase de la cancion, para clavar NOTE REPEAT al compas
 fuerza, corte = {}, {}     -- repeticion: fuerza de cada pad y momento de soltar la nota
 ventana = 0                -- veces que se ha pedido la pantalla en el PC
 tap_pulsado = false
+-- valores de partida en aparatos MIDI: Reason no sabe el del aparato y pone 0
+INICIO = {VOLUME=100, EXPRES=127, PAN=64, BALANCE=64, CUTOFF=64, RESON=64, ATTACK=64, DECAY=64, RELEASE=64}
+tocado, prog_t = {}, -10000
 visto, bancos = {}, 0         -- numero de preset conocido de cada pista, y pasos de banco pedidos a Turbo
 girado, invertidos = nil, "" -- ultimo Q-Link movido, y aviso a Turbo de los que van al reves
 msg, msg_t = nil, -10000
 
 idx = {}                   -- nombre de control -> indice
+ajena = 0                   -- notas de pads que no son de la MPC en modo normal
 padnum = {}                -- nota del pad -> 1..16
 sonando = {}               -- pad -> nota enviada al pulsar
 kn = {}                    -- estado de cada Q-Link
@@ -333,6 +345,15 @@ function etiqueta(pag, i)
   return remote.get_item_short_name(idx["Q-Link " .. i]) or ""
 end
 
+function nombre_mando(i)                             -- nombre completo; en aparatos MIDI, rotulo y controlador
+  local s = remote.get_item_name(idx["Q-Link " .. i]) or ""
+  local nom, n = ficha()
+  if nom == "MIDI OUT" then
+    local e = etiqueta(PANTALLAS[nom][n], i)
+    if e ~= s then s = e .. " (" .. s .. ")" end
+  end
+  return s
+end
 function nompatron()
   local p = valor("Patron")
   if p < 0 then return "-" end
@@ -354,6 +375,11 @@ function rotulo()                                    -- aviso, modo de los pads 
   if not pasos then
     -- los VST que cambian de preset por numero: Turbo pone el nombre
     if activo("PRESET") and (valor("PRESET") > 0 or visto[texto("Pista")]) then return "PRESET " .. (numero_preset() + 1) end
+    if activo("PROGRAMA") then
+      if sin_programa() then return "SOUND: CHOOSE IT ON THE OP-1" end
+      if valor("PROG ON") > 0 then return "PROG " .. texto("PROGRAMA") end
+      return "SOUND: SET ON THE UNIT"
+    end
     return texto("Patch")
   end
   for i = 1, 16 do if valor("Drum " .. i) > 0 then return "STEPS - DRUM " .. i end end
@@ -380,7 +406,7 @@ function cabecera(titulo)
   lleno(0, 0, w, 11); t5(3, 2, titulo, 0)
   if aviso then
     local q = "Q-Link " .. aviso
-    local s = corta(remote.get_item_name(idx[q]) or "", 26)
+    local s = corta(nombre_mando(aviso), 26)
     t5(w + 5, 2, s)
     t5(w + 5 + (string.len(s) + 1) * 6, 2, corta(lectura(q), 10))
   else
@@ -391,6 +417,7 @@ function cabecera(titulo)
   linea(0, 11, ANCHO - 1, 11)
 end
 function pestanas(d, n)
+  if repitiendo() then d, n = FIGURAS, figura end
   local base = 0; if n > 6 then base = 6 end
   n = n - base
   for i = 1, 6 do
@@ -438,6 +465,23 @@ function rejilla()
     c3(x + 20, y + 6, "DRUM " .. i, v)
   end
 end
+function rejilla_notas()
+  for i = 1, 16 do
+    local x, y, s = 1 + resto(i - 1, 4) * 43, 68 - math.floor((i - 1) / 4) * 18, nombre_pad(i)
+    if s ~= "" then
+      local v = 1
+      if nota_de(i) == ultimo then v = 0; lleno(x, y, 41, 16) else caja(x, y, 41, 16) end
+      if externo() == "RD" then c3(x + 20, y + 6, s, v) else c5(x + 20, y + 5, s, v) end
+    end
+  end
+  local e = externo()
+  if e == "RD" or e == "TD" then c5(268, 30, "HIT HARD: ACCENT") end
+  if e == "MC" or e == "OC" then c5(268, 30, "PRESS F6 FOR DRUMS") end
+  if e == "MB" then c5(268, 30, "MC-909 DRUMS") elseif e == "OB" then c5(268, 30, "OP-1 DRUMS") end
+  if e == "MB" or e == "OB" then c5(268, 46, "PRESS F6 FOR NOTES") end
+  if e == "TD" then c5(268, 46, "OVERLAP NOTES: SLIDE") end
+  c5(268, 66, "BANK " .. string.char(65 + banco))
+end
 function dibuja()
   limpia()
   local nom, n = ficha()
@@ -460,6 +504,7 @@ function dibuja()
   local tipo = pag[3][1] and pag[3][1][1]
   if tipo == "M" then mezclador()
   elseif tipo == "K" then rejilla(); mandos(pag, 178, 4, 8)
+  elseif tipo == "P" then rejilla_notas()
   elseif tipo then
     mandos(pag, 0, 4, 8)
     local quieto = remote.get_time_ms() - giro_t > 200
@@ -499,7 +544,7 @@ function fichas()
   local pag = d and (d[n] or d[1])
   local medio = mas_paginas(d, n)
   if aviso then
-    medio = corta(remote.get_item_name(idx["Q-Link " .. aviso]) or "", 26) .. " " ..
+    medio = corta(nombre_mando(aviso), 26) .. " " ..
             corta(lectura("Q-Link " .. aviso), 10)
   end
   local titulo = nom; if cancion then titulo = "SONG" elseif not d then titulo = "REASON" end
@@ -522,12 +567,20 @@ function fichas()
   local tipo = pag and pag[3][1] and pag[3][1][1]
   m[19] = ""
   if tipo == "K" then for i = 1, 16 do if valor("Drum " .. i) > 0 then m[19] = tostring(i) end end
+  elseif tipo == "P" and not cancion then            -- aparato, banco, pad activo y nombre de cada pad
+    local s, t = 0, ""
+    for i = 1, 16 do t = t .. SEP .. nombre_pad(i); if nota_de(i) == ultimo then s = i end end
+    m[19] = externo() .. SEP .. string.char(65 + banco) .. SEP .. s .. t
   elseif tipo == "M" then
     for i = 1, 8 do m[19] = m[19] .. valor("Medidor " .. i) .. SEP .. corta(texto("Nombre " .. i), 10) .. SEP end
   elseif not d then m[19] = texto("Compas") .. SEP .. texto("Pulso") .. SEP .. texto("Tempo") .. SEP .. corta(estados(), 58) end
   m[20] = ""                                         -- con repeticion activa, Turbo envia el reloj
   if repetir then m[20] = "R" end
+  if repitiendo() then m[20] = m[20] .. SEP .. figura end   -- y las pestanas ensenan las velocidades
   m[21] = tostring(ventana)
+  m[24] = tostring(ajena) .. SEP .. clave_pista() .. SEP
+  if bateria[clave_pista()] ~= nil then if bateria[clave_pista()] then m[24] = m[24] .. "1" else m[24] = m[24] .. "0" end end
+  m[24] = m[24] .. SEP .. (estilo or "")
   m[22] = invertidos
   m[23] = tostring(bancos) .. SEP
   if activo("PRESET") and (valor("PRESET") > 0 or visto[texto("Pista")]) then m[23] = m[23] .. (numero_preset() + 1) end
@@ -546,7 +599,7 @@ function turbo(out, bytes, maximo)
   if sucio then mdatos = fichas(); sucio = false; pendiente = true end
   if pendiente then
     pendiente = false
-    for n = 1, 23 do
+    for n = 1, 24 do
       if menv[n] ~= mdatos[n] then
         if bytes >= math.max(maximo or 0, MINIMO) then pendiente = true; return out end
         local ev = mensaje(n, mdatos[n])
@@ -556,7 +609,7 @@ function turbo(out, bytes, maximo)
     end
     if confirma then table.insert(out, mensaje(0, "")); confirma = false end
   elseif mdatos and ahora - turno_t > 150 then         -- repaso: por si Turbo arranca despues
-    turno_t = ahora; turno = resto(turno, 23) + 1
+    turno_t = ahora; turno = resto(turno, 24) + 1
     table.insert(out, mensaje(turno, mdatos[turno])); table.insert(out, mensaje(0, ""))
     if turno == 21 then ledsenv = {} end
   end
@@ -565,8 +618,100 @@ end
 
 -- ------------------------------------------------------------ luces
 function nombre_modo() if modo == "MUTE" then return "Mute " end return "Solo " end
+ESTILOS = {"COLOURS", "WAVE", "FORCE", "PLAIN"}    -- SHIFT + PAD BANK A-D
+estilo, tintes, tocado_t, tocado_v, barrido_t, pista_luz = nil, nil, {}, {}, -10000, nil
+ROJO, NARANJA, AMBAR, LIMA, VERDE = {7, 0}, {7, 2}, {7, 6}, {3, 7}, {0, 7}
+TINTE_RD9 = {BASS=ROJO, RIM=NARANJA, SNARE=NARANJA, CLAP=NARANJA, ["CH HAT"]=VERDE, ["OP HAT"]=VERDE,
+             ["LO TOM"]=AMBAR, ["MID TOM"]=AMBAR, ["HI TOM"]=AMBAR, CRASH=LIMA, RIDE=LIMA}
+FILAS = {ROJO, NARANJA, AMBAR, VERDE}
+function color_led(t, nivel)                         -- tono y brillo (0 a 1) -> valor del LED
+  local r, g = math.floor(t[1] * nivel + 0.5), math.floor(t[2] * nivel + 0.5)
+  if nivel > 0 then
+    if t[1] > 0 and r < 1 then r = 1 end
+    if t[2] > 0 and g < 1 then g = 1 end
+  end
+  return math.min(7, r) * 8 + math.min(7, g)
+end
+function calcula_tintes()                            -- tono de cada pad segun lo que toca; false = no suena
+  tintes = {}
+  local e, tambor = externo(), activo("Drum 1")
+  local fila = tambor or es_bateria()
+  for i = 1, 16 do
+    if e == "RD" and banco == 0 then tintes[i] = TINTE_RD9[RD9[nota_de(i)] or ""] or false
+    elseif fila then tintes[i] = FILAS[math.floor((i - 1) / 4) + 1]
+      if e == "OB" and nombre_pad(i) == "" then tintes[i] = false end
+      if tambor and banco == 0 and not activo("Drum " .. i) then tintes[i] = false end
+    else
+      local n = nota_de(i)
+      local d = resto(n - raiz, 12)
+      if d == 0 then tintes[i] = VERDE                 -- tonica
+      elseif escala == 1 and (d == 1 or d == 3 or d == 6 or d == 8 or d == 10) then tintes[i] = ROJO   -- teclas negras
+      else tintes[i] = AMBAR end
+    end
+  end
+end
+CALOR = {{0, 1}, {1, 5}, {6, 6}, {7, 3}, {7, 0}}    -- de suave a fuerte
+function calor(e)                                    -- intensidad (0 a 1) -> verde suave, ambar, naranja, rojo
+  if e <= 0 then return 0 end
+  local p = math.min(0.999, e) * 4
+  local a = math.floor(p)
+  local u, w, q = CALOR[a + 1], CALOR[a + 2], p - a
+  return math.floor(u[1] + (w[1] - u[1]) * q + 0.5) * 8 + math.floor(u[2] + (w[2] - u[2]) * q + 0.5)
+end
+function luz_pad(i, ahora)
+  local x, y = resto(i - 1, 4), math.floor((i - 1) / 4)
+  if ahora - barrido_t < 420 then                    -- cambio de pista o de banco: una franja cruza los pads
+    local d = math.abs((ahora - barrido_t) / 60 - (x + y))
+    if d < 1.2 then return color_led(FILAS[banco + 1], 1 - d / 2) end
+  end
+  local t = tintes[i]
+  if estilo == 2 then                                -- la ola sube al llegar a cada pad y se desvanece despacio
+    local e = 0
+    if t then e = 0.01 end
+    if sonando[i] then e = 0.45 end
+    for k = 1, 16 do
+      local p = ahora - (tocado_t[k] or -10000)
+      if p < 1500 then
+        local dx, dy = x - resto(k - 1, 4), y - math.floor((k - 1) / 4)
+        local d = math.sqrt(dx * dx + dy * dy)
+        local u = p - d * 95                         -- lo que lleva la ola en este pad
+        if u >= 0 then
+          local w
+          if u < 110 then w = 0.35 + 0.65 * u / 110 else w = math.max(0, 1 - (u - 110) / 750) end
+          w = w * w * (1 - d * 0.13) * (0.45 + 0.55 * (tocado_v[k] or 100) / 127)
+          if w > e then e = w end
+        end
+      end
+    end
+    return calor(e)
+  end
+  local base = 0.25
+  if activo("Drum " .. i) and valor("Drum " .. i) > 0 and not activo("Paso 1") then base = 0.55 end   -- tambor elegido
+  local n, tono = base, t or AMBAR
+  if not t then n = 0 end
+  local pasado = ahora - (tocado_t[i] or -10000)
+  if pasado < 450 or sonando[i] then
+    local v = (tocado_v[i] or 100) / 127
+    if estilo == 3 then                              -- flojo verde, medio ambar, fuerte rojo
+      if v < 0.4 then tono = VERDE elseif v < 0.75 then tono = AMBAR else tono = ROJO end
+    end
+    local pico = 0.6 + 0.4 * v
+    local cae = pico * (1 - pasado / 450)
+    if sonando[i] and cae < 0.55 then cae = 0.55 end
+    n = math.max(n, cae)
+  end
+  if n <= 0 then return 0 end
+  return color_led(tono, math.min(1, n))
+end
 function luces()
   leds = {}
+  local ahora = remote.get_time_ms()
+  if sucio or not tintes then calcula_tintes() end
+  if sucio then
+    local p = texto("Pista") .. "/" .. banco
+    if pista_luz and p ~= pista_luz and estilo ~= 4 then barrido_t = ahora end
+    pista_luz = p
+  end
   for i = 1, 16 do
     local c = 9                                       -- ambar tenue
     if modo == "MUTE" or modo == "SOLO" then
@@ -583,7 +728,9 @@ function luces()
       elseif valor("Drum " .. i) > 0 then c = 7 end
     elseif pasos and activo("Paso " .. i) then
       if valor("Paso " .. i) > 0 then c = 56 else c = 1 end
-    elseif sonando[i] then c = 63 end
+    elseif estilo ~= 4 then c = luz_pad(i, ahora)
+    elseif sonando[i] then c = 63
+    elseif en_pads() and nombre_pad(i) == "" then c = 0 end   -- la RD-9 no suena con este pad
     leds[1000 + PADS[i]] = c
   end
   for b = 0, 3 do if b == banco then leds[35 + b] = 2 else leds[35 + b] = 0 end end
@@ -627,6 +774,8 @@ function remote_init(fabricante, modelo)
   pon{name="Compas", input="delta", output="text"}
   pon{name="Pulso", input="delta", output="text"}
   pon{name="Patron", input="value", output="value", min=-1, max=31}
+  pon{name="PROGRAMA", input="delta", output="text"}
+  pon{name="PROG ON", input="button", output="value", min=0, max=1}
   pon{name="PRESET", input="value", output="value", min=0, max=1270}
   pon{name="Cancion", output="value", min=0, max=2147483646}
   pon{name="TempoV", output="value", min=1000, max=999999}
@@ -661,6 +810,13 @@ function gira(ev, i, nuevo)
   local actual = remote.get_item_value(idx[n]) or 0
   -- si el valor cambio fuera de la MPC, se parte del valor de Reason
   if not k.p or (ahora - k.t > 400 and k.rep ~= actual) then k.p = actual; k.rep = actual end
+  local nom, n0 = ficha()
+  if nom == "MIDI OUT" then
+    local e = etiqueta(PANTALLAS[nom][n0], i)
+    local clave = texto("Pista") .. "/" .. e
+    if k.p == 0 and INICIO[e] and not tocado[clave] then k.p = INICIO[e] * MAX / 127 end
+    tocado[clave] = true
+  end
   local d = nuevo - viejo
   if fino then k.p = math.max(0, math.min(MAX, k.p + d * 2))
   elseif d > 0 then k.p = k.p + d * (MAX - k.p) / (127 - viejo)
@@ -673,12 +829,57 @@ end
 
 function suena(ev, nota, vel)
   local v = 0; if vel > 0 then v = 1 else vel = 64 end
+  if v == 1 then
+    for i = 1, 16 do if sonando[i] == nota then tocado_t[i], tocado_v[i] = remote.get_time_ms(), vel end end
+  end
   remote.handle_input{time_stamp=ev.time_stamp, item=idx["Keyboard"], value=v, note=nota, velocity=vel}
+end
+RD9 = {[36]="BASS",[37]="RIM",[39]="CLAP",[40]="SNARE",[42]="CH HAT",[45]="LO TOM",
+       [46]="OP HAT",[47]="MID TOM",[49]="CRASH",[50]="HI TOM",[51]="RIDE"}
+bateria = {}                                          -- pistas de la MC-909: pads como los suyos (notas 59 a 74)
+function clave_pista() return limpio(corta(texto("Pista"), 18)) end
+function suma(t) local s = 0; for i = 1, string.len(t) do s = resto(s + string.byte(t, i), 128) end return s end
+function base_bateria()                              -- primera nota de bateria: MC-909 si2 (59), OP-1 fa2 (53)
+  local p = " " .. string.upper(texto("Pista"))
+  if string.find(p, "909") then return 59 elseif string.find(p, "[^%a]OP[ %-]*1") then return 53 end
+end
+function sin_programa()                              -- el OP-1 original no cambia de sonido por MIDI (el field si)
+  return base_bateria() == 53 and not string.find(string.upper(texto("Pista")), "FIELD")
+end
+function es_bateria()
+  if not activo("PROGRAMA") or not base_bateria() then return false end
+  local p = clave_pista()
+  if bateria[p] ~= nil then return bateria[p] end
+  p = string.upper(p)
+  return (string.find(p, "BAT") or string.find(p, "DRUM") or string.find(p, "RHY") or string.find(p, "RITMO")) ~= nil
+end
+function externo()                                   -- aparato MIDI segun el nombre de la pista
+  if not activo("PROGRAMA") then return "" end
+  local p = string.upper(texto("Pista"))
+  if string.find(p, "RD[ %-]*9") then return "RD" elseif string.find(p, "TD[ %-]*3") then return "TD"
+  elseif string.find(p, "909") then if es_bateria() then return "MB" end return "MC"
+  elseif base_bateria() then if es_bateria() then return "OB" end return "OC" end
+  return ""
+end
+function en_pads()                                   -- pagina PADS de los aparatos MIDI
+  local nom, n = ficha()
+  return nom == "MIDI OUT" and n == 6 and not cancion
+end
+function nombre_pad(i)                               -- tambor de la RD-9 o nota
+  local n = nota_de(i)
+  if externo() == "RD" and n <= 51 then return RD9[n] or "" end
+  if banco == 0 and externo() == "MB" then return "PAD " .. i end
+  if externo() == "OB" then                           -- 24 sonidos: banco A y medio B
+    if banco * 16 + i <= 24 then return "PAD " .. (banco * 16 + i) end
+    return ""
+  end
+  return NOTAS[resto(n, 12) + 1] .. (math.floor(n / 12) - 2)
 end
 function nota_de(i)                                  -- nota del pad segun banco y escala
   local b = banco; if pasos then b = 0 end
   local n = b * 16 + i - 1
-  if escala == 1 or activo("Drum 1") then return 36 + n end
+  if es_bateria() then return math.min(127, base_bateria() + n) end
+  if escala == 1 or activo("Drum 1") or externo() == "RD" then return 36 + n end
   local g = ESCALAS[escala][2]
   local l = table.getn(g)
   return math.min(127, 36 + raiz + math.floor(n / l) * 12 + g[resto(n, l) + 1])
@@ -716,6 +917,7 @@ function pad(ev, i, vel)
     if sonando[i] then
       if corte[i] ~= 0 then suena(ev, sonando[i], 0) end
       sonando[i] = nil; siguiente[i] = nil
+      if repetir then sucio = true end
     end
     return
   end
@@ -738,11 +940,12 @@ function pad(ev, i, vel)
   if fija then sonando[i] = ultimo; vel = suelo(i * 127 / 16)
   else
     sonando[i] = nota_de(i)
-    if ultimo ~= sonando[i] then ultimo = sonando[i]; if niveles then sucio = true end end
+    if ultimo ~= sonando[i] then ultimo = sonando[i]; if niveles or en_pads() then sucio = true end end
     if lleno_on then vel = 127 end
   end
   local ahora, cada = remote.get_time_ms(), periodo()
-  siguiente[i], corte[i], fuerza[i] = ahora + cada, ahora + cada / 2, vel
+  siguiente[i], corte[i], fuerza[i], ultgolpe[i] = ahora + cada, ahora + cada / 2, vel, ahora
+  if repetir then sucio = true end
   if repetir and a_compas(ahora) then
     siguiente[i] = golpe(ahora)
     if siguiente[i] - ahora < cada * 0.6 then corte[i] = 0; return end   -- espera al siguiente golpe
@@ -750,6 +953,27 @@ function pad(ev, i, vel)
   suena(ev, sonando[i], vel)
 end
 
+function repitiendo()                                -- hay un pad pulsado repitiendo, o NOTE REPEAT pulsado
+  if nr_pulsado then return true end
+  if not repetir then return false end
+  for i = 1, 16 do if sonando[i] then return true end end
+  return false
+end
+function ponfigura(n)                                -- cambia la velocidad en vivo, sin esperar al golpe siguiente
+  figura, repetir = math.max(1, math.min(table.getn(FIGURAS), n)), true
+  local ahora, cada = remote.get_time_ms(), periodo()
+  for i = 1, 16 do
+    if sonando[i] and siguiente[i] then
+      if a_compas(ahora) then siguiente[i] = golpe(ahora)
+      else
+        local s = (ultgolpe[i] or ahora) + cada
+        if s < ahora then s = s + math.ceil((ahora - s) / cada) * cada end
+        siguiente[i] = s
+      end
+    end
+  end
+  di("REPEAT " .. FIGURAS[figura][1])
+end
 -- la llaman el reloj de Turbo (cada 4 ms) y, si no lo hay, la presion de los pads
 function repite(ev)
   if not repetir then return end
@@ -759,7 +983,7 @@ function repite(ev)
       if corte[i] ~= 0 and ahora >= corte[i] then suena(ev, sonando[i], 0); corte[i] = 0 end
       if ahora >= siguiente[i] then
         if corte[i] ~= 0 then suena(ev, sonando[i], 0) end
-        suena(ev, sonando[i], fuerza[i])
+        suena(ev, sonando[i], fuerza[i]); ultgolpe[i] = siguiente[i]
         siguiente[i] = siguiente[i] + cada
         if a_compas(ahora) then siguiente[i] = golpe(ahora + cada / 2) end
         if siguiente[i] <= ahora then siguiente[i] = ahora + cada end
@@ -793,17 +1017,19 @@ function boton(ev, nota, on)
   if nota == 49 then shift = on; return end
   if on and msg and nota < 84 then msg = nil; sucio = true end
   if nota == 11 then                                 -- NOTE REPEAT: con F1-F6 se elige la figura
-    nr_pulsado = on
-    if on then repetir = not repetir; if repetir then di("REPEAT " .. FIGURAS[figura][1] .. "   F1-F6: RATE") else di("REPEAT OFF") end end
+    nr_pulsado = on; sucio = true
+    if on then repetir = not repetir; if repetir then di("REPEAT " .. FIGURAS[figura][1] .. "   WHEEL OR F1-F6") else di("REPEAT OFF") end end
     return
   end
   if nota == 53 then tap_pulsado = on end
+  if on and DIRECTOS[nota] == "F6" and en_pads() and base_bateria() and activo("PROGRAMA") and not repitiendo() then
+    bateria[clave_pista()] = not es_bateria(); tecla[nota] = nil
+    if es_bateria() then di("PADS: DRUMS") else di("PADS: NOTES IN ORDER") end
+    return
+  end
   if DIRECTOS[nota] then
-    if nr_pulsado then
-      if on then
-        figura = tonumber(string.sub(DIRECTOS[nota], 2)); repetir = true
-        di("REPEAT " .. FIGURAS[figura][1])
-      end
+    if repitiendo() and (on or not tecla[nota]) then
+      if on then ponfigura(tonumber(string.sub(DIRECTOS[nota], 2))) end
     else
       if on and cancion then cancion = false; sucio = true end
       local v = 0; if on then v = 1 end
@@ -813,11 +1039,13 @@ function boton(ev, nota, on)
         if shift and activo(otra) then tecla[nota] = otra end
       end
       if tecla[nota] then manda(ev, tecla[nota], v) end
+      if not on then tecla[nota] = nil end
     end
     return
   end
   if not on or (nota >= 84 and nota <= 99) then return end      -- soltar, o rozar un Q-Link
-  if nota >= 35 and nota <= 38 then banco = nota - 35; di("PADS: BANK " .. string.char(65 + banco))
+  if nota >= 35 and nota <= 38 and shift then estilo = nota - 34; di("LIGHTS: " .. ESTILOS[estilo])
+  elseif nota >= 35 and nota <= 38 then banco = nota - 35; di("PADS: BANK " .. string.char(65 + banco))
   elseif nota == 41 then ponmodo("PASOS")
   elseif nota == 40 then ponmodo("16")
   elseif nota == 39 then lleno_on = not lleno_on; if lleno_on then di("FULL LEVEL ON") else di("FULL LEVEL OFF") end
@@ -852,6 +1080,8 @@ function boton(ev, nota, on)
       if n == "BPM+" then bancos = bancos + 1 else bancos = bancos - 1 end
       di("BANK"); return
     end
+    if activo("PROGRAMA") and n == "PATCH+" then cambia_programa(ev, 1); return end
+    if activo("PROGRAMA") and n == "PATCH-" then cambia_programa(ev, -1); return end
     if activo("PRESET") and n == "PATCH+" then cambia_preset(ev, 1); return end
     if activo("PRESET") and n == "PATCH-" then cambia_preset(ev, -1); return end
     pulsa(ev, n)
@@ -866,6 +1096,12 @@ function cambia_preset(ev, d)                        -- numero de preset por con
   visto[texto("Pista")] = preset
   manda(ev, "PRESET", preset * 10 + 3 - math.floor(preset / 127) * 3)
   di("PRESET " .. (preset + 1))
+end
+function cambia_programa(ev, d)                      -- aparatos MIDI: numero de programa
+  if sin_programa() then di("NOT VIA MIDI: USE KEYS 1-8"); return end
+  local ahora = remote.get_time_ms()
+  if valor("PROG ON") == 0 and ahora - prog_t > 1000 then prog_t = ahora; pulsa(ev, "PROG ON") end
+  manda(ev, "PROGRAMA", d); msg = nil; sucio = true
 end
 function invierte(ev)                                -- cambia el sentido del ultimo Q-Link movido
   local l, nom, n = lista_inv()
@@ -885,9 +1121,14 @@ function invierte(ev)                                -- cambia el sentido del ul
   di("TURN THE Q-LINK FIRST")
 end
 function gira_rueda(ev, d)
+  if repitiendo() and not tap_pulsado and d ~= 0 then   -- a la derecha, mas rapido
+    if d > 0 then ponfigura(figura + 1) else ponfigura(figura - 1) end
+    return
+  end
   local r = RUEDAS[rueda]
   if tap_pulsado then r = "TEMPO" end
   if r == "PATCH" and activo("PRESET") then cambia_preset(ev, d)
+  elseif r == "PATCH" and activo("PROGRAMA") then cambia_programa(ev, d)
   elseif r == "PATCH" then manda(ev, "R PATCH", d)
   elseif r == "PISTA" then manda(ev, "R PISTA", d)
   elseif r == "COMPAS" then manda(ev, "Compas", d)
@@ -922,6 +1163,13 @@ function remote_process_midi(ev)
     if a == 240 and b == 125 and ev[4] == 83 and activo("PRESET") then    -- preset elegido en la ventana del VST
       visto[texto("Pista")] = math.min(127, ev[5]); sucio = true
     end
+    if a == 240 and b == 125 and ev[4] == 86 and not estilo then estilo = math.max(1, math.min(4, ev[5])); sucio = true end   -- luces guardadas
+    if a == 240 and b == 125 and ev[4] == 85 and ev[6] == suma(clave_pista()) then   -- pista guardada como bateria
+      bateria[clave_pista()] = ev[5] == 1; sucio = true
+    end
+    if a == 240 and b == 125 and ev[4] == 84 and activo("PROGRAMA") and activo("F" .. ev[5]) then   -- pagina del aparato
+      pulsa(ev, "F" .. ev[5])
+    end
     return true
   end
   if a == 176 then
@@ -931,7 +1179,8 @@ function remote_process_midi(ev)
   elseif a == 144 or a == 128 then boton(ev, b, a == 144 and c > 0)
   elseif a == 153 or a == 137 then
     if a == 137 then c = 0 end
-    if padnum[b] then pad(ev, padnum[b], c) end
+    if padnum[b] then pad(ev, padnum[b], c)
+    elseif c > 0 then ajena = ajena + 1; sucio = true end   -- nota que la MPC no tiene: la lleva el software de Akai
   elseif a == 169 then repite(ev)
   end
   return true

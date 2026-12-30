@@ -1,4 +1,4 @@
-MPC RENAISSANCE FOR REASON - HP STUDIO - version 2.8 (English)
+MPC RENAISSANCE FOR REASON - HP STUDIO - version 2.9 (English)
 
 INSTALL OR UPDATE
 1. Close Reason and open INSTALL.bat. It sets up Python if needed, copies
@@ -46,6 +46,46 @@ The change is saved. Do it again to go back to normal.
 To change the layout, edit the .pages.txt files in
 %APPDATA%\HP Studio\Turbo\VST and use Add a Reason VST again.
 
+PAD LIGHTS (SHIFT + PAD BANK; the choice is saved)
+  A  Colours   Colour by sound; pads flash when hit and fade out
+  B  Wave      Soft green; a hit sends a wave that rises to red and fades
+  C  Force     Soft hits green, medium amber, hard red
+  D  Plain     No colours or effects
+Notes: green for the root (C), red for black keys, amber for the rest.
+RD-9: red kick, orange snare and clap, amber toms, green cymbals and hats.
+Other drums: one colour per row. Changing track or bank sweeps a light
+across the pads.
+
+IF THE PADS PLAY SCRAMBLED NOTES OR THE BANK DOES NOT CHANGE
+Akai's software is holding the MPC. It is usually an Akai VST (MPC64) inside
+the Reason song: delete it from the rack, it is not needed. The program tries
+to take the MPC back by itself when it notices.
+
+MIDI OUT TRACKS (external synths and samplers)
+F1 GENERAL, F2 S5000, F3 MC-909, F4 OP-1, F5 CC (other controllers),
+F6 PADS (what each pad plays).
+The page opens by itself if the track name contains S5000, AKAI, 909, OP-1,
+RD-9 or TD-3. For other tracks, choose the page with F1-F6 and it is
+remembered for that track.
+"SOUND: SET ON THE UNIT": Reason does not change its sound; you hear the one
+selected on the unit. The wheel (in PROG mode) and DATA + / - change the
+program. If program change was off in Reason, turning the wheel enables it.
+The MPC does not know the values of the unit: the first time you turn a knob
+it starts from a normal value (volume 100, pan and filter centred).
+S5000: it only responds to what each program has assigned.
+MC-909 drum tracks: on the PADS page press F6 again and the 16 pads of bank A
+become the 16 pads of the MC-909 (remembered per track). F6 again: notes in
+order. It turns on by itself if the name has 909 and BAT, DRUM or RHY.
+OP-1: same thing, F6 on PADS puts pad 1 on its first key (F); the 24 sounds
+are on bank A and the first 8 pads of bank B.
+The original OP-1 does not change sound over MIDI: choose it on the unit with
+its keys 1-8. If you have an OP-1 field, put FIELD in the track name and the
+wheel changes them (0-7 synths, 8-15 drums).
+OP-1: CC 1-4 move whatever you assign in its MIDI LFO.
+RD-9 and TD-3: they take no controllers, so PADS opens instead. On the RD-9 it
+shows the drum names. On both, hitting hard is an accent; on the TD-3,
+overlapping two notes is a slide.
+
 CONTROLS                  (in brackets, with SHIFT held)
 
 Pages and instrument
@@ -68,7 +108,7 @@ Wheel: the buttons below choose what it does
   TAP TEMPO + wheel   Tempo, without changing mode
 
 Pads
-  PAD BANK A-D     Octaves
+  PAD BANK A-D     Octaves  (pad light styles)
   FULL LEVEL       Maximum velocity
   16 LEVEL         The last sound at 16 velocities  (SHIFT + pad: other sound)
   STEP SEQ         Redrum steps  (SHIFT + pad: other drum)
@@ -81,7 +121,9 @@ Pads
                    SHIFT + pad 1-12: root note, from C to B
   NOTE REPEAT      Turns repeat on or off; hold a pad
                    With the song playing, it locks to the grid
-                   Held + F1-F6: 1/4 1/8 1/8T 1/16 1/16T 1/32
+                   While a pad is held, the wheel (right: faster) or F1-F6
+                   change the rate live: 1/4 1/8 1/8T 1/16 1/16T 1/32;
+                   the wheel also reaches 1/32T and 1/64
 
 Transport
   PLAY START       Return to the start and play

@@ -195,6 +195,26 @@ def dibuja(m):
             (l.lleno if s else l.caja)(x, y, 41, 16)
             l.c3(x + 20, y + 6, "DRUM %d" % (i + 1), 0 if s else 1)
         mandos(178, 4, 8)
+    elif tipo == "P":                                      # aparatos MIDI: lo que toca cada pad
+        e = trozos(extra, 19)
+        for i in range(16):
+            x, y, s = 1 + i % 4 * 43, 68 - i // 4 * 18, entero(e[2]) == i + 1
+            if e[3 + i]:
+                (l.lleno if s else l.caja)(x, y, 41, 16)
+                if e[0] == "RD":
+                    l.c3(x + 20, y + 6, e[3 + i], 0 if s else 1)
+                else:
+                    l.c5(x + 20, y + 5, e[3 + i], 0 if s else 1)
+        if e[0] in ("RD", "TD"):
+            l.c5(268, 30, "TOQUE FUERTE: ACENTO")
+        if e[0] in ("MC", "OC"):
+            l.c5(268, 30, "PULSA F6 PARA BATERIA")
+        if e[0] in ("MB", "OB"):
+            l.c5(268, 30, "BATERIA MC-909" if e[0] == "MB" else "BATERIA OP-1")
+            l.c5(268, 46, "PULSA F6 PARA NOTAS")
+        if e[0] == "TD":
+            l.c5(268, 46, "NOTAS LIGADAS: SLIDE")
+        l.c5(268, 66, "BANCO " + e[1])
     elif tipo:
         mandos(0, 4, 8)
         for g, z in enumerate(graf.split()):
@@ -223,6 +243,10 @@ def dibuja(m):
                     l.lleno(int(x + .5) - 1, int(y + .5) - 1, 3, 3)
     else:
         mandos(0, 8, 16)
+    figura = entero(trozos(m.get(20, ""), 2)[1])
+    if figura:                                             # repitiendo: velocidades en lugar de paginas
+        pest = ["1/4", "1/8", "1/8T", "1/16", "1/16T", "1/32"] if figura < 7 else ["1/32T", "1/64"]
+        pagina = figura if figura < 7 else figura - 6
     for i, n in enumerate(pest[:6]):
         s = i + 1 == pagina
         (l.lleno if s else l.caja)(i * 60 + 1, 86, 58, 10)
@@ -400,11 +424,30 @@ class Reloj(threading.Thread):
     """Mientras NOTE REPEAT esta activo, avisa a Reason cada 4 ms por el cable virtual."""
     def __init__(self, sal):
         super().__init__(daemon=True)
-        self.sal, self.activo, self.fin, self.preset = sal, False, False, None
+        self.sal, self.activo, self.fin, self.preset, self.pagina = sal, False, False, None, None
+        self.bateria, self.luces = None, None
         self.start()
 
     def run(self):
         while not self.fin:
+            if self.pagina is not None:                    # pagina del aparato MIDI de esta pista
+                n, self.pagina = self.pagina, None
+                try:
+                    self.sal.send_message([0xF0, 0x7D, 0x48, 0x54, n, 0xF7])
+                except Exception:
+                    pass
+            if self.bateria is not None:                   # pads de esta pista como los de la MC-909
+                n, self.bateria = self.bateria, None
+                try:
+                    self.sal.send_message([0xF0, 0x7D, 0x48, 0x55, n[0], n[1], 0xF7])
+                except Exception:
+                    pass
+            if self.luces is not None:                     # estilo de luces guardado
+                n, self.luces = self.luces, None
+                try:
+                    self.sal.send_message([0xF0, 0x7D, 0x48, 0x56, n, 0xF7])
+                except Exception:
+                    pass
             if self.preset is not None:                    # preset elegido con el raton en un VST
                 n, self.preset = self.preset, None
                 try:
@@ -542,11 +585,103 @@ class Nombres:
         return {**fichas, 1: "\t".join((titulo, medio, pista))}
 
 
+class Aparatos:
+    """Pistas MIDI Out: abre la pagina del aparato segun el nombre de la pista, o la ultima que se eligio en ella."""
+    NOMBRES = ((r"S ?[56]000|AKAI", 2), (r"909", 3), (r"\bOP ?-? ?1\b", 4), (r"\b[RT]D ?-? ?[39]\b", 6))
+
+    def __init__(self):
+        self.archivo = os.path.join(CARPETA, "VST", "aparatos.json")
+        self.pista, self.meta, self.pagina, self.hasta = None, None, 0, 0
+        try:
+            with open(self.archivo, encoding="utf-8") as f:
+                self.elegida = json.load(f)                # pista -> pagina
+        except (OSError, ValueError):
+            self.elegida = {}
+        self.arch_bat, self.bat, self.pedida = os.path.join(CARPETA, "VST", "bateria.json"), {}, 0
+        try:
+            with open(self.arch_bat, encoding="utf-8") as f:
+                self.bat = json.load(f)                    # pista -> pads como los de la MC-909
+        except (OSError, ValueError):
+            pass
+        self.arch_luz, self.luz = os.path.join(CARPETA, "VST", "luces.txt"), 0
+        try:
+            with open(self.arch_luz) as f:
+                self.luz = max(0, min(4, int(f.read())))   # estilo de luces de los pads
+        except (OSError, ValueError):
+            pass
+
+    def luces(self, fichas, ahora):
+        """Estilo de luces que hay que mandar a la MPC, o None. Si el usuario lo cambia, lo guarda."""
+        if 24 not in fichas:
+            return None
+        n = entero(trozos(fichas[24], 4)[3])
+        if n and n != self.luz:
+            self.luz = n
+            try:
+                with open(self.arch_luz, "w") as f:
+                    f.write(str(n))
+            except OSError:
+                pass
+        elif not n and self.luz and ahora - self.pedida > 0.5:
+            self.pedida = ahora
+            return self.luz
+        return None
+
+    def bateria(self, fichas, ahora):
+        """Devuelve lo que hay que mandar a la MPC para esta pista, o None. Si el usuario lo cambia, lo guarda."""
+        _, pista, si = trozos(fichas.get(24, ""), 3)
+        if not pista:
+            return None
+        if si == "":
+            if pista in self.bat and ahora - self.pedida > 0.5:
+                self.pedida = ahora
+                return int(self.bat[pista]), sum(pista.encode("ascii", "ignore")) % 128
+        elif self.bat.get(pista) != (si == "1"):
+            self.bat[pista] = si == "1"
+            try:
+                os.makedirs(os.path.dirname(self.arch_bat), exist_ok=True)
+                with open(self.arch_bat, "w", encoding="utf-8") as f:
+                    json.dump(self.bat, f, ensure_ascii=False, indent=1)
+            except OSError:
+                pass
+        return None
+
+    def mira(self, fichas, ahora):
+        """Devuelve la pagina que hay que abrir, o None. Si el usuario abre otra, la recuerda."""
+        titulo, _, pista = trozos(fichas.get(1, ""), 3)
+        pagina = entero(trozos(fichas.get(2, ""), 1)[0])
+        if titulo != "MIDI OUT" or not pista or not pagina:
+            self.pista = None
+            return None
+        if pista != self.pista:
+            self.pista, self.pagina, self.hasta = pista, pagina, ahora + 1.5
+            self.meta = self.elegida.get(pista)
+            for patron, n in self.NOMBRES:
+                if not self.meta and re.search(patron, pista.upper()):
+                    self.meta = n
+            return self.meta if self.meta and self.meta != pagina else None
+        if ahora < self.hasta:                             # aun se esta abriendo la suya
+            self.pagina = pagina
+            if self.meta in (None, pagina):
+                self.hasta = 0
+        elif pagina != self.pagina:
+            self.pagina = pagina
+            self.elegida[pista] = pagina
+            try:
+                os.makedirs(os.path.dirname(self.archivo), exist_ok=True)
+                with open(self.archivo, "w", encoding="utf-8") as f:
+                    json.dump(self.elegida, f, ensure_ascii=False, indent=1)
+            except OSError:
+                pass
+        return None
+
+
 class Puente:
     def __init__(self, enviar):
         self.enviar, self.fichas, self.pant = enviar, {}, Pantalla(enviar, MODELO)
         self.toca, self.recibido, self.adios, self.pide = False, 0, False, None
         self.nombres = Nombres()
+        self.aparatos = Aparatos()
 
     def recibe(self, b):
         if b[:4] == [0xF0, 0x7D, 0x48, 0x50] and b[-1] == 0xF7:
@@ -698,6 +833,7 @@ def principal(rtmidi):
     sal.send_message([0xB9, PADS[-1], 0])
 
     con_reason, ultimo, hasta, luz = False, 0, 0, None
+    recupera, ajena, freno = [], None, 0
     inv, guarda = "", 0
     p.adios = False
     p.nombres.lee()
@@ -736,6 +872,9 @@ def principal(rtmidi):
                     return 2
             if ahora - revisa > 3:
                 revisa = ahora
+                if not con_reason and "--fondo" in sys.argv and version_nueva():
+                    apaga()
+                    return 3
                 if nombre(no) not in [nombre(x) for x in rtmidi.MidiOut().get_ports()]:
                     print("La MPC se ha desconectado.")
                     estado("sin_mpc")
@@ -750,6 +889,7 @@ def principal(rtmidi):
                 p.recibido, ultimo = 0, ahora
                 if not con_reason:
                     con_reason, hasta = True, ahora + 1.2
+                    recupera, ajena = [ahora + 10, ahora + 30], None   # al cargar la cancion, un VST de Akai puede quedarse la MPC
                     oyente.cierra()
                     p.pant.dibuja(portada("REASON CONECTADO"))
                     print("Recibiendo datos de Reason.")
@@ -761,7 +901,29 @@ def principal(rtmidi):
                     if p.pide is not None:
                         ventana.cambia()
                     p.pide = pide
-                reloj.activo = p.fichas.get(20) == "R"
+                reloj.activo = p.fichas.get(20, "")[:1] == "R"
+                b = p.aparatos.bateria(p.fichas, ahora)
+                if b:
+                    reloj.bateria = b
+                b = p.aparatos.luces(p.fichas, ahora)
+                if b:
+                    reloj.luces = b
+                a = trozos(p.fichas[24], 1)[0] if 24 in p.fichas else None
+                if a is not None and a != ajena:
+                    if ajena is not None and a != "0" and ahora > freno:
+                        recupera.insert(0, ahora)
+                        print("El software de Akai tenia la MPC: recuperada.")
+                    ajena = a
+                if recupera and ahora >= recupera[0]:      # modo normal, sin el software de Akai (no se graba)
+                    recupera.pop(0)
+                    freno = ahora + 3
+                    sal.send_message([0xF0, 0x47, 0x7F, MODELO, 0x62, 0x00, 0x01, 0x02, 0xF7])
+                    time.sleep(0.25)
+                    p.pant = Pantalla(sal.send_message, MODELO)
+                    p.toca = True
+                pagina = p.aparatos.mira(p.fichas, ahora)
+                if pagina:
+                    reloj.pagina = pagina
                 aviso = p.nombres.sincroniza(p.fichas, ahora)
                 if aviso:                                  # preset elegido con el raton en el VST
                     reloj.preset = min(127, aviso - 1)
@@ -779,6 +941,7 @@ def principal(rtmidi):
                     if guarda:
                         guarda_invertidos(inv)
                     inv, guarda, p.nombres.pasos = "", 0, None
+                    p.aparatos.pista = None                # al volver, Reason abre la primera pagina: no es una eleccion
                     apaga()
                     print("Reason ha dejado de responder o se ha cerrado.")
             elif ahora - anima > 0.4:
@@ -803,14 +966,42 @@ def principal(rtmidi):
             x.close_port()
 
 
+_mio = os.path.getmtime(os.path.abspath(__file__))
+
+
+def version_nueva():
+    """El archivo de este programa ha cambiado y esta completo: hay que arrancar el nuevo."""
+    yo = os.path.abspath(__file__)
+    try:
+        t = os.path.getmtime(yo)
+        if t == _mio or time.time() - t < 3:
+            return False
+        with open(yo, encoding="utf-8") as f:
+            compile(f.read(), yo, "exec")
+        return True
+    except (OSError, ValueError, SyntaxError):
+        return False
+
+
+def relevo():
+    """Arranca la version nueva, que espera a que esta termine."""
+    print("Version nueva: me reinicio.")
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "--fondo", "--relevo"], cwd=CARPETA,
+                     creationflags=0x08000000 if sys.platform == "win32" else 0)
+
+
 def unico():
     """Impide que haya dos Turbo a la vez."""
     if sys.platform != "win32":
         return object()
     import ctypes
     k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateMutexW.restype, k.CloseHandle.argtypes = ctypes.c_void_p, [ctypes.c_void_p]
     h = k.CreateMutexW(None, False, "HPStudioTurboMPC")
-    return h if h and ctypes.get_last_error() != 183 else None
+    if h and ctypes.get_last_error() == 183:
+        k.CloseHandle(h)                                   # si no, seguiria existiendo por nuestra culpa
+        return None
+    return h or None
 
 
 def en_fondo(rtmidi):
@@ -823,17 +1014,31 @@ def en_fondo(rtmidi):
     except OSError:
         _mem = None                                        # sin copia en el PC, pero lo demas funciona
     sys.setswitchinterval(0.001)
-    sys.stdout = sys.stderr = open(REGISTRO, "w", encoding="utf-8", buffering=1)
+    sys.stdout = sys.stderr = open(REGISTRO, "w+", encoding="utf-8", buffering=1)
+    repetido = ""
     while True:
+        antes = sys.stdout.tell()
         if sys.stdout.tell() > 200000:
             sys.stdout.seek(0)
             sys.stdout.truncate()
+            antes = 0
         try:
-            if principal(rtmidi) == 2:
+            fin = principal(rtmidi)
+            if fin == 2:
                 break
+            if fin == 3 or version_nueva():
+                ventana.cierra()
+                relevo()
+                return 0
         except Exception as x:
             print("Error: %r" % x)
             estado("error")
+        sys.stdout.seek(antes)                             # si dice lo mismo que la vez anterior, no se repite
+        dicho = sys.stdout.read()
+        if dicho == repetido:
+            sys.stdout.seek(antes)
+            sys.stdout.truncate()
+        repetido = dicho
         for _ in range(6):
             if os.path.exists(PARAR):
                 break
@@ -851,6 +1056,11 @@ if __name__ == "__main__":
             if f.read().strip() == "akai":
                 sys.exit(0)                                # se dejo en modo Akai: no molestar
     mutex = unico()
+    for _ in range(40 if "--relevo" in sys.argv else 0):   # espera a que termine la version anterior
+        if mutex is not None:
+            break
+        time.sleep(0.25)
+        mutex = unico()
     if mutex is None:
         print("Turbo ya esta funcionando.")
         sys.exit(0)

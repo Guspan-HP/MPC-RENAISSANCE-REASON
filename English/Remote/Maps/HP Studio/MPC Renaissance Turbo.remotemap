@@ -2,7 +2,7 @@ Propellerhead Remote Mapping File
 File Format Version	1.0.0
 Control Surface Manufacturer	HP Studio
 Control Surface Model	MPC Renaissance Turbo
-Map Version	2.8.0
+Map Version	2.9.0
 
 Scope	Propellerheads	SubTractor Analog Synthesizer
 Define Group	Pagina	P1	P2	P3	P4	P5	P6
@@ -1464,6 +1464,75 @@ Map	Mute 7		Channel 7 Mute
 Map	Solo 7		Channel 7 Solo
 Map	Mute 8		Channel 8 Mute
 Map	Solo 8		Channel 8 Solo
+
+Scope	Propellerhead Software	se.propellerheads.externalmidiinstrument
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Dispositivo		"MIDI OUT;1"			P1
+Map	Q-Link 1		CC 64			P1
+Map	Q-Link 2		CC 5			P1
+Map	Q-Link 3		CC 65			P1
+Map	Q-Link 4		Aftertouch			P1
+Map	Q-Link 5		CC 7			P1
+Map	Q-Link 6		CC 10			P1
+Map	Q-Link 7		CC 11			P1
+Map	Q-Link 8		CC 1			P1
+Map	Dispositivo		"MIDI OUT;2"			P2
+Map	Q-Link 1		CC 2			P2
+Map	Q-Link 2		CC 4			P2
+Map	Q-Link 3		CC 11			P2
+Map	Q-Link 4		Aftertouch			P2
+Map	Q-Link 5		CC 7			P2
+Map	Q-Link 6		CC 10			P2
+Map	Q-Link 7		CC 1			P2
+Map	Q-Link 8		CC 64			P2
+Map	Dispositivo		"MIDI OUT;3"			P3
+Map	Q-Link 1		CC 7			P3
+Map	Q-Link 2		CC 10			P3
+Map	Q-Link 3		CC 11			P3
+Map	Q-Link 4		CC 91			P3
+Map	Q-Link 5		CC 74			P3
+Map	Q-Link 6		CC 71			P3
+Map	Q-Link 7		CC 73			P3
+Map	Q-Link 8		CC 75			P3
+Map	Q-Link 9		CC 8			P3
+Map	Q-Link 10		CC 64			P3
+Map	Q-Link 11		CC 2			P3
+Map	Q-Link 12		CC 4			P3
+Map	Q-Link 13		CC 72			P3
+Map	Q-Link 14		CC 1			P3
+Map	Q-Link 15		CC 5			P3
+Map	Q-Link 16		CC 65			P3
+Map	Dispositivo		"MIDI OUT;4"			P4
+Map	Q-Link 5		CC 1			P4
+Map	Q-Link 6		CC 2			P4
+Map	Q-Link 7		CC 3			P4
+Map	Q-Link 8		CC 4			P4
+Map	Dispositivo		"MIDI OUT;5"			P5
+Map	Q-Link 1		CC 80			P5
+Map	Q-Link 2		CC 81			P5
+Map	Q-Link 3		CC 82			P5
+Map	Q-Link 4		CC 83			P5
+Map	Q-Link 5		CC 12			P5
+Map	Q-Link 6		CC 13			P5
+Map	Q-Link 7		CC 16			P5
+Map	Q-Link 8		CC 17			P5
+Map	Q-Link 9		CC 91			P5
+Map	Q-Link 10		CC 93			P5
+Map	Q-Link 11		CC 94			P5
+Map	Q-Link 12		CC 95			P5
+Map	Q-Link 13		CC 18			P5
+Map	Q-Link 14		CC 19			P5
+Map	Q-Link 15		CC 20			P5
+Map	Q-Link 16		CC 21			P5
+Map	Dispositivo		"MIDI OUT;6"			P6
+Map	PROGRAMA		Program Change
+Map	PROG ON		Program Change On/Off
 
 Scope	Propellerheads	Reason Main Mixer Channel
 Define Group	Pagina	P1	P2	P3

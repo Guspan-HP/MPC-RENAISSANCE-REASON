@@ -19,7 +19,9 @@ Usa la **Akai MPC Renaissance** como controlador completo de **Reason**, sin el 
 - **Pantalla para cada instrumento:** Subtractor, Thor, Europa, Grain, Malström, Monotone, Kong, Redrum, NN-XT, NN19, Dr. Octo Rex, Combinator, mezclador y más.
 - **16 Q-Links:** controlan los parámetros de la página. Las curvas de filtro y envolvente se dibujan mientras giras.
 - **Pads:** notas, escalas, 16 niveles, pasos y patrones de Redrum, mute y solo.
-- **NOTE REPEAT** ajustado al compás de la canción.
+- **NOTE REPEAT** ajustado al compás de la canción. La velocidad cambia en vivo con la rueda o F1 a F6, sin soltar el pad.
+- **Luces en los pads:** colores según el sonido y destello al tocar, con cuatro estilos.
+- **Sintes y samplers externos:** páginas para las pistas MIDI Out. Probado con Roland MC-909, Akai S5000, teenage engineering OP-1, Behringer RD-9 y TD-3.
 - **Transporte:** loop, metrónomo, localizadores, tempo y deshacer.
 - **VST:** 8 plugins preparados, y puedes añadir los tuyos.
 - **Panel en el PC:** cambia con un clic entre Reason y el software de Akai, y enseña la pantalla de la MPC en el monitor.
@@ -58,10 +60,28 @@ Abre el icono **HP Studio MPC**, pulsa **REASON** y arranca Reason. Para volver 
 | Rueda, con PROG | Cambia de patch |
 | Cursor arriba / abajo | Cambia de pista |
 | STEP SEQ | Pasos de Redrum en los pads |
-| NOTE REPEAT | Repetición; mantenido + F1 a F6, velocidad |
+| NOTE REPEAT | Repetición; con el pad pulsado, la rueda o F1 a F6 cambian la velocidad |
+| SHIFT + PAD BANK A a D | Luces de los pads: colores, ola, fuerza o simples |
 | BROWSER | Enseña la pantalla de la MPC en el PC |
 
 La lista completa está en [LEEME.txt](LEEME.txt) y en la [plantilla para imprimir](docs/plantilla_botones.pdf).
+
+## Aparatos MIDI externos
+
+En una pista **MIDI Out** de Reason, la MPC abre la página que corresponde al nombre de la pista:
+
+| Nombre de la pista | Página | Qué ofrece |
+|---|---|---|
+| contiene `909` | MC-909 | Filtro, envolvente, volumen, reverb y más en los Q-Links |
+| contiene `S5000` o `AKAI` | S5000 | Volumen, panorama, modulación y otros |
+| `OP-1` | OP-1 | CC 1 a 4, para el LFO MIDI del OP-1 |
+| `RD-9` | PADS | Nombres de los tambores en los pads |
+| `TD-3` | PADS | Notas; tocar fuerte es acento y ligar dos notas, slide |
+
+En las demás pistas, elige la página con F1 a F6 y se recuerda para esa pista.
+
+- **Modo batería (MC-909 y OP-1):** en la página PADS, pulsa **F6** otra vez. El pad 1 pasa a ser el primero del aparato. Se guarda para cada pista.
+- **Cambio de programa:** con la rueda en PROG o DATA + / -. El OP-1 original no lo admite. Si tienes un OP-1 field, pon `FIELD` en el nombre de la pista (no se ha probado con ese modelo).
 
 ## VST
 
@@ -79,6 +99,7 @@ Ya preparados: OP-X PRO-3, RB338 Smuggler, Spectra, Nautilus, RS_VIV, Little LFO
 
 ## Si algo no funciona
 
+- **Los pads tocan notas desordenadas o no cambia el banco:** el software de Akai tiene la MPC. Quita de la canción el VST **MPC64** si lo tienes en el rack.
 - **La pantalla se queda en "ESPERANDO A REASON":** comprueba los tres puertos de la tabla y que loopMIDI esté abierto.
 - **La MPC no responde:** cierra el software de Akai y pulsa **REASON** en el panel.
 - **Registro del programa:** `%APPDATA%\HP Studio\Turbo\registro.txt`

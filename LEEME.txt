@@ -1,11 +1,10 @@
-MPC RENAISSANCE PARA REASON - HP STUDIO - version 2.8
+MPC RENAISSANCE PARA REASON - HP STUDIO - version 2.9
 
 INSTALAR O ACTUALIZAR
 1. Cierra Reason y abre INSTALAR.bat. Prepara Python si falta, copia los
    archivos y deja el icono HP Studio MPC en el escritorio.
-2. Solo la primera vez: descarga loopMIDI de
-   https://www.tobias-erichsen.de/software/loopmidi.html e instalalo.
-   Crea un puerto llamado HP STUDIO con el boton + y activa Autostart en su icono.
+2. Solo la primera vez: instala loopMIDI, crea un puerto llamado HP STUDIO
+   con el boton + y activa Autostart en su icono.
 3. Solo la primera vez: en las preferencias de Reason anade la superficie
    HP Studio - MPC Renaissance Turbo.
       Entrada 1: MPC Public
@@ -41,6 +40,44 @@ Se queda guardado. Repitelo para volver a dejarlo normal.
 Para cambiar el reparto, edita los archivos .paginas.txt de
 %APPDATA%\HP Studio\Turbo\VST y vuelve a usar Anadir VST de Reason.
 
+LUCES DE LOS PADS (SHIFT + PAD BANK; se recuerda)
+  A  Colores   Color segun el sonido, destello al tocar y se apaga poco a poco
+  B  Ola       Verde suave; al tocar, una ola sube hasta rojo y se desvanece
+  C  Fuerza    Flojo verde, medio ambar, fuerte rojo
+  D  Simples   Sin colores ni efectos
+Notas: verde la tonica (DO), rojo las teclas negras, ambar las demas.
+RD-9: bombo rojo, caja y palmas naranja, timbales ambar, platos y hi-hats verdes.
+Otras baterias: un color por fila. Al cambiar de pista o banco, una franja cruza.
+
+SI LOS PADS TOCAN NOTAS DESORDENADAS O NO CAMBIA EL BANCO
+El software de Akai tiene la MPC. Suele ser un VST de Akai (MPC64) dentro de la
+cancion de Reason: borralo del rack, no hace falta. El programa intenta
+recuperar la MPC solo al notarlo.
+
+PISTAS MIDI OUT (sintes y samplers externos)
+F1 GENERAL, F2 S5000, F3 MC-909, F4 OP-1, F5 CC (otros
+controladores), F6 PADS (que toca cada pad).
+La pagina se abre sola si el nombre de la pista contiene S5000, AKAI, 909,
+OP-1, RD-9 o TD-3. En las demas, elige la pagina con F1-F6 y se recuerda para esa pista.
+"SONIDO: EL DEL APARATO": Reason no le cambia el sonido; suena el que tengas puesto.
+La rueda (en PROG) y DATA + / - cambian el programa. Si en Reason estaba
+apagado el cambio de programa, se enciende al girar.
+La MPC no conoce los valores del aparato: los mandos empiezan en un valor
+normal (volumen 100, panorama y filtro al centro) la primera vez.
+S5000: solo responde a lo que tenga asignado cada programa.
+MC-909, pistas de bateria: en la pagina PADS pulsa F6 otra vez y los 16 pads del
+banco A pasan a ser los 16 de la MC-909 (se recuerda por pista). F6 de nuevo:
+notas seguidas. Se activa solo si el nombre lleva 909 y BAT, DRUM o RITMO.
+OP-1: igual, F6 en PADS pone el pad 1 en su primera tecla (FA); los 24 sonidos
+estan en el banco A y los 8 primeros pads del B.
+El OP-1 original no cambia de sonido por MIDI: eligelo en el, con sus botones
+1-8. Si tienes un OP-1 field, pon FIELD en el nombre de la pista y la rueda los
+cambia (0-7 sintes, 8-15 baterias).
+OP-1: los CC 1-4 mueven lo que elijas en su LFO MIDI.
+RD-9 y TD-3: no reciben controladores, por eso se abre PADS. En la RD-9 salen
+los nombres de sus tambores. En las dos, tocar fuerte es acento; en la TD-3,
+ligar dos notas es slide.
+
 CONTROLES                 (entre parentesis, con SHIFT pulsado)
 
 Paginas e instrumento
@@ -63,7 +100,7 @@ Rueda: los botones de debajo eligen que hace
   TAP TEMPO + rueda   Tempo, sin cambiar de modo
 
 Pads
-  PAD BANK A-D     Octavas
+  PAD BANK A-D     Octavas  (estilo de luces de los pads)
   FULL LEVEL       Fuerza maxima
   16 LEVEL         El ultimo sonido en 16 fuerzas  (SHIFT + pad: otro sonido)
   STEP SEQ         Pasos de Redrum  (SHIFT + pad: otro tambor)
@@ -76,7 +113,9 @@ Pads
                    SHIFT + pad 1-12: nota base, de DO a SI
   NOTE REPEAT      Activa o desactiva la repeticion; manten un pad
                    Con la cancion en marcha, va clavado al compas
-                   Mantenido + F1-F6: 1/4 1/8 1/8T 1/16 1/16T 1/32
+                   Con el pad pulsado, la rueda (derecha: mas rapido)
+                   o F1-F6 cambian la velocidad en vivo:
+                   1/4 1/8 1/8T 1/16 1/16T 1/32; con la rueda, 1/32T y 1/64
 
 Transporte
   PLAY START       Al principio y reproducir

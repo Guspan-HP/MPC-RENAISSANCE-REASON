@@ -19,7 +19,9 @@ Use the **Akai MPC Renaissance** as a full **Reason** controller, without Akai's
 - **A screen for every instrument:** Subtractor, Thor, Europa, Grain, Malström, Monotone, Kong, Redrum, NN-XT, NN19, Dr. Octo Rex, Combinator, mixer and more.
 - **16 Q-Links:** they control the parameters on the page. Filter and envelope curves are drawn as you turn.
 - **Pads:** notes, scales, 16 levels, Redrum steps and patterns, mute and solo.
-- **NOTE REPEAT** locked to the song's grid.
+- **NOTE REPEAT** locked to the song's grid. Change the rate live with the wheel or F1 to F6, without releasing the pad.
+- **Pad lights:** colours by sound and a flash on every hit, in four styles.
+- **External synths and samplers:** pages for MIDI Out tracks. Tested with the Roland MC-909, Akai S5000, teenage engineering OP-1, Behringer RD-9 and TD-3.
 - **Transport:** loop, metronome, locators, tempo and undo.
 - **VSTs:** 8 plugins ready to use, and you can add your own.
 - **PC panel:** switch between Reason and the Akai software with one click, and show the MPC display on your monitor.
@@ -60,10 +62,28 @@ Open the **HP Studio MPC** icon, press **REASON** and start Reason. To go back t
 | Wheel, in PROG mode | Changes the patch |
 | Cursor up / down | Changes the track |
 | STEP SEQ | Redrum steps on the pads |
-| NOTE REPEAT | Repeat; held + F1 to F6, rate |
+| NOTE REPEAT | Repeat; while a pad is held, the wheel or F1 to F6 change the rate |
+| SHIFT + PAD BANK A to D | Pad lights: colours, wave, force or plain |
 | BROWSER | Shows the MPC display on the PC |
 
 The full list is in [README.txt](README.txt) and in the [printable sheet](docs/button_sheet.pdf).
+
+## External MIDI devices
+
+On a Reason **MIDI Out** track, the MPC opens the page that matches the track name:
+
+| Track name | Page | What it offers |
+|---|---|---|
+| contains `909` | MC-909 | Filter, envelope, volume, reverb and more on the Q-Links |
+| contains `S5000` or `AKAI` | S5000 | Volume, pan, modulation and others |
+| `OP-1` | OP-1 | CC 1 to 4, for the OP-1's MIDI LFO |
+| `RD-9` | PADS | Drum names on the pads |
+| `TD-3` | PADS | Notes; hitting hard is an accent, overlapping two notes is a slide |
+
+On other tracks, choose the page with F1 to F6 and it is remembered for that track.
+
+- **Drum mode (MC-909 and OP-1):** on the PADS page, press **F6** again. Pad 1 becomes the first pad or key of the device. It is saved per track.
+- **Program change:** with the wheel in PROG mode or DATA + / -. The original OP-1 does not support it. If you have an OP-1 field, put `FIELD` in the track name (not tested with that model).
 
 ## VSTs
 
@@ -81,6 +101,7 @@ Ready to use: OP-X PRO-3, RB338 Smuggler, Spectra, Nautilus, RS_VIV, Little LFO,
 
 ## Troubleshooting
 
+- **The pads play scrambled notes or the bank does not change:** the Akai software is holding the MPC. Remove the **MPC64** VST from the song if it is in your rack.
 - **The display stays on "WAITING FOR REASON":** check the three ports in the table and make sure loopMIDI is running.
 - **The MPC does not respond:** close the Akai software and press **REASON** in the panel.
 - **Program log:** `%APPDATA%\HP Studio\Turbo\registro.txt`
