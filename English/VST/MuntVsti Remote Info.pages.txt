@@ -1,0 +1,2 @@
+TITLE: MUNT MT-32
+SOUND: GAIN=Output Gain, REV GAI=Reverb Output Gain, REV MOD=Reverb Mode, REV TIM=Reverb Time, REV LEV=Reverb Level, TRANSP=Transpose, PARTIAL=Max. Partials, STEREO=Reverse Stereo, DAC=DAC Input Mode, MIDI DL=Midi Delay Mode, AMP RMP=Nice Amp Ramp, PAN=Nice Panning, PMIX=Nice Partial Mixing, DUAL=Dual Synth Mode, GM/GS=React to GM/GS Resets, RESET=Reset

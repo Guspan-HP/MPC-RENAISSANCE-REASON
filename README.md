@@ -6,6 +6,8 @@ https://github.com/user-attachments/assets/fbf94674-cd56-4864-868d-25511bfdde97
 
 # MPC Renaissance + Reason
 
+**Español** · [English](English/README.md)
+
 Usa la **Akai MPC Renaissance** como controlador completo de **Reason**, sin el software de Akai. La pantalla de la MPC muestra los mandos del instrumento que tengas seleccionado.
 
 ![Demostración](docs/demo.gif)
@@ -89,6 +91,7 @@ Para quitarlo, abre `DESINSTALAR.bat`.
 - `Turbo/`: el programa del PC, en Python
 - `VST/`: parámetros y páginas de cada plugin
 - `docs/`: vídeo, imágenes y plantilla
+- `English/`: la misma versión, en inglés
 
 ## Licencia
 
@@ -101,7 +104,3 @@ Creado por **Guspan, Habitaculo Perfecto Studios (HP Studio)**, con ayuda de Cla
 La documentación del protocolo de la pantalla parte del trabajo de [bcrowe306/MPC-Studio-Black](https://github.com/bcrowe306/MPC-Studio-Black).
 
 Proyecto independiente, sin relación con Akai Professional, Reason Studios ni los fabricantes de los plugins. Las marcas son de sus dueños.
-
----
-
-**English:** Turns the Akai MPC Renaissance into a full Reason controller on Windows, without Akai's software. Its display shows the controls of the selected instrument. Install loopMIDI with a port named `HP STUDIO`, run `INSTALAR.bat`, then add the *HP Studio - MPC Renaissance Turbo* surface in Reason using the ports listed above. The interface is in Spanish.

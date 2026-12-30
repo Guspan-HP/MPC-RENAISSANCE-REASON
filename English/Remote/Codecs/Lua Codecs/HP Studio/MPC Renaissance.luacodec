@@ -1,0 +1,19 @@
+version={2,4,0}
+
+function remote_supported_control_surfaces()
+  local surfaces={
+    { manufacturer="HP Studio", model="MPC Renaissance",
+      source="MPC Renaissance.lua", picture="MPC Renaissance.png",
+      in_ports={{description="MPC Public (input)"}},
+      out_ports={{description="MPC Public (output)"}},
+      has_keyboard=true,
+      setup_info_text="Choose the MPC Public port for both input and output." },
+    { manufacturer="HP Studio", model="MPC Renaissance Turbo",
+      source="MPC Renaissance.lua", picture="MPC Renaissance.png",
+      in_ports={{description="MPC Public (input)"},{description="HP STUDIO (clock)", optional=true}},
+      out_ports={{description="Virtual cable (output)"}},
+      has_keyboard=true,
+      setup_info_text="Input 1: MPC Public. Input 2 (clock): HP STUDIO. Output: HP STUDIO." },
+  }
+  return surfaces
+end

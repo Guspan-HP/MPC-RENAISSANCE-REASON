@@ -1,0 +1,7 @@
+# LFO: 4 identical modules
+TITLE: LITTLE LFO
+LFO 1: ON=Active 1, WAVE=Waveform1, FREQ=Frequency 1, SYNC=Frequency Synced 1, AMP=Amplitude 1, PHASE=Phase 1, PW=Pulse Width 1, FINE=Fine 1, SOURCE=Source 1, F MIDI=Frequency Midi 1, KEYSYNC=Keyboard Sync 1, PORTA=Portamento 1, AM=Amplitude Modulation 1, FM=Frequency Modulation 1, PM=Phase Modulation 1, MOD SYN=Modulation Sync 1
+LFO 2: ON=Active 2, WAVE=Waveform2, FREQ=Frequency 2, SYNC=Frequency Synced 2, AMP=Amplitude 2, PHASE=Phase 2, PW=Pulse Width 2, FINE=Fine 2, SOURCE=Source 2, F MIDI=Frequency Midi 2, KEYSYNC=Keyboard Sync 2, PORTA=Portamento 2, AM=Amplitude Modulation 2, FM=Frequency Modulation 2, PM=Phase Modulation 2, MOD SYN=Modulation Sync 2
+LFO 3: ON=Active 3, WAVE=Waveform3, FREQ=Frequency 3, SYNC=Frequency Synced 3, AMP=Amplitude 3, PHASE=Phase 3, PW=Pulse Width 3, FINE=Fine 3, SOURCE=Source 3, F MIDI=Frequency Midi 3, KEYSYNC=Keyboard Sync 3, PORTA=Portamento 3, AM=Amplitude Modulation 3, FM=Frequency Modulation 3, PM=Phase Modulation 3, MOD SYN=Modulation Sync 3
+LFO 4: ON=Active 4, WAVE=Waveform4, FREQ=Frequency 4, SYNC=Frequency Synced 4, AMP=Amplitude 4, PHASE=Phase 4, PW=Pulse Width 4, FINE=Fine 4, SOURCE=Source 4, F MIDI=Frequency Midi 4, KEYSYNC=Keyboard Sync 4, PORTA=Portamento 4, AM=Amplitude Modulation 4, FM=Frequency Modulation 4, PM=Phase Modulation 4, MOD SYN=Modulation Sync 4
+AMP [E1,2,3,4]: ATTACK=Attack, DECAY=Decay, SUSTAIN=Sustain, RELEASE=Release, VOLUME=Volume, LEGATO=Legato

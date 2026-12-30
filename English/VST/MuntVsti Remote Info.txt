@@ -1,0 +1,43 @@
+Scope
+Manufacturer	Model
+Falcosoft	vst.MNTV.MuntVsti
+Note: Will match scope definitions for vst.MNTV.MuntVsti or vst.MNTV
+
+Remotable	Min	Max	Input type	Output type
+Proxy Pitch Bend	-8192	8191	Value	ValueOutput
+Proxy Mod Wheel	0	127	Value	ValueOutput
+Proxy Enabled	0	2	-	ValueOutput
+Proxy Note On Indicator	0	1	-	ValueOutput
+Proxy CV Input Indicator	0	1	-	ValueOutput
+Proxy Parameter Automation Indicator	0	1	-	ValueOutput
+Proxy Input Audio Meter	0	20	-	ValueOutput
+Proxy Output Audio Meter	0	20	-	ValueOutput
+Proxy Power Button	0	1	-	ValueOutput
+Transpose	0	4194304	Value	ValueOutput
+Output Gain	0	4194304	Value	ValueOutput
+Reverb Output Gain	0	4194304	Value	ValueOutput
+Reverse Stereo	0	4194304	Value	ValueOutput
+Midi Delay Mode	0	4194304	Value	ValueOutput
+DAC Input Mode	0	4194304	Value	ValueOutput
+Reverb Mode	0	4194304	Value	ValueOutput
+Reverb Time	0	4194304	Value	ValueOutput
+Reverb Level	0	4194304	Value	ValueOutput
+Reset	0	4194304	Value	ValueOutput
+Max. Partials	0	4194304	Value	ValueOutput
+Use 32 bit Float	0	4194304	Value	ValueOutput
+Emulv21(Double Volume)	0	4194304	Value	ValueOutput
+Nice Amp Ramp	0	4194304	Value	ValueOutput
+Multithreaded Synths	0	4194304	Value	ValueOutput
+Nice Partial Mixing	0	4194304	Value	ValueOutput
+Nice Panning	0	4194304	Value	ValueOutput
+Dual Synth Mode	0	4194304	Value	ValueOutput
+React to GM/GS Resets	0	4194304	Value	ValueOutput
+Device Name	0	0	-	TextOutput
+Patch Name	0	0	-	TextOutput
+Select Patch Delta	0	0	Delta	TextOutput
+Select Previous Patch	0	0	Trig	TextOutput
+Select Next Patch	0	0	Trig	TextOutput
+Select Program Delta	0	0	Delta	TextOutput
+Select Previous Program	0	0	Trig	TextOutput
+Select Next Program	0	0	Trig	TextOutput
+Proxy Open Plugin Window	0	1	Toggle	ValueOutput

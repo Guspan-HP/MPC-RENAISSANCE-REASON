@@ -1,0 +1,4 @@
+TITLE: RS VIV
+TONE: FLAVOR=Flavor, TANG=Tang, NOISE=Noise, CHORUS=Chorus, MODE=Mode, OCTAVE=Pitch Octave, SEMI=Pitch Semitone, CENT=Pitch Cent
+FILTER [F1,2 E5,6,7,8]: FREQ=Cutoff, RES=Resonance, ENV AMT=Env Amount, MIX=Filter Mix, ATTACK=Attack, DECAY=Decay, SUSTAIN=Sustain, RELEASE=Release
+GLOBAL: F TYPE=Filter Type, SLOPE=Slope, PIT TRK=Pitch Track, VOLUME=Volume, POLY=Polyphony, LEG TIM=Legato Time, LEG CUR=Legato Curve, BEND=Bend Range
