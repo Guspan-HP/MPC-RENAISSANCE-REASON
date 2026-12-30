@@ -25,7 +25,7 @@ ESTADO = os.path.join(CARPETA, "estado.json")
 MODO = os.path.join(CARPETA, "modo.txt")
 VER = os.path.join(CARPETA, "ver.txt")
 CONOCE = os.path.join(CARPETA, "reason_visto.txt")
-LUCES = [2, 3, 5, 6, 8, 11, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 53, 67, 73, 80, 82, 112, 113]
+LUCES = [2, 3, 5, 6, 8, 11] + list(range(16, 32)) + [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 53, 67, 73, 80, 82, 112, 113]
 REGISTRO = os.path.join(CARPETA, "registro.txt")
 
 # ---------------------------------------------------------------- fuentes
@@ -113,6 +113,7 @@ def msg_fila(modelo, y, fila):
 class Pantalla:
     def __init__(self, enviar, modelo):
         self.enviar, self.modelo, self.anterior = enviar, modelo, [None] * ALTO
+        self.entre = None                                  # se llama entre filas: las luces no esperan a la pantalla
 
     def dibuja(self, l):
         n = 0
@@ -122,6 +123,8 @@ class Pantalla:
                 self.enviar(msg_fila(self.modelo, y, l.f[y]))
                 self.anterior[y] = bytearray(l.f[y])
                 n += 1
+                if self.entre and n % 6 == 0:
+                    self.entre()
         return n
 
 
@@ -695,13 +698,13 @@ class Puente:
             self.recibido += 1
         elif b[:4] == [0xF0, 0x7D, 0x48, 0x52]:            # luces: tipo, numero, color
             for k in range(4, len(b) - 3, 3):
-                self.enviar([0xB9 if b[k] else 0xB0, b[k + 1], b[k + 2]])
+                self.enviar([(0xB0, 0xB9, 0xB1)[b[k] % 3], b[k + 1], b[k + 2]])
 
     def dibuja(self):
         # tras arrancar espera a tener las fichas basicas
-        if self.toca and 1 in self.fichas and 2 in self.fichas:
+        toca, self.toca = self.toca, False                 # lo que llegue mientras dibuja, para la proxima
+        if toca and 1 in self.fichas and 2 in self.fichas:
             self.pant.dibuja(dibuja(self.nombres.aplica(self.fichas)))
-        self.toca = False
 
 
 def busca(clase, claves):
@@ -832,6 +835,13 @@ def principal(rtmidi):
         time.sleep(0.05)
     sal.send_message([0xB9, PADS[-1], 0])
 
+    def atiende():
+        m, n = ent.get_message(), 0
+        while m and n < 20:
+            p.recibe(m[0])
+            m, n = ent.get_message(), n + 1
+
+    p.pant.entre = atiende
     con_reason, ultimo, hasta, luz = False, 0, 0, None
     recupera, ajena, freno = [], None, 0
     inv, guarda = "", 0
@@ -845,6 +855,8 @@ def principal(rtmidi):
             sal.send_message([0xB9, n, 0])
         for n in LUCES:
             sal.send_message([0xB0, n, 0])
+        for n in range(16, 32):                            # anillos de los Q-Links apagados
+            sal.send_message([0xB1, n, 0])
 
     try:
         while True:
@@ -920,6 +932,7 @@ def principal(rtmidi):
                     sal.send_message([0xF0, 0x47, 0x7F, MODELO, 0x62, 0x00, 0x01, 0x02, 0xF7])
                     time.sleep(0.25)
                     p.pant = Pantalla(sal.send_message, MODELO)
+                    p.pant.entre = atiende
                     p.toca = True
                 pagina = p.aparatos.mira(p.fichas, ahora)
                 if pagina:

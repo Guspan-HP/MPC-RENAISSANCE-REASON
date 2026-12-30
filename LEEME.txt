@@ -64,6 +64,8 @@ La rueda (en PROG) y DATA + / - cambian el programa. Si en Reason estaba
 apagado el cambio de programa, se enciende al girar.
 La MPC no conoce los valores del aparato: los mandos empiezan en un valor
 normal (volumen 100, panorama y filtro al centro) la primera vez.
+Un guion (-) indica que Reason no ha mandado nada a ese mando. Si al abrir una
+cancion hay numeros, esos valores se envian al aparato y cambian su sonido.
 S5000: solo responde a lo que tenga asignado cada programa.
 MC-909, pistas de bateria: en la pagina PADS pulsa F6 otra vez y los 16 pads del
 banco A pasan a ser los 16 de la MC-909 (se recuerda por pista). F6 de nuevo:
@@ -89,6 +91,8 @@ Paginas e instrumento
   CURSOR ARR/ABA   Pista anterior / siguiente
   DATA + / -       Patch siguiente / anterior  (tempo +1 / -1)
   Q-Links          Izquierda de la pantalla: Q1-Q8; derecha: Q9-Q16
+                   El anillo de luces se llena con el valor; en las selecciones
+                   marca la posicion, y en el panorama sale desde el centro
   Q-LINK TRIGGER   Ajuste fino de los Q-Links  (invierte el ultimo movido, en VST)
 
 Rueda: los botones de debajo eligen que hace

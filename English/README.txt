@@ -72,6 +72,8 @@ selected on the unit. The wheel (in PROG mode) and DATA + / - change the
 program. If program change was off in Reason, turning the wheel enables it.
 The MPC does not know the values of the unit: the first time you turn a knob
 it starts from a normal value (volume 100, pan and filter centred).
+A dash (-) means Reason has sent nothing to that knob. If a song opens with
+numbers there, those values are sent to the unit and change its sound.
 S5000: it only responds to what each program has assigned.
 MC-909 drum tracks: on the PADS page press F6 again and the 16 pads of bank A
 become the 16 pads of the MC-909 (remembered per track). F6 again: notes in
@@ -97,6 +99,8 @@ Pages and instrument
   CURSOR UP/DOWN   Previous / next track
   DATA + / -       Next / previous patch  (tempo +1 / -1)
   Q-Links          Left half of the display: Q1-Q8; right half: Q9-Q16
+                   The light ring fills with the value; for selections it marks
+                   the position, and for pan it starts from the centre
   Q-LINK TRIGGER   Fine adjustment  (invert the last one turned, in VSTs)
 
 Wheel: the buttons below choose what it does

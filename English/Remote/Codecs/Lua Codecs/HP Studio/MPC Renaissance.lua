@@ -4,134 +4,134 @@
 
 PANTALLAS = {
   ["SUBTRACTOR"] = {
-    { "OSC", {"WAVE 2","OCT 2","SEMI 2","CENT 2","WAVE 1","OCT 1","SEMI 1","CENT 1","PHASE 2","MODE 2","OSC2 ON","RINGMOD","PHASE 1","MODE 1","MIX","FM"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "ENV", {"MA","MD","MS","MR","FA","FD","FS","FR"}, {{"E",5,6,7,8},{"E",1,2,3,4}} },
-    { "LFO", {"SYNC","MOD AMT","MOD DST","","L1 RATE","L1 AMT","L1 WAVE","L1 DEST","","","","","L2 RATE","L2 AMT","L2 DLY","L2 DEST"}, {} },
-    { "FILT 2", {"N LEVEL","","","","TYPE","F2 ON","F2 FREQ","F2 RES","","","","","F2 LINK","NOISE","N DEC","N COLOR"}, {} },
-    { "GLOBAL", {"W FREQ","W RES","W LFO","","LEVEL","PORTA","POLY","LEGATO","","","","","BEND","V AMP","V F ENV","V FM"}, {} },
+    { "OSC", {"WAVE 2","OCT 2","SEMI 2","CENT 2","WAVE 1","OCT 1","SEMI 1","CENT 1","PHASE 2","MODE 2","OSC2 ON","RINGMOD","PHASE 1","MODE 1","MIX","FM"}, {}, a="1113111321112122" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "ENV", {"MA","MD","MS","MR","FA","FD","FS","FR"}, {{"E",5,6,7,8},{"E",1,2,3,4}}, a="22222222" },
+    { "LFO", {"SYNC","MOD AMT","MOD DST","","L1 RATE","L1 AMT","L1 WAVE","L1 DEST","","","","","L2 RATE","L2 AMT","L2 DLY","L2 DEST"}, {}, a="1210221100002221" },
+    { "FILT 2", {"N LEVEL","","","","TYPE","F2 ON","F2 FREQ","F2 RES","","","","","F2 LINK","NOISE","N DEC","N COLOR"}, {}, a="2000112200001122" },
+    { "GLOBAL", {"W FREQ","W RES","W LFO","","LEVEL","PORTA","POLY","LEGATO","","","","","BEND","V AMP","V F ENV","V FM"}, {}, a="3330221100001333" },
   },
   ["THOR"] = {
-    { "OSC", {"O2 TUNE","O2 MOD","O3 TYPE","O3 OCT","O1 TYPE","O1 OCT","O1 SEMI","O1 TUNE","O3 SEMI","O3 TUNE","O3 MOD","AM 2-1","O1 MOD","O2 TYPE","O2 OCT","O2 SEMI"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","DRIVE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F2 F3", {"F3 TYPE","F3 FREQ","F3 RES","F3 ENV","F2 TYPE","F2 FREQ","F2 RES","F2 ENV","F3 DRV","F3 KBD","SHAPER","SHP DRV","F2 DRV","F2 KBD","F1 TYPE","F1 KBD"}, {} },
-    { "ENV", {"M ATT","M DEC","M REL","M DLY","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8},{"E",1,2,0,3}} },
-    { "LFO FX", {"CHO AMT","CHO MIX","DELAY","DLY TIM","L1 RATE","L1 WAVE","L1 DLY","L2 RATE","DLY FB","DLY RAT","DLY AMT","DLY MIX","L2 WAVE","L2 DLY","CHORUS","CHO RAT"}, {} },
-    { "GLOBAL", {"PAN","LEVEL","PORTA","POLY","ROT 1","ROT 2","BUT 1","BUT 2","","","","","OSC1-2","BALANCE","OSC 3","GAIN"}, {} },
+    { "OSC", {"O2 TUNE","O2 MOD","O3 TYPE","O3 OCT","O1 TYPE","O1 OCT","O1 SEMI","O1 TUNE","O3 SEMI","O3 TUNE","O3 MOD","AM 2-1","O1 MOD","O2 TYPE","O2 OCT","O2 SEMI"}, {}, a="3211111313222111" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","DRIVE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "F2 F3", {"F3 TYPE","F3 FREQ","F3 RES","F3 ENV","F2 TYPE","F2 FREQ","F2 RES","F2 ENV","F3 DRV","F3 KBD","SHAPER","SHP DRV","F2 DRV","F2 KBD","F1 TYPE","F1 KBD"}, {}, a="1222122222122212" },
+    { "ENV", {"M ATT","M DEC","M REL","M DLY","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8},{"E",1,2,0,3}}, a="22222222" },
+    { "LFO FX", {"CHO AMT","CHO MIX","DELAY","DLY TIM","L1 RATE","L1 WAVE","L1 DLY","L2 RATE","DLY FB","DLY RAT","DLY AMT","DLY MIX","L2 WAVE","L2 DLY","CHORUS","CHO RAT"}, {}, a="2212212222221212" },
+    { "GLOBAL", {"PAN","LEVEL","PORTA","POLY","ROT 1","ROT 2","BUT 1","BUT 2","","","","","OSC1-2","BALANCE","OSC 3","GAIN"}, {}, a="3221221100002322" },
   },
   ["EUROPA"] = {
-    { "OSC 1", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {} },
-    { "OSC 2", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {} },
-    { "OSC 3", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","DRIVE","TYPE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "MOD", {"E1 RATE","E2 RATE","E3 RATE","E4 RATE","L1 RATE","L1 WAVE","L1 DLY","L2 RATE","F KBD","F MOD","F VEL","PORTA","L2 WAVE","L2 DLY","L3 RATE","L3 WAVE"}, {} },
-    { "FX", {"MOD AMT","MOD RAT","EQ FREQ","EQ GAIN","DRIVE","DIST","DELAY","DLY FB","CP THR","CP RAT","DLY PAN","MASTER","REVERB","RV DEC","RV SIZE","RV DAMP"}, {} },
+    { "OSC 1", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {}, a="2212112222231122" },
+    { "OSC 2", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {}, a="2212112222231122" },
+    { "OSC 3", {"MOD 1","MOD 2","UNI CNT","DETUNE","ON","WAVE","SHAPE","SHP AMT","SPREAD","FLT FRQ","FLT RES","PAN","OCT","SEMI","TUNE","LEVEL"}, {}, a="2212112222231122" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","DRIVE","TYPE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222221" },
+    { "MOD", {"E1 RATE","E2 RATE","E3 RATE","E4 RATE","L1 RATE","L1 WAVE","L1 DLY","L2 RATE","F KBD","F MOD","F VEL","PORTA","L2 WAVE","L2 DLY","L3 RATE","L3 WAVE"}, {}, a="2222212222221221" },
+    { "FX", {"MOD AMT","MOD RAT","EQ FREQ","EQ GAIN","DRIVE","DIST","DELAY","DLY FB","CP THR","CP RAT","DLY PAN","MASTER","REVERB","RV DEC","RV SIZE","RV DAMP"}, {}, a="2222222222322222" },
   },
   ["GRAIN"] = {
-    { "SAMPLE", {"OCT","SEMI","TUNE","FORMANT","POS","END","SPEED","MOTION","X FADE","SPREAD","P JITT","LEVEL","JITTER","ALGOR","LENGTH","RATE"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","TYPE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "OSC", {"LEVEL","PORTA","PAN","GAIN","ON","WAVE","OCT","MOD"}, {} },
-    { "LFO", {"L2 WAVE","L2 DLY","L3 RATE","L3 WAVE","L1 RATE","L1 WAVE","L1 DLY","L2 RATE"}, {} },
-    { "FX", {"MOD AMT","MOD RAT","EQ FREQ","EQ GAIN","DRIVE","DIST","DELAY","DLY FB","CP THR","CP RAT","DLY PAN","MASTER","REVERB","RV DEC","RV SIZE","RV DAMP"}, {} },
+    { "SAMPLE", {"OCT","SEMI","TUNE","FORMANT","POS","END","SPEED","MOTION","X FADE","SPREAD","P JITT","LEVEL","JITTER","ALGOR","LENGTH","RATE"}, {}, a="1122222122222122" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","TYPE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222221" },
+    { "OSC", {"LEVEL","PORTA","PAN","GAIN","ON","WAVE","OCT","MOD"}, {}, a="22321112" },
+    { "LFO", {"L2 WAVE","L2 DLY","L3 RATE","L3 WAVE","L1 RATE","L1 WAVE","L1 DLY","L2 RATE"}, {}, a="12212122" },
+    { "FX", {"MOD AMT","MOD RAT","EQ FREQ","EQ GAIN","DRIVE","DIST","DELAY","DLY FB","CP THR","CP RAT","DLY PAN","MASTER","REVERB","RV DEC","RV SIZE","RV DAMP"}, {}, a="2222222222322222" },
   },
   ["MALSTROM"] = {
-    { "OSC A", {"OCT","SEMI","CENT","GAIN","ON","INDEX","MOTION","SHIFT","","","","","ATTACK","DECAY","SUSTAIN","RELEASE"}, {} },
-    { "OSC B", {"OCT","SEMI","CENT","GAIN","ON","INDEX","MOTION","SHIFT","","","","","ATTACK","DECAY","SUSTAIN","RELEASE"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","MODE","ENV AMT"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "FILT B", {"SHAPER","SHP MOD","SHP AMT","F A ON","F B ON","F B FRQ","F B RES","F B MOD"}, {} },
-    { "MOD", {"B ON","B RATE","B CURVE","B LEVEL","A ON","A RATE","A CURVE","A PITCH","B FILT","B MOD A","B MOTN","B SYNC","A INDEX","A SHIFT","A SYNC","A 1SHOT"}, {} },
-    { "GLOBAL", {"LEGATO","BEND","","","LEVEL","SPREAD","PORTA","POLY"}, {} },
+    { "OSC A", {"OCT","SEMI","CENT","GAIN","ON","INDEX","MOTION","SHIFT","","","","","ATTACK","DECAY","SUSTAIN","RELEASE"}, {}, a="1132123300002222" },
+    { "OSC B", {"OCT","SEMI","CENT","GAIN","ON","INDEX","MOTION","SHIFT","","","","","ATTACK","DECAY","SUSTAIN","RELEASE"}, {}, a="1132123300002222" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","MODE","ENV AMT"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222212" },
+    { "FILT B", {"SHAPER","SHP MOD","SHP AMT","F A ON","F B ON","F B FRQ","F B RES","F B MOD"}, {}, a="11211221" },
+    { "MOD", {"B ON","B RATE","B CURVE","B LEVEL","A ON","A RATE","A CURVE","A PITCH","B FILT","B MOD A","B MOTN","B SYNC","A INDEX","A SHIFT","A SYNC","A 1SHOT"}, {}, a="1213121333313311" },
+    { "GLOBAL", {"LEGATO","BEND","","","LEVEL","SPREAD","PORTA","POLY"}, {}, a="11002221" },
   },
   ["MONOTONE"] = {
-    { "OSC", {"FM ENV","PIT LFO","LFO RAT","LFO WAV","WAVE 1","OCT 1","WAVE 2","OCT 2","PORTA","VOLUME","","","PITCH 2","DETUNE","MIX","NOISE"}, {} },
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","DRIVE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F ENV", {"KEY","LFO","F VEL","A VEL","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}} },
-    { "FX", {"DLY TIM","DLY FB","PINGPNG","","CHORUS","CHO RAT","CHO SPR","DELAY"}, {} },
+    { "OSC", {"FM ENV","PIT LFO","LFO RAT","LFO WAV","WAVE 1","OCT 1","WAVE 2","OCT 2","PORTA","VOLUME","","","PITCH 2","DETUNE","MIX","NOISE"}, {}, a="2221111122001222" },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","DRIVE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "F ENV", {"KEY","LFO","F VEL","A VEL","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}}, a="22222222" },
+    { "FX", {"DLY TIM","DLY FB","PINGPNG","","CHORUS","CHO RAT","CHO SPR","DELAY"}, {}, a="12102222" },
   },
   ["KONG"] = {
-    { "DRUM", {"PAN","BUS FX","AUX 1","AUX 2","PITCH","DECAY","TONE","LEVEL"}, {{"K",0}} },
-    { "MODULE", {"FX1 P1","FX1 P2","FX2 P1","FX2 P2","M PITCH","M DEC","M VAR","M LEVEL"}, {{"K",0}} },
-    { "LEVEL", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {} },
-    { "PAN", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {} },
-    { "PITCH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {} },
-    { "MASTER", {"MST ON","MST P1","MST P2","LEVEL","BUS ON","BUS P1","BUS P2","BUS-MST"}, {} },
+    { "DRUM", {"PAN","BUS FX","AUX 1","AUX 2","PITCH","DECAY","TONE","LEVEL"}, {{"K",0}}, a="32223332" },
+    { "MODULE", {"FX1 P1","FX1 P2","FX2 P1","FX2 P2","M PITCH","M DEC","M VAR","M LEVEL"}, {{"K",0}}, a="22223222" },
+    { "LEVEL", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {}, a="2222222222222222" },
+    { "PAN", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {}, a="3333333333333333" },
+    { "PITCH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","DRUM 11","DRUM 12","DRUM 13","DRUM 14","DRUM 15","DRUM 16"}, {}, a="3333333333333333" },
+    { "MASTER", {"MST ON","MST P1","MST P2","LEVEL","BUS ON","BUS P1","BUS P2","BUS-MST"}, {}, a="12221222" },
   },
   ["REDRUM"] = {
-    { "LEVEL", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
-    { "PITCH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
-    { "LENGTH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
-    { "TONE", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
-    { "PAN", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
-    { "SEND 1", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {} },
+    { "LEVEL", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="2222222222001122" },
+    { "PITCH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="3333333333001122" },
+    { "LENGTH", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="2222222222001122" },
+    { "TONE", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="3322222223001122" },
+    { "PAN", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="3333333333001122" },
+    { "SEND 1", {"DRUM 1","DRUM 2","DRUM 3","DRUM 4","DRUM 5","DRUM 6","DRUM 7","DRUM 8","DRUM 9","DRUM 10","","","EDIT","STEPS","FLAM","MASTER"}, {}, a="2222222222001122" },
   },
   ["NN-XT"] = {
-    { "GLOBAL", {"RELEASE","MOD DEC","VOLUME","","FREQ","RES","ATTACK","DECAY"}, {} },
+    { "GLOBAL", {"RELEASE","MOD DEC","VOLUME","","FREQ","RES","ATTACK","DECAY"}, {}, a="33203333" },
   },
   ["NN19"] = {
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","MODE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F ENV", {"KBD","F ON","V F ENV","V AMP","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}} },
-    { "OSC LFO", {"L DEST","SPREAD","PORTA","POLY","START","OCT","SEMI","FINE","LEVEL","","","","OSC ENV","L RATE","L AMT","L WAVE"}, {} },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","MODE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222221" },
+    { "F ENV", {"KBD","F ON","V F ENV","V AMP","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}}, a="21332222" },
+    { "OSC LFO", {"L DEST","SPREAD","PORTA","POLY","START","OCT","SEMI","FINE","LEVEL","","","","OSC ENV","L RATE","L AMT","L WAVE"}, {}, a="1221211320003221" },
   },
   ["ID8"] = {
-    { "SOUND", {"SOUND","PRESET","","","PARAM 1","PARAM 2","VOLUME","CATEG"}, {} },
+    { "SOUND", {"SOUND","PRESET","","","PARAM 1","PARAM 2","VOLUME","CATEG"}, {}, a="11002221" },
   },
   ["KLANG"] = {
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}} },
-    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {} },
-    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {} },
-    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {} },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}}, a="11222222" },
+    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {}, a="22201211" },
+    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {}, a="21111222" },
+    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {}, a="22001222" },
   },
   ["HUMANA"] = {
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}} },
-    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {} },
-    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {} },
-    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {} },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}}, a="11222222" },
+    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {}, a="22201211" },
+    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {}, a="21111222" },
+    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {}, a="22001222" },
   },
   ["PANGEA"] = {
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}} },
-    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {} },
-    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {} },
-    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {} },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","KBD"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222222" },
+    { "F ENV", {"TYPE","ON","VEL","AMT","ATTACK","DECAY","SUSTAIN","RELEASE"}, {{"E",5,6,7,8}}, a="11222222" },
+    { "SOUND", {"FINE","A VEL","VOLUME","","INSTR","START","OCT","SEMI"}, {}, a="22201211" },
+    { "DELAY", {"AMOUNT","SYNC","SYN TIM","PINGPNG","ON","TIME","FEEDBK","DAMP"}, {}, a="21111222" },
+    { "REVERB", {"LO DAMP","AMOUNT","","","ON","TIME","PREDLY","HI DAMP"}, {}, a="22001222" },
   },
   ["RADICAL KEYS"] = {
-    { "SOUND", {"KEY DWN","KEY UP","PEDAL","RESON","CHARACT","BLEND","ATTACK","DECAY","","","","","RELEASE","TUNE","DRIFT","VOLUME"}, {} },
-    { "FX 1", {"EQ ON","EQ LO","EQ MID","EQ HI","TREM ON","TR DEPT","TR SPD","TR WID","COMP ON","COMP","","","OD ON","OD DRV","OD PRES","OD TYPE"}, {} },
-    { "FX 2", {"AMB TYP","","","","PH ON","PH RATE","PH DEPT","CHO ON","","","","","CHO INT","CHO MIX","AMB ON","AMB LEV"}, {} },
+    { "SOUND", {"KEY DWN","KEY UP","PEDAL","RESON","CHARACT","BLEND","ATTACK","DECAY","","","","","RELEASE","TUNE","DRIFT","VOLUME"}, {}, a="2222222200002222" },
+    { "FX 1", {"EQ ON","EQ LO","EQ MID","EQ HI","TREM ON","TR DEPT","TR SPD","TR WID","COMP ON","COMP","","","OD ON","OD DRV","OD PRES","OD TYPE"}, {}, a="1222122212001221" },
+    { "FX 2", {"AMB TYP","","","","PH ON","PH RATE","PH DEPT","CHO ON","","","","","CHO INT","CHO MIX","AMB ON","AMB LEV"}, {}, a="1000122100002212" },
   },
   ["RADICAL PIANO"] = {
-    { "SOUND", {"TUNE","DRIFT","KEY DWN","KEY UP","CHARACT","MIC 1","MIC 2","BLEND","PEDAL","RESON","","","ATTACK","DECAY","RELEASE","VOLUME"}, {} },
-    { "FX", {"AMB LEV","AMB TYP","WIDTH","COMP","EQ ON","EQ LO","EQ MID","EQ HI"}, {} },
+    { "SOUND", {"TUNE","DRIFT","KEY DWN","KEY UP","CHARACT","MIC 1","MIC 2","BLEND","PEDAL","RESON","","","ATTACK","DECAY","RELEASE","VOLUME"}, {}, a="2222111222002222" },
+    { "FX", {"AMB LEV","AMB TYP","WIDTH","COMP","EQ ON","EQ LO","EQ MID","EQ HI"}, {}, a="21221222" },
   },
   ["COMBINATOR"] = {
-    { "CONTROL", {"BUT 1","BUT 2","BUT 3","BUT 4","ROT 1","ROT 2","ROT 3","ROT 4"}, {} },
+    { "CONTROL", {"BUT 1","BUT 2","BUT 3","BUT 4","ROT 1","ROT 2","ROT 3","ROT 4"}, {}, a="11112222" },
   },
   ["DR OCTO REX"] = {
-    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","MODE"}, {{"F",5,6},{"E",1,2,3,4}} },
-    { "GLOBAL", {"LEVEL","OCT","FINE","OSC ENV","L RATE","L AMT","L WAVE","L DEST"}, {} },
+    { "FILTER", {"ATTACK","DECAY","SUSTAIN","RELEASE","FREQ","RES","ENV AMT","MODE"}, {{"F",5,6},{"E",1,2,3,4}}, a="22222221" },
+    { "GLOBAL", {"LEVEL","OCT","FINE","OSC ENV","L RATE","L AMT","L WAVE","L DEST"}, {}, a="21332211" },
   },
   ["MIXER"] = {
-    { "LEVEL", {"LEVEL 1","LEVEL 2","LEVEL 3","LEVEL 4","LEVEL 5","LEVEL 6","LEVEL 7","LEVEL 8","PAN 1","PAN 2","PAN 3","PAN 4","PAN 5","PAN 6","PAN 7","PAN 8"}, {{"M",0}} },
-    { "SENDS", {"S2 CH1","S2 CH2","S2 CH3","S2 CH4","S1 CH1","S1 CH2","S1 CH3","S1 CH4","S2 CH5","S2 CH6","S2 CH7","S2 CH8","S1 CH5","S1 CH6","S1 CH7","S1 CH8"}, {} },
-    { "EQ", {"LO CH1","LO CH2","LO CH3","LO CH4","HI CH1","HI CH2","HI CH3","HI CH4","LO CH5","LO CH6","LO CH7","LO CH8","HI CH5","HI CH6","HI CH7","HI CH8"}, {} },
-    { "COMP", {"RAT CH1","RAT CH2","RAT CH3","RAT CH4","THR CH1","THR CH2","THR CH3","THR CH4","RAT CH5","RAT CH6","RAT CH7","RAT CH8","THR CH5","THR CH6","THR CH7","THR CH8"}, {} },
-    { "MUTE", {"SOLO 1","SOLO 2","SOLO 3","SOLO 4","MUTE 1","MUTE 2","MUTE 3","MUTE 4","SOLO 5","SOLO 6","SOLO 7","SOLO 8","MUTE 5","MUTE 6","MUTE 7","MUTE 8"}, {} },
-    { "MASTER", {"RET 1","RET 2","RET 3","RET 4","LEVEL","CTRL RM","THRESH","RATIO","RET 5","RET 6","RET 7","RET 8","ATTACK","RELEASE","MAKE UP","COMP ON"}, {} },
+    { "LEVEL", {"LEVEL 1","LEVEL 2","LEVEL 3","LEVEL 4","LEVEL 5","LEVEL 6","LEVEL 7","LEVEL 8","PAN 1","PAN 2","PAN 3","PAN 4","PAN 5","PAN 6","PAN 7","PAN 8"}, {{"M",0}}, a="2222222233333333" },
+    { "SENDS", {"S2 CH1","S2 CH2","S2 CH3","S2 CH4","S1 CH1","S1 CH2","S1 CH3","S1 CH4","S2 CH5","S2 CH6","S2 CH7","S2 CH8","S1 CH5","S1 CH6","S1 CH7","S1 CH8"}, {}, a="2222222222222222" },
+    { "EQ", {"LO CH1","LO CH2","LO CH3","LO CH4","HI CH1","HI CH2","HI CH3","HI CH4","LO CH5","LO CH6","LO CH7","LO CH8","HI CH5","HI CH6","HI CH7","HI CH8"}, {}, a="3333333333333333" },
+    { "COMP", {"RAT CH1","RAT CH2","RAT CH3","RAT CH4","THR CH1","THR CH2","THR CH3","THR CH4","RAT CH5","RAT CH6","RAT CH7","RAT CH8","THR CH5","THR CH6","THR CH7","THR CH8"}, {}, a="2222222222222222" },
+    { "MUTE", {"SOLO 1","SOLO 2","SOLO 3","SOLO 4","MUTE 1","MUTE 2","MUTE 3","MUTE 4","SOLO 5","SOLO 6","SOLO 7","SOLO 8","MUTE 5","MUTE 6","MUTE 7","MUTE 8"}, {}, a="1111111111111111" },
+    { "MASTER", {"RET 1","RET 2","RET 3","RET 4","LEVEL","CTRL RM","THRESH","RATIO","RET 5","RET 6","RET 7","RET 8","ATTACK","RELEASE","MAKE UP","COMP ON"}, {}, a="2222222122221121" },
   },
   ["MIDI OUT"] = {
-    { "GENERAL", {"SUSTAIN","PORTA T","PORTA","AFTER","VOLUME","PAN","EXPRES","MOD"}, {} },
-    { "S5000", {"BREATH","FOOT","EXPRES","AFTER","VOLUME","PAN","MOD","SUSTAIN"}, {} },
-    { "MC-909", {"VOLUME","PAN","EXPRES","REVERB","CUTOFF","RESON","ATTACK","DECAY","BALANCE","SUSTAIN","BREATH","FOOT","RELEASE","MOD","PORTA T","PORTA"}, {} },
-    { "OP-1", {"","","","","CC 1","CC 2","CC 3","CC 4"}, {} },
-    { "CC", {"CC 80","CC 81","CC 82","CC 83","CC 12","CC 13","CC 16","CC 17","CC 91","CC 93","CC 94","CC 95","CC 18","CC 19","CC 20","CC 21"}, {} },
-    { "PADS", {}, {{"P",0}} },
+    { "GENERAL", {"SUSTAIN","PORTA T","PORTA","AFTER","VOLUME","PAN","EXPRES","MOD"}, {}, a="12122322" },
+    { "S5000", {"BREATH","FOOT","EXPRES","AFTER","VOLUME","PAN","MOD","SUSTAIN"}, {}, a="22222321" },
+    { "MC-909", {"VOLUME","PAN","EXPRES","REVERB","CUTOFF","RESON","ATTACK","DECAY","BALANCE","SUSTAIN","BREATH","FOOT","RELEASE","MOD","PORTA T","PORTA"}, {}, a="2322222231222221" },
+    { "OP-1", {"","","","","CC 1","CC 2","CC 3","CC 4"}, {}, a="00002222" },
+    { "CC", {"CC 80","CC 81","CC 82","CC 83","CC 12","CC 13","CC 16","CC 17","CC 91","CC 93","CC 94","CC 95","CC 18","CC 19","CC 20","CC 21"}, {}, a="2222222222222222" },
+    { "PADS", {}, {{"P",0}}, a="" },
   },
   ["CHANNEL"] = {
-    { "CHANNEL", {"FX ON 2","SEND 2","","","LEVEL","PAN","WIDTH","GAIN","","","","","MUTE","SOLO","FX ON 1","SEND 1"}, {} },
-    { "EQ", {"LMF Q","LF GAIN","LF FREQ","LPF ON","EQ ON","HF GAIN","HF FREQ","HMF GN","LPF","HPF ON","HPF","","HMF FRQ","HMF Q","LMF GN","LMF FRQ"}, {} },
-    { "DYNAMICS", {"G RANGE","G HOLD","G REL","","COMP ON","THRESH","RATIO","RELEASE","","","","","PEAK","FAST","GATE ON","G THR"}, {} },
+    { "CHANNEL", {"FX ON 2","SEND 2","","","LEVEL","PAN","WIDTH","GAIN","","","","","MUTE","SOLO","FX ON 1","SEND 1"}, {}, a="1200232300001112" },
+    { "EQ", {"LMF Q","LF GAIN","LF FREQ","LPF ON","EQ ON","HF GAIN","HF FREQ","HMF GN","LPF","HPF ON","HPF","","HMF FRQ","HMF Q","LMF GN","LMF FRQ"}, {}, a="2321132321202232" },
+    { "DYNAMICS", {"G RANGE","G HOLD","G REL","","COMP ON","THRESH","RATIO","RELEASE","","","","","PEAK","FAST","GATE ON","G THR"}, {}, a="2220122200001112" },
   },
 }
 --@VST INICIO
@@ -188,6 +188,7 @@ msg, msg_t = nil, -10000
 
 idx = {}                   -- nombre de control -> indice
 ajena = 0                   -- notas de pads que no son de la MPC en modo normal
+ligado = nil                 -- si el anillo de luces mueve el contador del Q-Link (se averigua al girar)
 padnum = {}                -- nota del pad -> 1..16
 sonando = {}               -- pad -> nota enviada al pulsar
 kn = {}                    -- estado de cada Q-Link
@@ -322,7 +323,14 @@ function ficha()                                     -- "SUBTRACTOR;2"
   if not p then return "NINGUNO", 1 end
   return string.sub(s, 1, p - 1), tonumber(string.sub(s, p + 1)) or 1
 end
+function sin_enviar(i)                                -- aparatos MIDI: Reason no ha mandado nada a este controlador
+  local nom, n = ficha()
+  if nom ~= "MIDI OUT" or valor("Q-Link " .. i) > 0 then return false end
+  local d = PANTALLAS[nom]
+  return not tocado[texto("Pista") .. "/" .. etiqueta(d[n] or d[1], i)]
+end
 function lectura(q)                                  -- valor en texto; los VST sin unidades salen en %
+  if sin_enviar(tonumber(string.sub(q, 8))) then return "-" end
   local s = remote.get_item_text_value(idx[q]) or ""
   local n = tonumber(s)
   if n and math.abs(n) > 9999 then
@@ -733,6 +741,18 @@ function luces()
     elseif en_pads() and nombre_pad(i) == "" then c = 0 end   -- la RD-9 no suena con este pad
     leds[1000 + PADS[i]] = c
   end
+  local dn, dp = ficha()
+  local dd = PANTALLAS[dn]
+  local an = dd and (dd[dp] or dd[1]).a
+  for i = 1, 16 do                                    -- anillos de los Q-Links: valor real
+    leds[15 + i], leds[2015 + i] = 0, 0
+    if activo("Q-Link " .. i) and not cancion then
+      leds[15 + i] = suelo(nivel(i) * 127)
+      leds[2015 + i] = tonumber(string.sub(an or "", i, i)) or 2   -- 1 posicion, 2 se llena, 3 desde el centro
+      if leds[2015 + i] == 0 then leds[2015 + i] = 2 end
+      if sin_enviar(i) then leds[2015 + i] = 0 end
+    end
+  end
   for b = 0, 3 do if b == banco then leds[35 + b] = 2 else leds[35 + b] = 0 end end
   local function luz(n, on, color) if on then leds[n] = color or 1 else leds[n] = 0 end end
   for n in pairs(RUEDAS) do luz(n, n == rueda) end
@@ -803,6 +823,13 @@ function pulsa(ev, n) manda(ev, n, 1); manda(ev, n, 0) end
 function gira(ev, i, nuevo)
   local k, n, ahora = kn[i], "Q-Link " .. i, remote.get_time_ms()
   local viejo = k.abs
+  -- el anillo de luces puede mover o no el contador del mando: se parte del valor mas cercano
+  if k.anillo and viejo and math.abs(k.anillo - viejo) > 12 then     -- lejos uno de otro: se ve cual manda
+    ligado = math.abs(nuevo - k.anillo) < math.abs(nuevo - viejo)
+  end
+  if k.anillo and ligado ~= false and (viejo and math.abs(nuevo - k.anillo) < math.abs(nuevo - viejo)
+                   or not viejo and math.abs(nuevo - k.anillo) <= 24) then viejo = k.anillo end
+  k.anillo = nil; ledsenv[15 + i] = nil
   k.abs = nuevo
   if not viejo or not activo(n) or nuevo == viejo then return end
   girado = texto("Dispositivo") .. "/" .. i
@@ -1226,7 +1253,20 @@ function remote_deliver_midi(maximo, puerto)
   local out, bytes = {}, 0
   luces()
   local paq = {240, 125, 72, 82}
+  for k = 2016, 2031 do                              -- antes que el valor, el estilo del anillo
+    if ledsenv[k] ~= leds[k] then
+      ledsenv[k] = leds[k]; ledsenv[k - 2000] = nil
+      if TURBO then table.insert(paq, 2); table.insert(paq, k - 2000); table.insert(paq, leds[k])
+      else
+        local ev = {177, k - 2000, leds[k]}
+        ev.size = 3; ev.port = 1
+        table.insert(out, ev); bytes = bytes + 3
+      end
+    end
+    leds[k] = nil
+  end
   for k, c in pairs(leds) do
+    if ledsenv[k] ~= c and k >= 16 and k <= 31 then kn[k - 15].anillo = c end
     if ledsenv[k] ~= c and TURBO then
       ledsenv[k] = c
       if k >= 1000 then table.insert(paq, 1); table.insert(paq, k - 1000) else table.insert(paq, 0); table.insert(paq, k) end

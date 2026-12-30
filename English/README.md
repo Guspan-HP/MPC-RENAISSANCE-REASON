@@ -17,7 +17,7 @@ Use the **Akai MPC Renaissance** as a full **Reason** controller, without Akai's
 ## What it does
 
 - **A screen for every instrument:** Subtractor, Thor, Europa, Grain, Malström, Monotone, Kong, Redrum, NN-XT, NN19, Dr. Octo Rex, Combinator, mixer and more.
-- **16 Q-Links:** they control the parameters on the page. Filter and envelope curves are drawn as you turn.
+- **16 Q-Links:** they control the parameters on the page. Filter and envelope curves are drawn as you turn. The light rings show the real value: they fill up for continuous controls, mark the position for selections and start from the centre for pan.
 - **Pads:** notes, scales, 16 levels, Redrum steps and patterns, mute and solo.
 - **NOTE REPEAT** locked to the song's grid. Change the rate live with the wheel or F1 to F6, without releasing the pad.
 - **Pad lights:** colours by sound and a flash on every hit, in four styles.
@@ -101,6 +101,7 @@ Ready to use: OP-X PRO-3, RB338 Smuggler, Spectra, Nautilus, RS_VIV, Little LFO,
 
 ## Troubleshooting
 
+- **An external device changes its sound when the song opens:** Reason sends it the values stored in its MIDI Out device. On the MPC they appear as numbers; a dash (`-`) means nothing is sent. Reset that MIDI Out device in the rack to clear them.
 - **The pads play scrambled notes or the bank does not change:** the Akai software is holding the MPC. Remove the **MPC64** VST from the song if it is in your rack.
 - **The display stays on "WAITING FOR REASON":** check the three ports in the table and make sure loopMIDI is running.
 - **The MPC does not respond:** close the Akai software and press **REASON** in the panel.

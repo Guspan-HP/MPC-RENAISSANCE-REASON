@@ -53,10 +53,12 @@ def exportacion(ruta):
         j = next(k for k, x in enumerate(l) if x.startswith("Remotable\t"))
     except (ValueError, StopIteration, IndexError):
         return None
-    ps, todo = [], set()
+    ps, todo, rangos = [], set(), {}
     for x in l[j + 1:]:
         c = x.split("\t")
         todo.add(c[0])
+        if len(c) > 2 and re.match(r"-?\d+$", c[1]) and re.match(r"-?\d+$", c[2]):
+            rangos[c[0]] = (int(c[1]), int(c[2]))
         if len(c) < 4 or c[3].strip() in ("-", "") or c[0].startswith("Proxy "):
             continue
         if c[0].startswith("Select ") and c[3] in ("Trig", "Delta") or re.match(r"[\d\"]", c[0]) or "=" in c[0]:
@@ -64,7 +66,7 @@ def exportacion(ruta):
         if re.match(r"(midi )?(ch(annel)? ?\d+ )?cc ?#?\d+|midi cc", c[0], re.I) or c[0] in ps:
             continue
         ps.append(c[0])
-    return fab, mod, ps, todo
+    return fab, mod, ps, todo, rangos
 
 
 def titulo(mod, usados):
@@ -175,6 +177,17 @@ def invertidos(carpeta):
         return {}
 
 
+SELECCION = re.compile(r"\b(on|off|enabled?|bypass|type|mode|wave|waveform|oct|octaves?|semi|semis|semitones?|sync|solo|mute|slope|poly|mono|legato|preset|program|dest|destination|src|source|retrig|trig|algorithm|pattern|link|switch|voices)\b", re.I)
+
+
+def anillo(rotulo, nombre, rangos):
+    """Anillo de luces del Q-Link: 1 marca la posicion, 2 se llena, 3 se llena desde el centro."""
+    if re.search(r"\bpan\b|\bbalance\b", rotulo + " " + nombre, re.I) and not re.search(r"\b(mod|lfo|env|rate|src|dest)", nombre, re.I):
+        return "3"
+    a, b = rangos.get(nombre, (0, 127))
+    return "1" if b - a <= 24 or SELECCION.search(nombre.replace("_", " ")) else "2"
+
+
 def invierte(carpeta, remote, aviso):
     """Guarda lo pedido desde la MPC: "NOMBRE<tab>pagina<tab>2,5" son los Q-Links al reves de esa pagina."""
     nom, pag, qs = aviso.split("\t")
@@ -208,7 +221,7 @@ def importa(carpeta, remote, sitio=None):
         if not e:
             info.append("%s: not a Reason export, skipped" % os.path.basename(f))
             continue
-        fab, mod, ps, todo = e
+        fab, mod, ps, todo, rangos = e
         if fab in ("Propellerheads", "Propellerhead Software"):
             info.append("%s: made by Reason, it already has a screen" % mod)
             continue
@@ -247,7 +260,8 @@ def importa(carpeta, remote, sitio=None):
                     mapa.append("Map\tQ-Link %d\t\t%s\t\t\tP%d" % (k + 1, p[1], i + 1))
             gs = ",".join('{"%s",%s}' % (z[0], ",".join(str(orden[int(n) - 1] + 1) if n != "0" else "0" for n in z[1:].split(","))) for z in graf.split())
             rev = ",".join("[%d]=true" % (k + 1) for k, p in enumerate(q) if p and p[1] in al_reves.get(nom, []))
-            lua.append('  { "%s", {%s}, {%s}, {%s} },' % (tab, ",".join('"%s"' % (llano(p[0]).replace('"', "").replace("\\", "") if p else "") for p in q), gs, rev))
+            an = "".join(anillo(p[0], p[1], rangos) if p else "0" for p in q)
+            lua.append('  { "%s", {%s}, {%s}, {%s}, a="%s" },' % (tab, ",".join('"%s"' % (llano(p[0]).replace('"', "").replace("\\", "") if p else "") for p in q), gs, rev, an))
         lua.append("}")
         mapa.append("")
         usados = len({p[1] for _, g, _ in pags for p in g if p})
