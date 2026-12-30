@@ -1,0 +1,2246 @@
+Propellerhead Remote Mapping File
+File Format Version	1.0.0
+Control Surface Manufacturer	HP Studio
+Control Surface Model	MPC Renaissance Turbo
+Map Version	2.8.0
+
+Scope	Propellerheads	SubTractor Analog Synthesizer
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"SUBTRACTOR;1"			P1
+Map	Q-Link 1		Osc2 Wave			P1
+Map	Q-Link 2		Osc2 Octave			P1
+Map	Q-Link 3		Osc2 Semitone			P1
+Map	Q-Link 4		Osc2 Fine Tune			P1
+Map	Q-Link 5		Osc1 Wave			P1
+Map	Q-Link 6		Osc1 Octave			P1
+Map	Q-Link 7		Osc1 Semitone			P1
+Map	Q-Link 8		Osc1 Fine Tune			P1
+Map	Q-Link 9		Osc2 Phase Diff			P1
+Map	Q-Link 10		Osc2 Phase Mode			P1
+Map	Q-Link 11		Osc2 On/Off			P1
+Map	Q-Link 12		Ring Mod			P1
+Map	Q-Link 13		Osc1 Phase Diff			P1
+Map	Q-Link 14		Osc1 Phase Mode			P1
+Map	Q-Link 15		Osc Mix			P1
+Map	Q-Link 16		FM Amount			P1
+Map	Dispositivo		"SUBTRACTOR;2"			P2
+Map	Q-Link 1		Amp Env Attack			P2
+Map	Q-Link 2		Amp Env Decay			P2
+Map	Q-Link 3		Amp Env Sustain			P2
+Map	Q-Link 4		Amp Env Release			P2
+Map	Q-Link 5		Filter Freq			P2
+Map	Q-Link 6		Filter Res			P2
+Map	Q-Link 7		Filter Env Amount			P2
+Map	Q-Link 8		Filter Kbd Track			P2
+Map	Dispositivo		"SUBTRACTOR;3"			P3
+Map	Q-Link 1		Mod Env Attack			P3
+Map	Q-Link 2		Mod Env Decay			P3
+Map	Q-Link 3		Mod Env Sustain			P3
+Map	Q-Link 4		Mod Env Release			P3
+Map	Q-Link 5		Filter Env Attack			P3
+Map	Q-Link 6		Filter Env Decay			P3
+Map	Q-Link 7		Filter Env Sustain			P3
+Map	Q-Link 8		Filter Env Release			P3
+Map	Dispositivo		"SUBTRACTOR;4"			P4
+Map	Q-Link 1		LFO Sync Enable			P4
+Map	Q-Link 2		Mod Env Gain			P4
+Map	Q-Link 3		Mod Env Dest			P4
+Map	Q-Link 5		LFO1 Rate			P4
+Map	Q-Link 6		LFO1 Amount			P4
+Map	Q-Link 7		LFO1 Wave			P4
+Map	Q-Link 8		LFO1 Dest			P4
+Map	Q-Link 13		LFO2 Rate			P4
+Map	Q-Link 14		LFO2 Amount			P4
+Map	Q-Link 15		LFO2 Delay			P4
+Map	Q-Link 16		LFO2 Dest			P4
+Map	Dispositivo		"SUBTRACTOR;5"			P5
+Map	Q-Link 1		Noise Level			P5
+Map	Q-Link 5		Filter Type			P5
+Map	Q-Link 6		Filter2 On/Off			P5
+Map	Q-Link 7		Filter2 Freq			P5
+Map	Q-Link 8		Filter2 Res			P5
+Map	Q-Link 13		Filter Link Freq On/Off			P5
+Map	Q-Link 14		Noise On/Off			P5
+Map	Q-Link 15		Noise Decay			P5
+Map	Q-Link 16		Noise Color			P5
+Map	Dispositivo		"SUBTRACTOR;6"			P6
+Map	Q-Link 1		Filter Freq Mod Wheel Amount			P6
+Map	Q-Link 2		Filter Res Mod Wheel Amount			P6
+Map	Q-Link 3		LFO1 Mod Wheel Amount			P6
+Map	Q-Link 5		Master Level			P6
+Map	Q-Link 6		Portamento			P6
+Map	Q-Link 7		Polyphony			P6
+Map	Q-Link 8		Key Mode			P6
+Map	Q-Link 13		Pitch Bend Range			P6
+Map	Q-Link 14		Amp Vel Amount			P6
+Map	Q-Link 15		Filter Env Vel Amount			P6
+Map	Q-Link 16		FM Vel Amount			P6
+
+Scope	Propellerheads	Thor Polysonic Synthesizer
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"THOR;1"			P1
+Map	Q-Link 1		Osc 2 Tune			P1
+Map	Q-Link 2		Osc 2 Mod			P1
+Map	Q-Link 3		Osc 3 Type			P1
+Map	Q-Link 4		Osc 3 Oct			P1
+Map	Q-Link 5		Osc 1 Type			P1
+Map	Q-Link 6		Osc 1 Oct			P1
+Map	Q-Link 7		Osc 1 Semi			P1
+Map	Q-Link 8		Osc 1 Tune			P1
+Map	Q-Link 9		Osc 3 Semi			P1
+Map	Q-Link 10		Osc 3 Tune			P1
+Map	Q-Link 11		Osc 3 Mod			P1
+Map	Q-Link 12		Osc 1 AM From Osc 2			P1
+Map	Q-Link 13		Osc 1 Mod			P1
+Map	Q-Link 14		Osc 2 Type			P1
+Map	Q-Link 15		Osc 2 Oct			P1
+Map	Q-Link 16		Osc 2 Semi			P1
+Map	Dispositivo		"THOR;2"			P2
+Map	Q-Link 1		Amp Env Attack			P2
+Map	Q-Link 2		Amp Env Decay			P2
+Map	Q-Link 3		Amp Env Sustain			P2
+Map	Q-Link 4		Amp Env Release			P2
+Map	Q-Link 5		Filter 1 Freq			P2
+Map	Q-Link 6		Filter 1 Res			P2
+Map	Q-Link 7		Filter 1 Env Amount			P2
+Map	Q-Link 8		Filter 1 Drive			P2
+Map	Dispositivo		"THOR;3"			P3
+Map	Q-Link 1		Filter 3 Type			P3
+Map	Q-Link 2		Filter 3 Freq			P3
+Map	Q-Link 3		Filter 3 Res			P3
+Map	Q-Link 4		Filter 3 Global Env Amount			P3
+Map	Q-Link 5		Filter 2 Type			P3
+Map	Q-Link 6		Filter 2 Freq			P3
+Map	Q-Link 7		Filter 2 Res			P3
+Map	Q-Link 8		Filter 2 Env Amount			P3
+Map	Q-Link 9		Filter 3 Drive			P3
+Map	Q-Link 10		Filter 3 Kbd			P3
+Map	Q-Link 11		Shaper On			P3
+Map	Q-Link 12		Shaper Drive			P3
+Map	Q-Link 13		Filter 2 Drive			P3
+Map	Q-Link 14		Filter 2 Kbd			P3
+Map	Q-Link 15		Filter 1 Type			P3
+Map	Q-Link 16		Filter 1 Kbd			P3
+Map	Dispositivo		"THOR;4"			P4
+Map	Q-Link 1		Mod Env Attack			P4
+Map	Q-Link 2		Mod Env Decay			P4
+Map	Q-Link 3		Mod Env Release			P4
+Map	Q-Link 4		Mod Env Delay			P4
+Map	Q-Link 5		Filter Env Attack			P4
+Map	Q-Link 6		Filter Env Decay			P4
+Map	Q-Link 7		Filter Env Sustain			P4
+Map	Q-Link 8		Filter Env Release			P4
+Map	Dispositivo		"THOR;5"			P5
+Map	Q-Link 1		Chorus Amt			P5
+Map	Q-Link 2		Chorus Dry Wet			P5
+Map	Q-Link 3		Delay On			P5
+Map	Q-Link 4		Delay Time			P5
+Map	Q-Link 5		LFO 1 Rate			P5
+Map	Q-Link 6		LFO 1 Waveform			P5
+Map	Q-Link 7		LFO 1 Delay			P5
+Map	Q-Link 8		LFO 2 Rate			P5
+Map	Q-Link 9		Delay Feedback			P5
+Map	Q-Link 10		Delay Rate			P5
+Map	Q-Link 11		Delay Amt			P5
+Map	Q-Link 12		Delay Dry Wet			P5
+Map	Q-Link 13		LFO 2 Waveform			P5
+Map	Q-Link 14		LFO 2 Delay			P5
+Map	Q-Link 15		Chorus On			P5
+Map	Q-Link 16		Chorus Rate			P5
+Map	Dispositivo		"THOR;6"			P6
+Map	Q-Link 1		Amplifier Pan			P6
+Map	Q-Link 2		Master Level			P6
+Map	Q-Link 3		Portamento			P6
+Map	Q-Link 4		Polyphony			P6
+Map	Q-Link 5		Rotary 1			P6
+Map	Q-Link 6		Rotary 2			P6
+Map	Q-Link 7		Button 1			P6
+Map	Q-Link 8		Button 2			P6
+Map	Q-Link 13		Osc 1 And 2 Level			P6
+Map	Q-Link 14		Osc 1 And 2 Balance			P6
+Map	Q-Link 15		Osc 3 Level			P6
+Map	Q-Link 16		Amplifier Gain			P6
+
+Scope	Propellerhead Software	se.propellerheads.Europa
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"EUROPA;1"			P1
+Map	Q-Link 1		Osc1 Mod1 Amt			P1
+Map	Q-Link 2		Osc1 Mod2 Amt			P1
+Map	Q-Link 3		Osc1 Count			P1
+Map	Q-Link 4		Osc1 Detune			P1
+Map	Q-Link 5		Osc1 On			P1
+Map	Q-Link 6		Osc1 Wave			P1
+Map	Q-Link 7		Osc1 Shape			P1
+Map	Q-Link 8		Osc1 Shape Amt			P1
+Map	Q-Link 9		Osc1 Spread			P1
+Map	Q-Link 10		Osc1 Filter Freq			P1
+Map	Q-Link 11		Osc1 Filter Reso			P1
+Map	Q-Link 12		Osc1 Pan			P1
+Map	Q-Link 13		Osc1 Oct			P1
+Map	Q-Link 14		Osc1 Semi			P1
+Map	Q-Link 15		Osc1 Tune			P1
+Map	Q-Link 16		Osc1 Level			P1
+Map	Dispositivo		"EUROPA;2"			P2
+Map	Q-Link 1		Osc2 Mod1 Amt			P2
+Map	Q-Link 2		Osc2 Mod2 Amt			P2
+Map	Q-Link 3		Osc2 Count			P2
+Map	Q-Link 4		Osc2 Detune			P2
+Map	Q-Link 5		Osc2 On			P2
+Map	Q-Link 6		Osc2 Wave			P2
+Map	Q-Link 7		Osc2 Shape			P2
+Map	Q-Link 8		Osc2 Shape Amt			P2
+Map	Q-Link 9		Osc2 Spread			P2
+Map	Q-Link 10		Osc2 Filter Freq			P2
+Map	Q-Link 11		Osc2 Filter Reso			P2
+Map	Q-Link 12		Osc2 Pan			P2
+Map	Q-Link 13		Osc2 Oct			P2
+Map	Q-Link 14		Osc2 Semi			P2
+Map	Q-Link 15		Osc2 Tune			P2
+Map	Q-Link 16		Osc2 Level			P2
+Map	Dispositivo		"EUROPA;3"			P3
+Map	Q-Link 1		Osc3 Mod1 Amt			P3
+Map	Q-Link 2		Osc3 Mod2 Amt			P3
+Map	Q-Link 3		Osc3 Count			P3
+Map	Q-Link 4		Osc3 Detune			P3
+Map	Q-Link 5		Osc3 On			P3
+Map	Q-Link 6		Osc3 Wave			P3
+Map	Q-Link 7		Osc3 Shape			P3
+Map	Q-Link 8		Osc3 Shape Amt			P3
+Map	Q-Link 9		Osc3 Spread			P3
+Map	Q-Link 10		Osc3 Filter Freq			P3
+Map	Q-Link 11		Osc3 Filter Reso			P3
+Map	Q-Link 12		Osc3 Pan			P3
+Map	Q-Link 13		Osc3 Oct			P3
+Map	Q-Link 14		Osc3 Semi			P3
+Map	Q-Link 15		Osc3 Tune			P3
+Map	Q-Link 16		Osc3 Level			P3
+Map	Dispositivo		"EUROPA;4"			P4
+Map	Q-Link 1		Amp Attack			P4
+Map	Q-Link 2		Amp Decay			P4
+Map	Q-Link 3		Amp Sustain			P4
+Map	Q-Link 4		Amp Release			P4
+Map	Q-Link 5		Filter Freq			P4
+Map	Q-Link 6		Filter Reso			P4
+Map	Q-Link 7		Filter Drive			P4
+Map	Q-Link 8		Filter Type			P4
+Map	Dispositivo		"EUROPA;5"			P5
+Map	Q-Link 1		Env 1 Rate			P5
+Map	Q-Link 2		Env 2 Rate			P5
+Map	Q-Link 3		Env 3 Rate			P5
+Map	Q-Link 4		Env 4 Rate			P5
+Map	Q-Link 5		LFO 1 Rate			P5
+Map	Q-Link 6		LFO 1 Wave			P5
+Map	Q-Link 7		LFO 1 Delay			P5
+Map	Q-Link 8		LFO 2 Rate			P5
+Map	Q-Link 9		Filter Kbd			P5
+Map	Q-Link 10		Filter Mod			P5
+Map	Q-Link 11		Filter Vel			P5
+Map	Q-Link 12		Portamento			P5
+Map	Q-Link 13		LFO 2 Wave			P5
+Map	Q-Link 14		LFO 2 Delay			P5
+Map	Q-Link 15		LFO 3 Rate			P5
+Map	Q-Link 16		LFO 3 Wave			P5
+Map	Dispositivo		"EUROPA;6"			P6
+Map	Q-Link 1		Mod Effect Amount			P6
+Map	Q-Link 2		Mod Effect Rate			P6
+Map	Q-Link 3		EQ Freq			P6
+Map	Q-Link 4		EQ Gain			P6
+Map	Q-Link 5		Dist Drive			P6
+Map	Q-Link 6		Dist Amount			P6
+Map	Q-Link 7		Delay Amount			P6
+Map	Q-Link 8		Delay FB			P6
+Map	Q-Link 9		Comp Threshold			P6
+Map	Q-Link 10		Comp Ratio			P6
+Map	Q-Link 11		Delay Pan			P6
+Map	Q-Link 12		Master Volume			P6
+Map	Q-Link 13		Reverb Amount			P6
+Map	Q-Link 14		Reverb Decay			P6
+Map	Q-Link 15		Reverb Size			P6
+Map	Q-Link 16		Reverb Damp			P6
+
+Scope	Propellerhead Software	se.propellerheads.Grain
+Define Group	Pagina	P1	P2	P3	P4	P5
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	Patch		Patch Name
+Map	Dispositivo		"GRAIN;1"			P1
+Map	Q-Link 1		Oct			P1
+Map	Q-Link 2		Semi			P1
+Map	Q-Link 3		Tune			P1
+Map	Q-Link 4		Formant			P1
+Map	Q-Link 5		Position			P1
+Map	Q-Link 6		End Pos			P1
+Map	Q-Link 7		Speed			P1
+Map	Q-Link 8		Motion			P1
+Map	Q-Link 9		XFade			P1
+Map	Q-Link 10		Pan Spread			P1
+Map	Q-Link 11		Pitch Jitter			P1
+Map	Q-Link 12		Sample Level			P1
+Map	Q-Link 13		Jitter			P1
+Map	Q-Link 14		Algorithm			P1
+Map	Q-Link 15		Grain Length			P1
+Map	Q-Link 16		Rate-Spacing			P1
+Map	Dispositivo		"GRAIN;2"			P2
+Map	Q-Link 1		Amp Attack			P2
+Map	Q-Link 2		Amp Decay			P2
+Map	Q-Link 3		Amp Sustain			P2
+Map	Q-Link 4		Amp Release			P2
+Map	Q-Link 5		Filter Freq			P2
+Map	Q-Link 6		Filter Reso			P2
+Map	Q-Link 7		Filter Env2			P2
+Map	Q-Link 8		Filter Type			P2
+Map	Dispositivo		"GRAIN;3"			P3
+Map	Q-Link 1		Osc Level			P3
+Map	Q-Link 2		Portamento			P3
+Map	Q-Link 3		Pan			P3
+Map	Q-Link 4		Amp Gain			P3
+Map	Q-Link 5		Osc On			P3
+Map	Q-Link 6		Osc Wave			P3
+Map	Q-Link 7		Osc Oct			P3
+Map	Q-Link 8		Osc Mod			P3
+Map	Dispositivo		"GRAIN;4"			P4
+Map	Q-Link 1		LFO 2 Wave			P4
+Map	Q-Link 2		LFO 2 Delay			P4
+Map	Q-Link 3		LFO 3 Rate			P4
+Map	Q-Link 4		LFO 3 Wave			P4
+Map	Q-Link 5		LFO 1 Rate			P4
+Map	Q-Link 6		LFO 1 Wave			P4
+Map	Q-Link 7		LFO 1 Delay			P4
+Map	Q-Link 8		LFO 2 Rate			P4
+Map	Dispositivo		"GRAIN;5"			P5
+Map	Q-Link 1		Mod Effect Amount			P5
+Map	Q-Link 2		Mod Effect Rate			P5
+Map	Q-Link 3		EQ Freq			P5
+Map	Q-Link 4		EQ Gain			P5
+Map	Q-Link 5		Dist Drive			P5
+Map	Q-Link 6		Dist Amount			P5
+Map	Q-Link 7		Delay Amount			P5
+Map	Q-Link 8		Delay FB			P5
+Map	Q-Link 9		Comp Threshold			P5
+Map	Q-Link 10		Comp Ratio			P5
+Map	Q-Link 11		Delay Pan			P5
+Map	Q-Link 12		Master Volume			P5
+Map	Q-Link 13		Reverb Amount			P5
+Map	Q-Link 14		Reverb Decay			P5
+Map	Q-Link 15		Reverb Size			P5
+Map	Q-Link 16		Reverb Damp			P5
+
+Scope	Propellerheads	Malstrom Graintable Synthesizer
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"MALSTROM;1"			P1
+Map	Q-Link 1		Oscillator A Octave			P1
+Map	Q-Link 2		Oscillator A Semi			P1
+Map	Q-Link 3		Oscillator A Cent			P1
+Map	Q-Link 4		Oscillator A Gain			P1
+Map	Q-Link 5		Oscillator A On/Off			P1
+Map	Q-Link 6		Oscillator A Index			P1
+Map	Q-Link 7		Oscillator A Motion			P1
+Map	Q-Link 8		Oscillator A Shift			P1
+Map	Q-Link 13		Oscillator A Attack			P1
+Map	Q-Link 14		Oscillator A Decay			P1
+Map	Q-Link 15		Oscillator A Sustain			P1
+Map	Q-Link 16		Oscillator A Release			P1
+Map	Dispositivo		"MALSTROM;2"			P2
+Map	Q-Link 1		Oscillator B Octave			P2
+Map	Q-Link 2		Oscillator B Semi			P2
+Map	Q-Link 3		Oscillator B Cent			P2
+Map	Q-Link 4		Oscillator B Gain			P2
+Map	Q-Link 5		Oscillator B On/Off			P2
+Map	Q-Link 6		Oscillator B Index			P2
+Map	Q-Link 7		Oscillator B Motion			P2
+Map	Q-Link 8		Oscillator B Shift			P2
+Map	Q-Link 13		Oscillator B Attack			P2
+Map	Q-Link 14		Oscillator B Decay			P2
+Map	Q-Link 15		Oscillator B Sustain			P2
+Map	Q-Link 16		Oscillator B Release			P2
+Map	Dispositivo		"MALSTROM;3"			P3
+Map	Q-Link 1		Filter Env Attack			P3
+Map	Q-Link 2		Filter Env Decay			P3
+Map	Q-Link 3		Filter Env Sustain			P3
+Map	Q-Link 4		Filter Env Release			P3
+Map	Q-Link 5		Filter A Freq			P3
+Map	Q-Link 6		Filter A Resonance			P3
+Map	Q-Link 7		Filter A Mode			P3
+Map	Q-Link 8		Filter Env Amount			P3
+Map	Dispositivo		"MALSTROM;4"			P4
+Map	Q-Link 1		Shaper On/Off			P4
+Map	Q-Link 2		Shaper Mode			P4
+Map	Q-Link 3		Shaper Amount			P4
+Map	Q-Link 4		Filter A On/Off			P4
+Map	Q-Link 5		Filter B On/Off			P4
+Map	Q-Link 6		Filter B Freq			P4
+Map	Q-Link 7		Filter B Resonance			P4
+Map	Q-Link 8		Filter B Mode			P4
+Map	Dispositivo		"MALSTROM;5"			P5
+Map	Q-Link 1		Modulator B On/Off			P5
+Map	Q-Link 2		Modulator B Rate			P5
+Map	Q-Link 3		Modulator B Curve			P5
+Map	Q-Link 4		Modulator B To Level			P5
+Map	Q-Link 5		Modulator A On/Off			P5
+Map	Q-Link 6		Modulator A Rate			P5
+Map	Q-Link 7		Modulator A Curve			P5
+Map	Q-Link 8		Modulator A To Pitch			P5
+Map	Q-Link 9		Modulator B To Filter			P5
+Map	Q-Link 10		Modulator B To Modulator A			P5
+Map	Q-Link 11		Modulator B To Motion			P5
+Map	Q-Link 12		Modulator B Sync			P5
+Map	Q-Link 13		Modulator A To Index			P5
+Map	Q-Link 14		Modulator A To Shift			P5
+Map	Q-Link 15		Modulator A Sync			P5
+Map	Q-Link 16		Modulator A One Shot			P5
+Map	Dispositivo		"MALSTROM;6"			P6
+Map	Q-Link 1		Legato On/Off			P6
+Map	Q-Link 2		Pitch Bend Range			P6
+Map	Q-Link 5		Master Level			P6
+Map	Q-Link 6		Spread Amount			P6
+Map	Q-Link 7		Portamento			P6
+Map	Q-Link 8		Polyphony			P6
+
+Scope	Propellerhead Software	se.propellerheads.Monotone
+Define Group	Pagina	P1	P2	P3	P4
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	Patch		Patch Name
+Map	Dispositivo		"MONOTONE;1"			P1
+Map	Q-Link 1		FM Env Amt			P1
+Map	Q-Link 2		Pitch LFO Amt			P1
+Map	Q-Link 3		LFO Rate			P1
+Map	Q-Link 4		LFO Wave			P1
+Map	Q-Link 5		Osc1 Wave			P1
+Map	Q-Link 6		Osc1 Oct			P1
+Map	Q-Link 7		Osc2 Wave			P1
+Map	Q-Link 8		Osc2 Oct			P1
+Map	Q-Link 9		Portamento			P1
+Map	Q-Link 10		Volume			P1
+Map	Q-Link 13		Osc2 Pitch			P1
+Map	Q-Link 14		Osc Detune			P1
+Map	Q-Link 15		Osc Mix			P1
+Map	Q-Link 16		Noise			P1
+Map	Dispositivo		"MONOTONE;2"			P2
+Map	Q-Link 1		Amp Attack			P2
+Map	Q-Link 2		Amp Decay			P2
+Map	Q-Link 3		Amp Sustain			P2
+Map	Q-Link 4		Amp Release			P2
+Map	Q-Link 5		Filter Freq			P2
+Map	Q-Link 6		Filter Reso			P2
+Map	Q-Link 7		Filter Env Amount			P2
+Map	Q-Link 8		Filter Drive			P2
+Map	Dispositivo		"MONOTONE;3"			P3
+Map	Q-Link 1		Filter Key Amt			P3
+Map	Q-Link 2		Filter LFO Amt			P3
+Map	Q-Link 3		Filter Vel			P3
+Map	Q-Link 4		Amp Velocity			P3
+Map	Q-Link 5		Filter Attack			P3
+Map	Q-Link 6		Filter Decay			P3
+Map	Q-Link 7		Filter Sustain			P3
+Map	Q-Link 8		Filter Release			P3
+Map	Dispositivo		"MONOTONE;4"			P4
+Map	Q-Link 1		Delay Time			P4
+Map	Q-Link 2		Delay Feedback			P4
+Map	Q-Link 3		Delay Pingpong			P4
+Map	Q-Link 5		Chorus Amount			P4
+Map	Q-Link 6		Chorus Rate			P4
+Map	Q-Link 7		Chorus Spread			P4
+Map	Q-Link 8		Delay Amount			P4
+
+Scope	Propellerheads	Kong Drum Designer
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Define Group	Drum	D1	D2	D3	D4	D5	D6	D7	D8	D9	D10	D11	D12	D13	D14	D15	D16
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Drum 1		Drum=D1
+Map	Drum 2		Drum=D2
+Map	Drum 3		Drum=D3
+Map	Drum 4		Drum=D4
+Map	Drum 5		Drum=D5
+Map	Drum 6		Drum=D6
+Map	Drum 7		Drum=D7
+Map	Drum 8		Drum=D8
+Map	Drum 9		Drum=D9
+Map	Drum 10		Drum=D10
+Map	Drum 11		Drum=D11
+Map	Drum 12		Drum=D12
+Map	Drum 13		Drum=D13
+Map	Drum 14		Drum=D14
+Map	Drum 15		Drum=D15
+Map	Drum 16		Drum=D16
+Map	Patch		Patch Name
+Map	Dispositivo		"KONG;1"			P1
+Map	Q-Link 1		Drum 1 Pan			P1	D1
+Map	Q-Link 1		Drum 2 Pan			P1	D2
+Map	Q-Link 1		Drum 3 Pan			P1	D3
+Map	Q-Link 1		Drum 4 Pan			P1	D4
+Map	Q-Link 1		Drum 5 Pan			P1	D5
+Map	Q-Link 1		Drum 6 Pan			P1	D6
+Map	Q-Link 1		Drum 7 Pan			P1	D7
+Map	Q-Link 1		Drum 8 Pan			P1	D8
+Map	Q-Link 1		Drum 9 Pan			P1	D9
+Map	Q-Link 1		Drum 10 Pan			P1	D10
+Map	Q-Link 1		Drum 11 Pan			P1	D11
+Map	Q-Link 1		Drum 12 Pan			P1	D12
+Map	Q-Link 1		Drum 13 Pan			P1	D13
+Map	Q-Link 1		Drum 14 Pan			P1	D14
+Map	Q-Link 1		Drum 15 Pan			P1	D15
+Map	Q-Link 1		Drum 16 Pan			P1	D16
+Map	Q-Link 2		Drum 1 Bus FX Send			P1	D1
+Map	Q-Link 2		Drum 2 Bus FX Send			P1	D2
+Map	Q-Link 2		Drum 3 Bus FX Send			P1	D3
+Map	Q-Link 2		Drum 4 Bus FX Send			P1	D4
+Map	Q-Link 2		Drum 5 Bus FX Send			P1	D5
+Map	Q-Link 2		Drum 6 Bus FX Send			P1	D6
+Map	Q-Link 2		Drum 7 Bus FX Send			P1	D7
+Map	Q-Link 2		Drum 8 Bus FX Send			P1	D8
+Map	Q-Link 2		Drum 9 Bus FX Send			P1	D9
+Map	Q-Link 2		Drum 10 Bus FX Send			P1	D10
+Map	Q-Link 2		Drum 11 Bus FX Send			P1	D11
+Map	Q-Link 2		Drum 12 Bus FX Send			P1	D12
+Map	Q-Link 2		Drum 13 Bus FX Send			P1	D13
+Map	Q-Link 2		Drum 14 Bus FX Send			P1	D14
+Map	Q-Link 2		Drum 15 Bus FX Send			P1	D15
+Map	Q-Link 2		Drum 16 Bus FX Send			P1	D16
+Map	Q-Link 3		Drum 1 Aux 1 Send			P1	D1
+Map	Q-Link 3		Drum 2 Aux 1 Send			P1	D2
+Map	Q-Link 3		Drum 3 Aux 1 Send			P1	D3
+Map	Q-Link 3		Drum 4 Aux 1 Send			P1	D4
+Map	Q-Link 3		Drum 5 Aux 1 Send			P1	D5
+Map	Q-Link 3		Drum 6 Aux 1 Send			P1	D6
+Map	Q-Link 3		Drum 7 Aux 1 Send			P1	D7
+Map	Q-Link 3		Drum 8 Aux 1 Send			P1	D8
+Map	Q-Link 3		Drum 9 Aux 1 Send			P1	D9
+Map	Q-Link 3		Drum 10 Aux 1 Send			P1	D10
+Map	Q-Link 3		Drum 11 Aux 1 Send			P1	D11
+Map	Q-Link 3		Drum 12 Aux 1 Send			P1	D12
+Map	Q-Link 3		Drum 13 Aux 1 Send			P1	D13
+Map	Q-Link 3		Drum 14 Aux 1 Send			P1	D14
+Map	Q-Link 3		Drum 15 Aux 1 Send			P1	D15
+Map	Q-Link 3		Drum 16 Aux 1 Send			P1	D16
+Map	Q-Link 4		Drum 1 Aux 2 Send			P1	D1
+Map	Q-Link 4		Drum 2 Aux 2 Send			P1	D2
+Map	Q-Link 4		Drum 3 Aux 2 Send			P1	D3
+Map	Q-Link 4		Drum 4 Aux 2 Send			P1	D4
+Map	Q-Link 4		Drum 5 Aux 2 Send			P1	D5
+Map	Q-Link 4		Drum 6 Aux 2 Send			P1	D6
+Map	Q-Link 4		Drum 7 Aux 2 Send			P1	D7
+Map	Q-Link 4		Drum 8 Aux 2 Send			P1	D8
+Map	Q-Link 4		Drum 9 Aux 2 Send			P1	D9
+Map	Q-Link 4		Drum 10 Aux 2 Send			P1	D10
+Map	Q-Link 4		Drum 11 Aux 2 Send			P1	D11
+Map	Q-Link 4		Drum 12 Aux 2 Send			P1	D12
+Map	Q-Link 4		Drum 13 Aux 2 Send			P1	D13
+Map	Q-Link 4		Drum 14 Aux 2 Send			P1	D14
+Map	Q-Link 4		Drum 15 Aux 2 Send			P1	D15
+Map	Q-Link 4		Drum 16 Aux 2 Send			P1	D16
+Map	Q-Link 5		Drum 1 Pitch Offset			P1	D1
+Map	Q-Link 5		Drum 2 Pitch Offset			P1	D2
+Map	Q-Link 5		Drum 3 Pitch Offset			P1	D3
+Map	Q-Link 5		Drum 4 Pitch Offset			P1	D4
+Map	Q-Link 5		Drum 5 Pitch Offset			P1	D5
+Map	Q-Link 5		Drum 6 Pitch Offset			P1	D6
+Map	Q-Link 5		Drum 7 Pitch Offset			P1	D7
+Map	Q-Link 5		Drum 8 Pitch Offset			P1	D8
+Map	Q-Link 5		Drum 9 Pitch Offset			P1	D9
+Map	Q-Link 5		Drum 10 Pitch Offset			P1	D10
+Map	Q-Link 5		Drum 11 Pitch Offset			P1	D11
+Map	Q-Link 5		Drum 12 Pitch Offset			P1	D12
+Map	Q-Link 5		Drum 13 Pitch Offset			P1	D13
+Map	Q-Link 5		Drum 14 Pitch Offset			P1	D14
+Map	Q-Link 5		Drum 15 Pitch Offset			P1	D15
+Map	Q-Link 5		Drum 16 Pitch Offset			P1	D16
+Map	Q-Link 6		Drum 1 Decay Offset			P1	D1
+Map	Q-Link 6		Drum 2 Decay Offset			P1	D2
+Map	Q-Link 6		Drum 3 Decay Offset			P1	D3
+Map	Q-Link 6		Drum 4 Decay Offset			P1	D4
+Map	Q-Link 6		Drum 5 Decay Offset			P1	D5
+Map	Q-Link 6		Drum 6 Decay Offset			P1	D6
+Map	Q-Link 6		Drum 7 Decay Offset			P1	D7
+Map	Q-Link 6		Drum 8 Decay Offset			P1	D8
+Map	Q-Link 6		Drum 9 Decay Offset			P1	D9
+Map	Q-Link 6		Drum 10 Decay Offset			P1	D10
+Map	Q-Link 6		Drum 11 Decay Offset			P1	D11
+Map	Q-Link 6		Drum 12 Decay Offset			P1	D12
+Map	Q-Link 6		Drum 13 Decay Offset			P1	D13
+Map	Q-Link 6		Drum 14 Decay Offset			P1	D14
+Map	Q-Link 6		Drum 15 Decay Offset			P1	D15
+Map	Q-Link 6		Drum 16 Decay Offset			P1	D16
+Map	Q-Link 7		Drum 1 Tone			P1	D1
+Map	Q-Link 7		Drum 2 Tone			P1	D2
+Map	Q-Link 7		Drum 3 Tone			P1	D3
+Map	Q-Link 7		Drum 4 Tone			P1	D4
+Map	Q-Link 7		Drum 5 Tone			P1	D5
+Map	Q-Link 7		Drum 6 Tone			P1	D6
+Map	Q-Link 7		Drum 7 Tone			P1	D7
+Map	Q-Link 7		Drum 8 Tone			P1	D8
+Map	Q-Link 7		Drum 9 Tone			P1	D9
+Map	Q-Link 7		Drum 10 Tone			P1	D10
+Map	Q-Link 7		Drum 11 Tone			P1	D11
+Map	Q-Link 7		Drum 12 Tone			P1	D12
+Map	Q-Link 7		Drum 13 Tone			P1	D13
+Map	Q-Link 7		Drum 14 Tone			P1	D14
+Map	Q-Link 7		Drum 15 Tone			P1	D15
+Map	Q-Link 7		Drum 16 Tone			P1	D16
+Map	Q-Link 8		Drum 1 Level			P1	D1
+Map	Q-Link 8		Drum 2 Level			P1	D2
+Map	Q-Link 8		Drum 3 Level			P1	D3
+Map	Q-Link 8		Drum 4 Level			P1	D4
+Map	Q-Link 8		Drum 5 Level			P1	D5
+Map	Q-Link 8		Drum 6 Level			P1	D6
+Map	Q-Link 8		Drum 7 Level			P1	D7
+Map	Q-Link 8		Drum 8 Level			P1	D8
+Map	Q-Link 8		Drum 9 Level			P1	D9
+Map	Q-Link 8		Drum 10 Level			P1	D10
+Map	Q-Link 8		Drum 11 Level			P1	D11
+Map	Q-Link 8		Drum 12 Level			P1	D12
+Map	Q-Link 8		Drum 13 Level			P1	D13
+Map	Q-Link 8		Drum 14 Level			P1	D14
+Map	Q-Link 8		Drum 15 Level			P1	D15
+Map	Q-Link 8		Drum 16 Level			P1	D16
+Map	Dispositivo		"KONG;2"			P2
+Map	Q-Link 1		Drum 1 FX1 P1			P2	D1
+Map	Q-Link 1		Drum 2 FX1 P1			P2	D2
+Map	Q-Link 1		Drum 3 FX1 P1			P2	D3
+Map	Q-Link 1		Drum 4 FX1 P1			P2	D4
+Map	Q-Link 1		Drum 5 FX1 P1			P2	D5
+Map	Q-Link 1		Drum 6 FX1 P1			P2	D6
+Map	Q-Link 1		Drum 7 FX1 P1			P2	D7
+Map	Q-Link 1		Drum 8 FX1 P1			P2	D8
+Map	Q-Link 1		Drum 9 FX1 P1			P2	D9
+Map	Q-Link 1		Drum 10 FX1 P1			P2	D10
+Map	Q-Link 1		Drum 11 FX1 P1			P2	D11
+Map	Q-Link 1		Drum 12 FX1 P1			P2	D12
+Map	Q-Link 1		Drum 13 FX1 P1			P2	D13
+Map	Q-Link 1		Drum 14 FX1 P1			P2	D14
+Map	Q-Link 1		Drum 15 FX1 P1			P2	D15
+Map	Q-Link 1		Drum 16 FX1 P1			P2	D16
+Map	Q-Link 2		Drum 1 FX1 P2			P2	D1
+Map	Q-Link 2		Drum 2 FX1 P2			P2	D2
+Map	Q-Link 2		Drum 3 FX1 P2			P2	D3
+Map	Q-Link 2		Drum 4 FX1 P2			P2	D4
+Map	Q-Link 2		Drum 5 FX1 P2			P2	D5
+Map	Q-Link 2		Drum 6 FX1 P2			P2	D6
+Map	Q-Link 2		Drum 7 FX1 P2			P2	D7
+Map	Q-Link 2		Drum 8 FX1 P2			P2	D8
+Map	Q-Link 2		Drum 9 FX1 P2			P2	D9
+Map	Q-Link 2		Drum 10 FX1 P2			P2	D10
+Map	Q-Link 2		Drum 11 FX1 P2			P2	D11
+Map	Q-Link 2		Drum 12 FX1 P2			P2	D12
+Map	Q-Link 2		Drum 13 FX1 P2			P2	D13
+Map	Q-Link 2		Drum 14 FX1 P2			P2	D14
+Map	Q-Link 2		Drum 15 FX1 P2			P2	D15
+Map	Q-Link 2		Drum 16 FX1 P2			P2	D16
+Map	Q-Link 3		Drum 1 FX2 P1			P2	D1
+Map	Q-Link 3		Drum 2 FX2 P1			P2	D2
+Map	Q-Link 3		Drum 3 FX2 P1			P2	D3
+Map	Q-Link 3		Drum 4 FX2 P1			P2	D4
+Map	Q-Link 3		Drum 5 FX2 P1			P2	D5
+Map	Q-Link 3		Drum 6 FX2 P1			P2	D6
+Map	Q-Link 3		Drum 7 FX2 P1			P2	D7
+Map	Q-Link 3		Drum 8 FX2 P1			P2	D8
+Map	Q-Link 3		Drum 9 FX2 P1			P2	D9
+Map	Q-Link 3		Drum 10 FX2 P1			P2	D10
+Map	Q-Link 3		Drum 11 FX2 P1			P2	D11
+Map	Q-Link 3		Drum 12 FX2 P1			P2	D12
+Map	Q-Link 3		Drum 13 FX2 P1			P2	D13
+Map	Q-Link 3		Drum 14 FX2 P1			P2	D14
+Map	Q-Link 3		Drum 15 FX2 P1			P2	D15
+Map	Q-Link 3		Drum 16 FX2 P1			P2	D16
+Map	Q-Link 4		Drum 1 FX2 P2			P2	D1
+Map	Q-Link 4		Drum 2 FX2 P2			P2	D2
+Map	Q-Link 4		Drum 3 FX2 P2			P2	D3
+Map	Q-Link 4		Drum 4 FX2 P2			P2	D4
+Map	Q-Link 4		Drum 5 FX2 P2			P2	D5
+Map	Q-Link 4		Drum 6 FX2 P2			P2	D6
+Map	Q-Link 4		Drum 7 FX2 P2			P2	D7
+Map	Q-Link 4		Drum 8 FX2 P2			P2	D8
+Map	Q-Link 4		Drum 9 FX2 P2			P2	D9
+Map	Q-Link 4		Drum 10 FX2 P2			P2	D10
+Map	Q-Link 4		Drum 11 FX2 P2			P2	D11
+Map	Q-Link 4		Drum 12 FX2 P2			P2	D12
+Map	Q-Link 4		Drum 13 FX2 P2			P2	D13
+Map	Q-Link 4		Drum 14 FX2 P2			P2	D14
+Map	Q-Link 4		Drum 15 FX2 P2			P2	D15
+Map	Q-Link 4		Drum 16 FX2 P2			P2	D16
+Map	Q-Link 5		Drum 1 DM Pitch			P2	D1
+Map	Q-Link 5		Drum 2 DM Pitch			P2	D2
+Map	Q-Link 5		Drum 3 DM Pitch			P2	D3
+Map	Q-Link 5		Drum 4 DM Pitch			P2	D4
+Map	Q-Link 5		Drum 5 DM Pitch			P2	D5
+Map	Q-Link 5		Drum 6 DM Pitch			P2	D6
+Map	Q-Link 5		Drum 7 DM Pitch			P2	D7
+Map	Q-Link 5		Drum 8 DM Pitch			P2	D8
+Map	Q-Link 5		Drum 9 DM Pitch			P2	D9
+Map	Q-Link 5		Drum 10 DM Pitch			P2	D10
+Map	Q-Link 5		Drum 11 DM Pitch			P2	D11
+Map	Q-Link 5		Drum 12 DM Pitch			P2	D12
+Map	Q-Link 5		Drum 13 DM Pitch			P2	D13
+Map	Q-Link 5		Drum 14 DM Pitch			P2	D14
+Map	Q-Link 5		Drum 15 DM Pitch			P2	D15
+Map	Q-Link 5		Drum 16 DM Pitch			P2	D16
+Map	Q-Link 6		Drum 1 DM Decay			P2	D1
+Map	Q-Link 6		Drum 2 DM Decay			P2	D2
+Map	Q-Link 6		Drum 3 DM Decay			P2	D3
+Map	Q-Link 6		Drum 4 DM Decay			P2	D4
+Map	Q-Link 6		Drum 5 DM Decay			P2	D5
+Map	Q-Link 6		Drum 6 DM Decay			P2	D6
+Map	Q-Link 6		Drum 7 DM Decay			P2	D7
+Map	Q-Link 6		Drum 8 DM Decay			P2	D8
+Map	Q-Link 6		Drum 9 DM Decay			P2	D9
+Map	Q-Link 6		Drum 10 DM Decay			P2	D10
+Map	Q-Link 6		Drum 11 DM Decay			P2	D11
+Map	Q-Link 6		Drum 12 DM Decay			P2	D12
+Map	Q-Link 6		Drum 13 DM Decay			P2	D13
+Map	Q-Link 6		Drum 14 DM Decay			P2	D14
+Map	Q-Link 6		Drum 15 DM Decay			P2	D15
+Map	Q-Link 6		Drum 16 DM Decay			P2	D16
+Map	Q-Link 7		Drum 1 DM Variable			P2	D1
+Map	Q-Link 7		Drum 2 DM Variable			P2	D2
+Map	Q-Link 7		Drum 3 DM Variable			P2	D3
+Map	Q-Link 7		Drum 4 DM Variable			P2	D4
+Map	Q-Link 7		Drum 5 DM Variable			P2	D5
+Map	Q-Link 7		Drum 6 DM Variable			P2	D6
+Map	Q-Link 7		Drum 7 DM Variable			P2	D7
+Map	Q-Link 7		Drum 8 DM Variable			P2	D8
+Map	Q-Link 7		Drum 9 DM Variable			P2	D9
+Map	Q-Link 7		Drum 10 DM Variable			P2	D10
+Map	Q-Link 7		Drum 11 DM Variable			P2	D11
+Map	Q-Link 7		Drum 12 DM Variable			P2	D12
+Map	Q-Link 7		Drum 13 DM Variable			P2	D13
+Map	Q-Link 7		Drum 14 DM Variable			P2	D14
+Map	Q-Link 7		Drum 15 DM Variable			P2	D15
+Map	Q-Link 7		Drum 16 DM Variable			P2	D16
+Map	Q-Link 8		Drum 1 DM Level			P2	D1
+Map	Q-Link 8		Drum 2 DM Level			P2	D2
+Map	Q-Link 8		Drum 3 DM Level			P2	D3
+Map	Q-Link 8		Drum 4 DM Level			P2	D4
+Map	Q-Link 8		Drum 5 DM Level			P2	D5
+Map	Q-Link 8		Drum 6 DM Level			P2	D6
+Map	Q-Link 8		Drum 7 DM Level			P2	D7
+Map	Q-Link 8		Drum 8 DM Level			P2	D8
+Map	Q-Link 8		Drum 9 DM Level			P2	D9
+Map	Q-Link 8		Drum 10 DM Level			P2	D10
+Map	Q-Link 8		Drum 11 DM Level			P2	D11
+Map	Q-Link 8		Drum 12 DM Level			P2	D12
+Map	Q-Link 8		Drum 13 DM Level			P2	D13
+Map	Q-Link 8		Drum 14 DM Level			P2	D14
+Map	Q-Link 8		Drum 15 DM Level			P2	D15
+Map	Q-Link 8		Drum 16 DM Level			P2	D16
+Map	Dispositivo		"KONG;3"			P3
+Map	Q-Link 1		Drum 1 Level			P3
+Map	Q-Link 2		Drum 2 Level			P3
+Map	Q-Link 3		Drum 3 Level			P3
+Map	Q-Link 4		Drum 4 Level			P3
+Map	Q-Link 5		Drum 5 Level			P3
+Map	Q-Link 6		Drum 6 Level			P3
+Map	Q-Link 7		Drum 7 Level			P3
+Map	Q-Link 8		Drum 8 Level			P3
+Map	Q-Link 9		Drum 9 Level			P3
+Map	Q-Link 10		Drum 10 Level			P3
+Map	Q-Link 11		Drum 11 Level			P3
+Map	Q-Link 12		Drum 12 Level			P3
+Map	Q-Link 13		Drum 13 Level			P3
+Map	Q-Link 14		Drum 14 Level			P3
+Map	Q-Link 15		Drum 15 Level			P3
+Map	Q-Link 16		Drum 16 Level			P3
+Map	Dispositivo		"KONG;4"			P4
+Map	Q-Link 1		Drum 1 Pan			P4
+Map	Q-Link 2		Drum 2 Pan			P4
+Map	Q-Link 3		Drum 3 Pan			P4
+Map	Q-Link 4		Drum 4 Pan			P4
+Map	Q-Link 5		Drum 5 Pan			P4
+Map	Q-Link 6		Drum 6 Pan			P4
+Map	Q-Link 7		Drum 7 Pan			P4
+Map	Q-Link 8		Drum 8 Pan			P4
+Map	Q-Link 9		Drum 9 Pan			P4
+Map	Q-Link 10		Drum 10 Pan			P4
+Map	Q-Link 11		Drum 11 Pan			P4
+Map	Q-Link 12		Drum 12 Pan			P4
+Map	Q-Link 13		Drum 13 Pan			P4
+Map	Q-Link 14		Drum 14 Pan			P4
+Map	Q-Link 15		Drum 15 Pan			P4
+Map	Q-Link 16		Drum 16 Pan			P4
+Map	Dispositivo		"KONG;5"			P5
+Map	Q-Link 1		Drum 1 Pitch Offset			P5
+Map	Q-Link 2		Drum 2 Pitch Offset			P5
+Map	Q-Link 3		Drum 3 Pitch Offset			P5
+Map	Q-Link 4		Drum 4 Pitch Offset			P5
+Map	Q-Link 5		Drum 5 Pitch Offset			P5
+Map	Q-Link 6		Drum 6 Pitch Offset			P5
+Map	Q-Link 7		Drum 7 Pitch Offset			P5
+Map	Q-Link 8		Drum 8 Pitch Offset			P5
+Map	Q-Link 9		Drum 9 Pitch Offset			P5
+Map	Q-Link 10		Drum 10 Pitch Offset			P5
+Map	Q-Link 11		Drum 11 Pitch Offset			P5
+Map	Q-Link 12		Drum 12 Pitch Offset			P5
+Map	Q-Link 13		Drum 13 Pitch Offset			P5
+Map	Q-Link 14		Drum 14 Pitch Offset			P5
+Map	Q-Link 15		Drum 15 Pitch Offset			P5
+Map	Q-Link 16		Drum 16 Pitch Offset			P5
+Map	Dispositivo		"KONG;6"			P6
+Map	Q-Link 1		Master FX On			P6
+Map	Q-Link 2		Master FX P1			P6
+Map	Q-Link 3		Master FX P2			P6
+Map	Q-Link 4		Master Level			P6
+Map	Q-Link 5		Bus FX On			P6
+Map	Q-Link 6		Bus FX P1			P6
+Map	Q-Link 7		Bus FX P2			P6
+Map	Q-Link 8		Level Bus FX to Master FX			P6
+Map	Mute 1		Pad 1 Mute
+Map	Solo 1		Pad 1 Solo
+Map	Mute 2		Pad 2 Mute
+Map	Solo 2		Pad 2 Solo
+Map	Mute 3		Pad 3 Mute
+Map	Solo 3		Pad 3 Solo
+Map	Mute 4		Pad 4 Mute
+Map	Solo 4		Pad 4 Solo
+Map	Mute 5		Pad 5 Mute
+Map	Solo 5		Pad 5 Solo
+Map	Mute 6		Pad 6 Mute
+Map	Solo 6		Pad 6 Solo
+Map	Mute 7		Pad 7 Mute
+Map	Solo 7		Pad 7 Solo
+Map	Mute 8		Pad 8 Mute
+Map	Solo 8		Pad 8 Solo
+Map	Mute 9		Pad 9 Mute
+Map	Solo 9		Pad 9 Solo
+Map	Mute 10		Pad 10 Mute
+Map	Solo 10		Pad 10 Solo
+Map	Mute 11		Pad 11 Mute
+Map	Solo 11		Pad 11 Solo
+Map	Mute 12		Pad 12 Mute
+Map	Solo 12		Pad 12 Solo
+Map	Mute 13		Pad 13 Mute
+Map	Solo 13		Pad 13 Solo
+Map	Mute 14		Pad 14 Mute
+Map	Solo 14		Pad 14 Solo
+Map	Mute 15		Pad 15 Mute
+Map	Solo 15		Pad 15 Solo
+Map	Mute 16		Pad 16 Mute
+Map	Solo 16		Pad 16 Solo
+
+Scope	Propellerheads	Redrum Drum Computer
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"REDRUM;1"			P1
+Map	Q-Link 1		Drum 1 Level			P1
+Map	Q-Link 2		Drum 2 Level			P1
+Map	Q-Link 3		Drum 3 Level			P1
+Map	Q-Link 4		Drum 4 Level			P1
+Map	Q-Link 5		Drum 5 Level			P1
+Map	Q-Link 6		Drum 6 Level			P1
+Map	Q-Link 7		Drum 7 Level			P1
+Map	Q-Link 8		Drum 8 Level			P1
+Map	Q-Link 9		Drum 9 Level			P1
+Map	Q-Link 10		Drum 10 Level			P1
+Map	Q-Link 13		Selected Drum			P1
+Map	Q-Link 14		Edit Steps			P1
+Map	Q-Link 15		Flam Amount			P1
+Map	Q-Link 16		Master Level			P1
+Map	Dispositivo		"REDRUM;2"			P2
+Map	Q-Link 1		Drum 1 Pitch			P2
+Map	Q-Link 2		Drum 2 Pitch			P2
+Map	Q-Link 3		Drum 3 Pitch			P2
+Map	Q-Link 4		Drum 4 Pitch			P2
+Map	Q-Link 5		Drum 5 Pitch			P2
+Map	Q-Link 6		Drum 6 Pitch			P2
+Map	Q-Link 7		Drum 7 Pitch			P2
+Map	Q-Link 8		Drum 8 Pitch			P2
+Map	Q-Link 9		Drum 9 Pitch			P2
+Map	Q-Link 10		Drum 10 Pitch			P2
+Map	Q-Link 13		Selected Drum			P2
+Map	Q-Link 14		Edit Steps			P2
+Map	Q-Link 15		Flam Amount			P2
+Map	Q-Link 16		Master Level			P2
+Map	Dispositivo		"REDRUM;3"			P3
+Map	Q-Link 1		Drum 1 Length			P3
+Map	Q-Link 2		Drum 2 Length			P3
+Map	Q-Link 3		Drum 3 Length			P3
+Map	Q-Link 4		Drum 4 Length			P3
+Map	Q-Link 5		Drum 5 Length			P3
+Map	Q-Link 6		Drum 6 Length			P3
+Map	Q-Link 7		Drum 7 Length			P3
+Map	Q-Link 8		Drum 8 Length			P3
+Map	Q-Link 9		Drum 9 Length			P3
+Map	Q-Link 10		Drum 10 Length			P3
+Map	Q-Link 13		Selected Drum			P3
+Map	Q-Link 14		Edit Steps			P3
+Map	Q-Link 15		Flam Amount			P3
+Map	Q-Link 16		Master Level			P3
+Map	Dispositivo		"REDRUM;4"			P4
+Map	Q-Link 1		Drum 1 Tone			P4
+Map	Q-Link 2		Drum 2 Tone			P4
+Map	Q-Link 10		Drum 10 Tone			P4
+Map	Q-Link 13		Selected Drum			P4
+Map	Q-Link 14		Edit Steps			P4
+Map	Q-Link 15		Flam Amount			P4
+Map	Q-Link 16		Master Level			P4
+Map	Dispositivo		"REDRUM;5"			P5
+Map	Q-Link 1		Drum 1 Pan			P5
+Map	Q-Link 2		Drum 2 Pan			P5
+Map	Q-Link 3		Drum 3 Pan			P5
+Map	Q-Link 4		Drum 4 Pan			P5
+Map	Q-Link 5		Drum 5 Pan			P5
+Map	Q-Link 6		Drum 6 Pan			P5
+Map	Q-Link 7		Drum 7 Pan			P5
+Map	Q-Link 8		Drum 8 Pan			P5
+Map	Q-Link 9		Drum 9 Pan			P5
+Map	Q-Link 10		Drum 10 Pan			P5
+Map	Q-Link 13		Selected Drum			P5
+Map	Q-Link 14		Edit Steps			P5
+Map	Q-Link 15		Flam Amount			P5
+Map	Q-Link 16		Master Level			P5
+Map	Dispositivo		"REDRUM;6"			P6
+Map	Q-Link 1		Drum 1 Send 1 Amount			P6
+Map	Q-Link 2		Drum 2 Send 1 Amount			P6
+Map	Q-Link 3		Drum 3 Send 1 Amount			P6
+Map	Q-Link 4		Drum 4 Send 1 Amount			P6
+Map	Q-Link 5		Drum 5 Send 1 Amount			P6
+Map	Q-Link 6		Drum 6 Send 1 Amount			P6
+Map	Q-Link 7		Drum 7 Send 1 Amount			P6
+Map	Q-Link 8		Drum 8 Send 1 Amount			P6
+Map	Q-Link 9		Drum 9 Send 1 Amount			P6
+Map	Q-Link 10		Drum 10 Send 1 Amount			P6
+Map	Q-Link 13		Selected Drum			P6
+Map	Q-Link 14		Edit Steps			P6
+Map	Q-Link 15		Flam Amount			P6
+Map	Q-Link 16		Master Level			P6
+Map	Mute 1		Drum 1 Mute
+Map	Solo 1		Drum 1 Solo
+Map	Mute 2		Drum 2 Mute
+Map	Solo 2		Drum 2 Solo
+Map	Mute 3		Drum 3 Mute
+Map	Solo 3		Drum 3 Solo
+Map	Mute 4		Drum 4 Mute
+Map	Solo 4		Drum 4 Solo
+Map	Mute 5		Drum 5 Mute
+Map	Solo 5		Drum 5 Solo
+Map	Mute 6		Drum 6 Mute
+Map	Solo 6		Drum 6 Solo
+Map	Mute 7		Drum 7 Mute
+Map	Solo 7		Drum 7 Solo
+Map	Mute 8		Drum 8 Mute
+Map	Solo 8		Drum 8 Solo
+Map	Mute 9		Drum 9 Mute
+Map	Solo 9		Drum 9 Solo
+Map	Mute 10		Drum 10 Mute
+Map	Solo 10		Drum 10 Solo
+Map	Patron		Selected Pattern
+Map	Drum 1		Select Drum 1
+Map	Drum 2		Select Drum 2
+Map	Drum 3		Select Drum 3
+Map	Drum 4		Select Drum 4
+Map	Drum 5		Select Drum 5
+Map	Drum 6		Select Drum 6
+Map	Drum 7		Select Drum 7
+Map	Drum 8		Select Drum 8
+Map	Drum 9		Select Drum 9
+Map	Drum 10		Select Drum 10
+Map	Paso 1		Selected Drum Toggle Step 1
+Map	Paso 2		Selected Drum Toggle Step 2
+Map	Paso 3		Selected Drum Toggle Step 3
+Map	Paso 4		Selected Drum Toggle Step 4
+Map	Paso 5		Selected Drum Toggle Step 5
+Map	Paso 6		Selected Drum Toggle Step 6
+Map	Paso 7		Selected Drum Toggle Step 7
+Map	Paso 8		Selected Drum Toggle Step 8
+Map	Paso 9		Selected Drum Toggle Step 9
+Map	Paso 10		Selected Drum Toggle Step 10
+Map	Paso 11		Selected Drum Toggle Step 11
+Map	Paso 12		Selected Drum Toggle Step 12
+Map	Paso 13		Selected Drum Toggle Step 13
+Map	Paso 14		Selected Drum Toggle Step 14
+Map	Paso 15		Selected Drum Toggle Step 15
+Map	Paso 16		Selected Drum Toggle Step 16
+
+Scope	Propellerheads	NN-XT Advanced Sampler
+Define Group	Pagina	P1
+Map	F1		Pagina=P1
+Map	Patch		Patch Name
+Map	Dispositivo		"NN-XT;1"			P1
+Map	Q-Link 1		Amp Env Release			P1
+Map	Q-Link 2		Mod Env Decay			P1
+Map	Q-Link 3		Master Volume			P1
+Map	Q-Link 5		Filter Freq			P1
+Map	Q-Link 6		Filter Res			P1
+Map	Q-Link 7		Amp Env Attack			P1
+Map	Q-Link 8		Amp Env Decay			P1
+
+Scope	Propellerheads	NN19 Digital Sampler
+Define Group	Pagina	P1	P2	P3
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	Patch		Patch Name
+Map	Dispositivo		"NN19;1"			P1
+Map	Q-Link 1		Amp Env Attack			P1
+Map	Q-Link 2		Amp Env Decay			P1
+Map	Q-Link 3		Amp Env Sustain			P1
+Map	Q-Link 4		Amp Env Release			P1
+Map	Q-Link 5		Filter Freq			P1
+Map	Q-Link 6		Filter Res			P1
+Map	Q-Link 7		Filter Env Amount			P1
+Map	Q-Link 8		Filter Mode			P1
+Map	Dispositivo		"NN19;2"			P2
+Map	Q-Link 1		Filter Kbd Track			P2
+Map	Q-Link 2		Filter On/Off			P2
+Map	Q-Link 3		Filter Env Vel Amount			P2
+Map	Q-Link 4		Amp Vel Amount			P2
+Map	Q-Link 5		Filter Env Attack			P2
+Map	Q-Link 6		Filter Env Decay			P2
+Map	Q-Link 7		Filter Env Sustain			P2
+Map	Q-Link 8		Filter Env Release			P2
+Map	Dispositivo		"NN19;3"			P3
+Map	Q-Link 1		LFO Dest			P3
+Map	Q-Link 2		Stereo Spread			P3
+Map	Q-Link 3		Portamento			P3
+Map	Q-Link 4		Polyphony			P3
+Map	Q-Link 5		Sample Start			P3
+Map	Q-Link 6		Osc Octave			P3
+Map	Q-Link 7		Osc Semitone			P3
+Map	Q-Link 8		Osc Fine Tune			P3
+Map	Q-Link 9		Master Level			P3
+Map	Q-Link 13		Osc Env Amount			P3
+Map	Q-Link 14		LFO Rate			P3
+Map	Q-Link 15		LFO Amount			P3
+Map	Q-Link 16		LFO Wave			P3
+
+Scope	Propellerheads	ID8 Instrument Device
+Define Group	Pagina	P1
+Map	F1		Pagina=P1
+Map	Dispositivo		"ID8;1"			P1
+Map	Q-Link 1		Sound			P1
+Map	Q-Link 2		Preset			P1
+Map	Q-Link 5		Parameter 1			P1
+Map	Q-Link 6		Parameter 2			P1
+Map	Q-Link 7		Volume			P1
+Map	Q-Link 8		Category			P1
+
+Scope	Propellerhead Software	se.propellerheads.Klang
+Define Group	Pagina	P1	P2	P3	P4	P5
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	Patch		Patch Name
+Map	Dispositivo		"KLANG;1"			P1
+Map	Q-Link 1		Amp_Attack			P1
+Map	Q-Link 2		Amp_Decay			P1
+Map	Q-Link 3		Amp_Sustain			P1
+Map	Q-Link 4		Amp_Release			P1
+Map	Q-Link 5		Filter_Cutoff			P1
+Map	Q-Link 6		Filter_Reso			P1
+Map	Q-Link 7		Filter_Env			P1
+Map	Q-Link 8		Filter_KeyFollow			P1
+Map	Dispositivo		"KLANG;2"			P2
+Map	Q-Link 1		Filter_Type			P2
+Map	Q-Link 2		Filter_On			P2
+Map	Q-Link 3		Filter_Velocity			P2
+Map	Q-Link 4		Filter_Env			P2
+Map	Q-Link 5		Filter_Attack			P2
+Map	Q-Link 6		Filter_Decay			P2
+Map	Q-Link 7		Filter_Sustain			P2
+Map	Q-Link 8		Filter_Release			P2
+Map	Dispositivo		"KLANG;3"			P3
+Map	Q-Link 1		Finetune			P3
+Map	Q-Link 2		Amp_Velocity			P3
+Map	Q-Link 3		Master_Volume			P3
+Map	Q-Link 5		Instrument			P3
+Map	Q-Link 6		SampleStart			P3
+Map	Q-Link 7		Octave			P3
+Map	Q-Link 8		Semitune			P3
+Map	Dispositivo		"KLANG;4"			P4
+Map	Q-Link 1		Delay Amount			P4
+Map	Q-Link 2		Delay_Sync			P4
+Map	Q-Link 3		Synced_Delay_Time			P4
+Map	Q-Link 4		Delay_PingPong			P4
+Map	Q-Link 5		Delay_On			P4
+Map	Q-Link 6		Delay_Time			P4
+Map	Q-Link 7		Delay_Feedback			P4
+Map	Q-Link 8		Delay_Damp			P4
+Map	Dispositivo		"KLANG;5"			P5
+Map	Q-Link 1		Reverb_LowDamp			P5
+Map	Q-Link 2		Reverb Amount			P5
+Map	Q-Link 5		Reverb_On			P5
+Map	Q-Link 6		Reverb_Time			P5
+Map	Q-Link 7		Reverb_PreDelay			P5
+Map	Q-Link 8		Reverb_HighDamp			P5
+
+Scope	Propellerhead Software	se.propellerheads.Humana
+Define Group	Pagina	P1	P2	P3	P4	P5
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	Patch		Patch Name
+Map	Dispositivo		"HUMANA;1"			P1
+Map	Q-Link 1		Amp_Attack			P1
+Map	Q-Link 2		Amp_Decay			P1
+Map	Q-Link 3		Amp_Sustain			P1
+Map	Q-Link 4		Amp_Release			P1
+Map	Q-Link 5		Filter_Cutoff			P1
+Map	Q-Link 6		Filter_Reso			P1
+Map	Q-Link 7		Filter_Env			P1
+Map	Q-Link 8		Filter_KeyFollow			P1
+Map	Dispositivo		"HUMANA;2"			P2
+Map	Q-Link 1		Filter_Type			P2
+Map	Q-Link 2		Filter_On			P2
+Map	Q-Link 3		Filter_Velocity			P2
+Map	Q-Link 4		Filter_Env			P2
+Map	Q-Link 5		Filter_Attack			P2
+Map	Q-Link 6		Filter_Decay			P2
+Map	Q-Link 7		Filter_Sustain			P2
+Map	Q-Link 8		Filter_Release			P2
+Map	Dispositivo		"HUMANA;3"			P3
+Map	Q-Link 1		Finetune			P3
+Map	Q-Link 2		Amp_Velocity			P3
+Map	Q-Link 3		Master_Volume			P3
+Map	Q-Link 5		Instrument			P3
+Map	Q-Link 6		SampleStart			P3
+Map	Q-Link 7		Octave			P3
+Map	Q-Link 8		Semitune			P3
+Map	Dispositivo		"HUMANA;4"			P4
+Map	Q-Link 1		Delay_Amount			P4
+Map	Q-Link 2		Delay_Sync			P4
+Map	Q-Link 3		Synced_Delay_Time			P4
+Map	Q-Link 4		Delay_PingPong			P4
+Map	Q-Link 5		Delay_On			P4
+Map	Q-Link 6		Delay_Time			P4
+Map	Q-Link 7		Delay_Feedback			P4
+Map	Q-Link 8		Delay_Damp			P4
+Map	Dispositivo		"HUMANA;5"			P5
+Map	Q-Link 1		Reverb_LowDamp			P5
+Map	Q-Link 2		Reverb_Amount			P5
+Map	Q-Link 5		Reverb_On			P5
+Map	Q-Link 6		Reverb_Time			P5
+Map	Q-Link 7		Reverb_PreDelay			P5
+Map	Q-Link 8		Reverb_HighDamp			P5
+
+Scope	Propellerhead Software	se.propellerheads.Pangea
+Define Group	Pagina	P1	P2	P3	P4	P5
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	Patch		Patch Name
+Map	Dispositivo		"PANGEA;1"			P1
+Map	Q-Link 1		Amp_Attack			P1
+Map	Q-Link 2		Amp_Decay			P1
+Map	Q-Link 3		Amp_Sustain			P1
+Map	Q-Link 4		Amp_Release			P1
+Map	Q-Link 5		Filter_Cutoff			P1
+Map	Q-Link 6		Filter_Reso			P1
+Map	Q-Link 7		Filter_Env			P1
+Map	Q-Link 8		Filter_KeyFollow			P1
+Map	Dispositivo		"PANGEA;2"			P2
+Map	Q-Link 1		Filter_Type			P2
+Map	Q-Link 2		Filter_On			P2
+Map	Q-Link 3		Filter_Velocity			P2
+Map	Q-Link 4		Filter_Env			P2
+Map	Q-Link 5		Filter_Attack			P2
+Map	Q-Link 6		Filter_Decay			P2
+Map	Q-Link 7		Filter_Sustain			P2
+Map	Q-Link 8		Filter_Release			P2
+Map	Dispositivo		"PANGEA;3"			P3
+Map	Q-Link 1		Finetune			P3
+Map	Q-Link 2		Amp_Velocity			P3
+Map	Q-Link 3		Master_Volume			P3
+Map	Q-Link 5		Instrument			P3
+Map	Q-Link 6		SampleStart			P3
+Map	Q-Link 7		Octave			P3
+Map	Q-Link 8		Semitune			P3
+Map	Dispositivo		"PANGEA;4"			P4
+Map	Q-Link 1		Delay_Amount			P4
+Map	Q-Link 2		Delay_Sync			P4
+Map	Q-Link 3		Synced_Delay_Time			P4
+Map	Q-Link 4		Delay_PingPong			P4
+Map	Q-Link 5		Delay_On			P4
+Map	Q-Link 6		Delay_Time			P4
+Map	Q-Link 7		Delay_Feedback			P4
+Map	Q-Link 8		Delay_Damp			P4
+Map	Dispositivo		"PANGEA;5"			P5
+Map	Q-Link 1		Reverb_LowDamp			P5
+Map	Q-Link 2		Reverb_Amount			P5
+Map	Q-Link 5		Reverb_On			P5
+Map	Q-Link 6		Reverb_Time			P5
+Map	Q-Link 7		Reverb_PreDelay			P5
+Map	Q-Link 8		Reverb_HighDamp			P5
+
+Scope	Propellerhead Software	se.propellerheads.RadicalKeys
+Define Group	Pagina	P1	P2	P3
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	Patch		Patch Name
+Map	Dispositivo		"RADICAL KEYS;1"			P1
+Map	Q-Link 1		Key Down Level			P1
+Map	Q-Link 2		Key Up Level			P1
+Map	Q-Link 3		Pedal Level			P1
+Map	Q-Link 4		Symp Res Level			P1
+Map	Q-Link 5		Character			P1
+Map	Q-Link 6		Instrument Blend			P1
+Map	Q-Link 7		Env Attack			P1
+Map	Q-Link 8		Env Decay Curve			P1
+Map	Q-Link 13		Env Release			P1
+Map	Q-Link 14		Tune			P1
+Map	Q-Link 15		Tune Drift			P1
+Map	Q-Link 16		Master Volume			P1
+Map	Dispositivo		"RADICAL KEYS;2"			P2
+Map	Q-Link 1		EQ OnOff			P2
+Map	Q-Link 2		EQ Lo Gain			P2
+Map	Q-Link 3		EQ Mid Gain			P2
+Map	Q-Link 4		EQ Hi Gain			P2
+Map	Q-Link 5		Tremolo OnOff			P2
+Map	Q-Link 6		Tremolo Depth			P2
+Map	Q-Link 7		Tremolo Speed Free			P2
+Map	Q-Link 8		Tremolo Stereo Width			P2
+Map	Q-Link 9		Comp OnOff			P2
+Map	Q-Link 10		Comp Amount			P2
+Map	Q-Link 13		Overdrive OnOff			P2
+Map	Q-Link 14		Overdrive Drive			P2
+Map	Q-Link 15		Overdrive Presence			P2
+Map	Q-Link 16		Overdrive Type			P2
+Map	Dispositivo		"RADICAL KEYS;3"			P3
+Map	Q-Link 1		Ambience Type			P3
+Map	Q-Link 5		Phaser OnOff			P3
+Map	Q-Link 6		Phaser Rate			P3
+Map	Q-Link 7		Phaser Depth			P3
+Map	Q-Link 8		Chorus OnOff			P3
+Map	Q-Link 13		Chorus Intensity			P3
+Map	Q-Link 14		Chorus DryWet			P3
+Map	Q-Link 15		Ambience OnOff			P3
+Map	Q-Link 16		Ambience Level			P3
+
+Scope	Propellerhead Software	se.propellerheads.radicalpiano
+Define Group	Pagina	P1	P2
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	Patch		Patch Name
+Map	Dispositivo		"RADICAL PIANO;1"			P1
+Map	Q-Link 1		Tune			P1
+Map	Q-Link 2		Tune Drift			P1
+Map	Q-Link 3		Key Down Level			P1
+Map	Q-Link 4		Key Up Level			P1
+Map	Q-Link 5		Character			P1
+Map	Q-Link 6		Microphone 1 Type			P1
+Map	Q-Link 7		Microphone 2 Type			P1
+Map	Q-Link 8		Microphone and Instrument Blend			P1
+Map	Q-Link 9		Pedal Level			P1
+Map	Q-Link 10		Symp Res Level			P1
+Map	Q-Link 13		Env Attack			P1
+Map	Q-Link 14		Env Decay Curve			P1
+Map	Q-Link 15		Env Release			P1
+Map	Q-Link 16		Master Volume			P1
+Map	Dispositivo		"RADICAL PIANO;2"			P2
+Map	Q-Link 1		Ambience Level			P2
+Map	Q-Link 2		Ambience Type			P2
+Map	Q-Link 3		Stereo Width			P2
+Map	Q-Link 4		Compression Amount			P2
+Map	Q-Link 5		EQ On/Off			P2
+Map	Q-Link 6		EQ Lo Gain			P2
+Map	Q-Link 7		EQ Mid Gain			P2
+Map	Q-Link 8		EQ Hi Gain			P2
+
+Scope	Propellerheads	Combinator
+Define Group	Pagina	P1
+Map	F1		Pagina=P1
+Map	Patch		Patch Name
+Map	Dispositivo		"COMBINATOR;1"			P1
+Map	Q-Link 1		Button 1			P1
+Map	Q-Link 2		Button 2			P1
+Map	Q-Link 3		Button 3			P1
+Map	Q-Link 4		Button 4			P1
+Map	Q-Link 5		Rotary 1			P1
+Map	Q-Link 6		Rotary 2			P1
+Map	Q-Link 7		Rotary 3			P1
+Map	Q-Link 8		Rotary 4			P1
+
+Scope	Propellerheads	Dr.REX Loop Player
+Define Group	Pagina	P1	P2
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	Patch		Patch Name
+Map	Dispositivo		"DR OCTO REX;1"			P1
+Map	Q-Link 1		Amp Env Attack			P1
+Map	Q-Link 2		Amp Env Decay			P1
+Map	Q-Link 3		Amp Env Sustain			P1
+Map	Q-Link 4		Amp Env Release			P1
+Map	Q-Link 5		Filter Freq			P1
+Map	Q-Link 6		Filter Res			P1
+Map	Q-Link 7		Filter Env Amount			P1
+Map	Q-Link 8		Filter Mode			P1
+Map	Dispositivo		"DR OCTO REX;2"			P2
+Map	Q-Link 1		Master Level			P2
+Map	Q-Link 2		Osc Octave			P2
+Map	Q-Link 3		Osc Fine Tune			P2
+Map	Q-Link 4		Osc Env Amount			P2
+Map	Q-Link 5		LFO1 Rate			P2
+Map	Q-Link 6		LFO1 Amount			P2
+Map	Q-Link 7		LFO1 Wave			P2
+Map	Q-Link 8		LFO1 Dest			P2
+
+Scope	Propellerheads	Reason Master Section
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Dispositivo		"MIXER;1"			P1
+Map	Q-Link 1		Channel 1 Level			P1
+Map	Q-Link 2		Channel 2 Level			P1
+Map	Q-Link 3		Channel 3 Level			P1
+Map	Q-Link 4		Channel 4 Level			P1
+Map	Q-Link 5		Channel 5 Level			P1
+Map	Q-Link 6		Channel 6 Level			P1
+Map	Q-Link 7		Channel 7 Level			P1
+Map	Q-Link 8		Channel 8 Level			P1
+Map	Q-Link 9		Channel 1 Pan			P1
+Map	Q-Link 10		Channel 2 Pan			P1
+Map	Q-Link 11		Channel 3 Pan			P1
+Map	Q-Link 12		Channel 4 Pan			P1
+Map	Q-Link 13		Channel 5 Pan			P1
+Map	Q-Link 14		Channel 6 Pan			P1
+Map	Q-Link 15		Channel 7 Pan			P1
+Map	Q-Link 16		Channel 8 Pan			P1
+Map	Medidor 1		Channel 1 VU Meter			P1
+Map	Nombre 1		Channel 1 Channel Name			P1
+Map	Medidor 2		Channel 2 VU Meter			P1
+Map	Nombre 2		Channel 2 Channel Name			P1
+Map	Medidor 3		Channel 3 VU Meter			P1
+Map	Nombre 3		Channel 3 Channel Name			P1
+Map	Medidor 4		Channel 4 VU Meter			P1
+Map	Nombre 4		Channel 4 Channel Name			P1
+Map	Medidor 5		Channel 5 VU Meter			P1
+Map	Nombre 5		Channel 5 Channel Name			P1
+Map	Medidor 6		Channel 6 VU Meter			P1
+Map	Nombre 6		Channel 6 Channel Name			P1
+Map	Medidor 7		Channel 7 VU Meter			P1
+Map	Nombre 7		Channel 7 Channel Name			P1
+Map	Medidor 8		Channel 8 VU Meter			P1
+Map	Nombre 8		Channel 8 Channel Name			P1
+Map	Dispositivo		"MIXER;2"			P2
+Map	Q-Link 1		Channel 1 FX2 Send Level			P2
+Map	Q-Link 2		Channel 2 FX2 Send Level			P2
+Map	Q-Link 3		Channel 3 FX2 Send Level			P2
+Map	Q-Link 4		Channel 4 FX2 Send Level			P2
+Map	Q-Link 5		Channel 1 FX1 Send Level			P2
+Map	Q-Link 6		Channel 2 FX1 Send Level			P2
+Map	Q-Link 7		Channel 3 FX1 Send Level			P2
+Map	Q-Link 8		Channel 4 FX1 Send Level			P2
+Map	Q-Link 9		Channel 5 FX2 Send Level			P2
+Map	Q-Link 10		Channel 6 FX2 Send Level			P2
+Map	Q-Link 11		Channel 7 FX2 Send Level			P2
+Map	Q-Link 12		Channel 8 FX2 Send Level			P2
+Map	Q-Link 13		Channel 5 FX1 Send Level			P2
+Map	Q-Link 14		Channel 6 FX1 Send Level			P2
+Map	Q-Link 15		Channel 7 FX1 Send Level			P2
+Map	Q-Link 16		Channel 8 FX1 Send Level			P2
+Map	Dispositivo		"MIXER;3"			P3
+Map	Q-Link 1		Channel 1 LF Gain			P3
+Map	Q-Link 2		Channel 2 LF Gain			P3
+Map	Q-Link 3		Channel 3 LF Gain			P3
+Map	Q-Link 4		Channel 4 LF Gain			P3
+Map	Q-Link 5		Channel 1 HF Gain			P3
+Map	Q-Link 6		Channel 2 HF Gain			P3
+Map	Q-Link 7		Channel 3 HF Gain			P3
+Map	Q-Link 8		Channel 4 HF Gain			P3
+Map	Q-Link 9		Channel 5 LF Gain			P3
+Map	Q-Link 10		Channel 6 LF Gain			P3
+Map	Q-Link 11		Channel 7 LF Gain			P3
+Map	Q-Link 12		Channel 8 LF Gain			P3
+Map	Q-Link 13		Channel 5 HF Gain			P3
+Map	Q-Link 14		Channel 6 HF Gain			P3
+Map	Q-Link 15		Channel 7 HF Gain			P3
+Map	Q-Link 16		Channel 8 HF Gain			P3
+Map	Dispositivo		"MIXER;4"			P4
+Map	Q-Link 1		Channel 1 C Ratio			P4
+Map	Q-Link 2		Channel 2 C Ratio			P4
+Map	Q-Link 3		Channel 3 C Ratio			P4
+Map	Q-Link 4		Channel 4 C Ratio			P4
+Map	Q-Link 5		Channel 1 C Threshold			P4
+Map	Q-Link 6		Channel 2 C Threshold			P4
+Map	Q-Link 7		Channel 3 C Threshold			P4
+Map	Q-Link 8		Channel 4 C Threshold			P4
+Map	Q-Link 9		Channel 5 C Ratio			P4
+Map	Q-Link 10		Channel 6 C Ratio			P4
+Map	Q-Link 11		Channel 7 C Ratio			P4
+Map	Q-Link 12		Channel 8 C Ratio			P4
+Map	Q-Link 13		Channel 5 C Threshold			P4
+Map	Q-Link 14		Channel 6 C Threshold			P4
+Map	Q-Link 15		Channel 7 C Threshold			P4
+Map	Q-Link 16		Channel 8 C Threshold			P4
+Map	Dispositivo		"MIXER;5"			P5
+Map	Q-Link 1		Channel 1 Solo			P5
+Map	Q-Link 2		Channel 2 Solo			P5
+Map	Q-Link 3		Channel 3 Solo			P5
+Map	Q-Link 4		Channel 4 Solo			P5
+Map	Q-Link 5		Channel 1 Mute			P5
+Map	Q-Link 6		Channel 2 Mute			P5
+Map	Q-Link 7		Channel 3 Mute			P5
+Map	Q-Link 8		Channel 4 Mute			P5
+Map	Q-Link 9		Channel 5 Solo			P5
+Map	Q-Link 10		Channel 6 Solo			P5
+Map	Q-Link 11		Channel 7 Solo			P5
+Map	Q-Link 12		Channel 8 Solo			P5
+Map	Q-Link 13		Channel 5 Mute			P5
+Map	Q-Link 14		Channel 6 Mute			P5
+Map	Q-Link 15		Channel 7 Mute			P5
+Map	Q-Link 16		Channel 8 Mute			P5
+Map	Dispositivo		"MIXER;6"			P6
+Map	Q-Link 1		FX1 Return Level			P6
+Map	Q-Link 2		FX2 Return Level			P6
+Map	Q-Link 3		FX3 Return Level			P6
+Map	Q-Link 4		FX4 Return Level			P6
+Map	Q-Link 5		Master Level			P6
+Map	Q-Link 6		Ctrl Room Level			P6
+Map	Q-Link 7		Threshold			P6
+Map	Q-Link 8		Ratio			P6
+Map	Q-Link 9		FX5 Return Level			P6
+Map	Q-Link 10		FX6 Return Level			P6
+Map	Q-Link 11		FX7 Return Level			P6
+Map	Q-Link 12		FX8 Return Level			P6
+Map	Q-Link 13		Attack			P6
+Map	Q-Link 14		Release			P6
+Map	Q-Link 15		Make-Up Gain			P6
+Map	Q-Link 16		Compressor On			P6
+Map	Mute 1		Channel 1 Mute
+Map	Solo 1		Channel 1 Solo
+Map	Mute 2		Channel 2 Mute
+Map	Solo 2		Channel 2 Solo
+Map	Mute 3		Channel 3 Mute
+Map	Solo 3		Channel 3 Solo
+Map	Mute 4		Channel 4 Mute
+Map	Solo 4		Channel 4 Solo
+Map	Mute 5		Channel 5 Mute
+Map	Solo 5		Channel 5 Solo
+Map	Mute 6		Channel 6 Mute
+Map	Solo 6		Channel 6 Solo
+Map	Mute 7		Channel 7 Mute
+Map	Solo 7		Channel 7 Solo
+Map	Mute 8		Channel 8 Mute
+Map	Solo 8		Channel 8 Solo
+
+Scope	Propellerheads	Reason Main Mixer Channel
+Define Group	Pagina	P1	P2	P3
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	Dispositivo		"CANAL;1"			P1
+Map	Q-Link 1		FX2 Send On			P1
+Map	Q-Link 2		FX2 Send Level			P1
+Map	Q-Link 5		Level			P1
+Map	Q-Link 6		Pan			P1
+Map	Q-Link 7		Width			P1
+Map	Q-Link 8		Input Gain			P1
+Map	Q-Link 13		Mute			P1
+Map	Q-Link 14		Solo			P1
+Map	Q-Link 15		FX1 Send On			P1
+Map	Q-Link 16		FX1 Send Level			P1
+Map	Dispositivo		"CANAL;2"			P2
+Map	Q-Link 1		LMF Q			P2
+Map	Q-Link 2		LF Gain			P2
+Map	Q-Link 3		LF Frequency			P2
+Map	Q-Link 4		LPF On			P2
+Map	Q-Link 5		EQ On			P2
+Map	Q-Link 6		HF Gain			P2
+Map	Q-Link 7		HF Frequency			P2
+Map	Q-Link 8		HMF Gain			P2
+Map	Q-Link 9		LPF Frequency			P2
+Map	Q-Link 10		HPF On			P2
+Map	Q-Link 11		HPF Frequency			P2
+Map	Q-Link 13		HMF Frequency			P2
+Map	Q-Link 14		HMF Q			P2
+Map	Q-Link 15		LMF Gain			P2
+Map	Q-Link 16		LMF Frequency			P2
+Map	Dispositivo		"CANAL;3"			P3
+Map	Q-Link 1		G Range			P3
+Map	Q-Link 2		G Hold			P3
+Map	Q-Link 3		G Release			P3
+Map	Q-Link 5		Comp On			P3
+Map	Q-Link 6		C Threshold			P3
+Map	Q-Link 7		C Ratio			P3
+Map	Q-Link 8		C Release			P3
+Map	Q-Link 13		C Peak			P3
+Map	Q-Link 14		C Fast Atk			P3
+Map	Q-Link 15		Gate On			P3
+Map	Q-Link 16		G Threshold			P3
+
+//	VST INICIO
+Scope	Little IO	org.tytel.littlelfo
+Define Group	Pagina	P1	P2	P3	P4	P5
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	Patch		Patch Name
+Map	Dispositivo		"LITTLE LFO;1"			P1
+Map	Q-Link 1		Source 1			P1
+Map	Q-Link 2		Frequency Midi 1			P1
+Map	Q-Link 3		Keyboard Sync 1			P1
+Map	Q-Link 4		Portamento 1			P1
+Map	Q-Link 5		Active 1			P1
+Map	Q-Link 6		Waveform1			P1
+Map	Q-Link 7		Frequency 1			P1
+Map	Q-Link 8		Frequency Synced 1			P1
+Map	Q-Link 9		Amplitude Modulation 1			P1
+Map	Q-Link 10		Frequency Modulation 1			P1
+Map	Q-Link 11		Phase Modulation 1			P1
+Map	Q-Link 12		Modulation Sync 1			P1
+Map	Q-Link 13		Amplitude 1			P1
+Map	Q-Link 14		Phase 1			P1
+Map	Q-Link 15		Pulse Width 1			P1
+Map	Q-Link 16		Fine 1			P1
+Map	Dispositivo		"LITTLE LFO;2"			P2
+Map	Q-Link 1		Source 2			P2
+Map	Q-Link 2		Frequency Midi 2			P2
+Map	Q-Link 3		Keyboard Sync 2			P2
+Map	Q-Link 4		Portamento 2			P2
+Map	Q-Link 5		Active 2			P2
+Map	Q-Link 6		Waveform2			P2
+Map	Q-Link 7		Frequency 2			P2
+Map	Q-Link 8		Frequency Synced 2			P2
+Map	Q-Link 9		Amplitude Modulation 2			P2
+Map	Q-Link 10		Frequency Modulation 2			P2
+Map	Q-Link 11		Phase Modulation 2			P2
+Map	Q-Link 12		Modulation Sync 2			P2
+Map	Q-Link 13		Amplitude 2			P2
+Map	Q-Link 14		Phase 2			P2
+Map	Q-Link 15		Pulse Width 2			P2
+Map	Q-Link 16		Fine 2			P2
+Map	Dispositivo		"LITTLE LFO;3"			P3
+Map	Q-Link 1		Source 3			P3
+Map	Q-Link 2		Frequency Midi 3			P3
+Map	Q-Link 3		Keyboard Sync 3			P3
+Map	Q-Link 4		Portamento 3			P3
+Map	Q-Link 5		Active 3			P3
+Map	Q-Link 6		Waveform3			P3
+Map	Q-Link 7		Frequency 3			P3
+Map	Q-Link 8		Frequency Synced 3			P3
+Map	Q-Link 9		Amplitude Modulation 3			P3
+Map	Q-Link 10		Frequency Modulation 3			P3
+Map	Q-Link 11		Phase Modulation 3			P3
+Map	Q-Link 12		Modulation Sync 3			P3
+Map	Q-Link 13		Amplitude 3			P3
+Map	Q-Link 14		Phase 3			P3
+Map	Q-Link 15		Pulse Width 3			P3
+Map	Q-Link 16		Fine 3			P3
+Map	Dispositivo		"LITTLE LFO;4"			P4
+Map	Q-Link 1		Source 4			P4
+Map	Q-Link 2		Frequency Midi 4			P4
+Map	Q-Link 3		Keyboard Sync 4			P4
+Map	Q-Link 4		Portamento 4			P4
+Map	Q-Link 5		Active 4			P4
+Map	Q-Link 6		Waveform4			P4
+Map	Q-Link 7		Frequency 4			P4
+Map	Q-Link 8		Frequency Synced 4			P4
+Map	Q-Link 9		Amplitude Modulation 4			P4
+Map	Q-Link 10		Frequency Modulation 4			P4
+Map	Q-Link 11		Phase Modulation 4			P4
+Map	Q-Link 12		Modulation Sync 4			P4
+Map	Q-Link 13		Amplitude 4			P4
+Map	Q-Link 14		Phase 4			P4
+Map	Q-Link 15		Pulse Width 4			P4
+Map	Q-Link 16		Fine 4			P4
+Map	Dispositivo		"LITTLE LFO;5"			P5
+Map	Q-Link 1		Volume			P5
+Map	Q-Link 2		Legato			P5
+Map	Q-Link 5		Attack			P5
+Map	Q-Link 6		Decay			P5
+Map	Q-Link 7		Sustain			P5
+Map	Q-Link 8		Release			P5
+
+Scope	Akai Professional	vst.MpcV.MPC64
+Define Group	Pagina	P1
+Map	F1		Pagina=P1
+Map	Patch		Patch Name
+Map	PATCH+		Select Next Program
+Map	PATCH-		Select Previous Program
+Map	R PATCH		Select Program Delta
+Map	Dispositivo		"MPC64;1"			P1
+
+Scope	Falcosoft	vst.MNTV.MuntVsti
+Define Group	Pagina	P1
+Map	F1		Pagina=P1
+Map	Patch		Patch Name
+Map	PATCH+		Select Next Program
+Map	PATCH-		Select Previous Program
+Map	R PATCH		Select Program Delta
+Map	Dispositivo		"MUNT MT-32;1"			P1
+Map	Q-Link 1		DAC Input Mode			P1
+Map	Q-Link 2		Midi Delay Mode			P1
+Map	Q-Link 3		Nice Amp Ramp			P1
+Map	Q-Link 4		Nice Panning			P1
+Map	Q-Link 5		Output Gain			P1
+Map	Q-Link 6		Reverb Output Gain			P1
+Map	Q-Link 7		Reverb Mode			P1
+Map	Q-Link 8		Reverb Time			P1
+Map	Q-Link 9		Nice Partial Mixing			P1
+Map	Q-Link 10		Dual Synth Mode			P1
+Map	Q-Link 11		React to GM/GS Resets			P1
+Map	Q-Link 12		Reset			P1
+Map	Q-Link 13		Reverb Level			P1
+Map	Q-Link 14		Transpose			P1
+Map	Q-Link 15		Max. Partials			P1
+Map	Q-Link 16		Reverse Stereo			P1
+
+Scope	Skrock Music	se.skrockmusic.Nautilus
+Define Group	Pagina	P1	P2	P3	P4	P5	P6
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	Patch		Patch Name
+Map	Dispositivo		"NAUTILUS;1"			P1
+Map	Q-Link 1		Filter Attack			P1
+Map	Q-Link 2		Filter Decay			P1
+Map	Q-Link 3		Filter Sustain			P1
+Map	Q-Link 4		Filter Release			P1
+Map	Q-Link 5		Filter Cutoff			P1
+Map	Q-Link 6		Filter Resonance			P1
+Map	Q-Link 7		Filter Env			P1
+Map	Q-Link 8		Filter Velocity			P1
+Map	Dispositivo		"NAUTILUS;2"			P2
+Map	Q-Link 1		Amp Velocity			P2
+Map	Q-Link 2		Master Volume			P2
+Map	Q-Link 3		Compressor			P2
+Map	Q-Link 4		Glide Time			P2
+Map	Q-Link 5		Amp Attack			P2
+Map	Q-Link 6		Amp Decay			P2
+Map	Q-Link 7		Amp Sustain			P2
+Map	Q-Link 8		Amp Release			P2
+Map	Dispositivo		"NAUTILUS;3"			P3
+Map	Q-Link 1		Random Phase			P3
+Map	Q-Link 5		Saw Volume			P3
+Map	Q-Link 6		Saw Pan			P3
+Map	Q-Link 7		Saw Phase			P3
+Map	Q-Link 8		Saw Tune			P3
+Map	Q-Link 13		Saw Shaper			P3
+Map	Q-Link 14		Filter Pre Shaper 1			P3
+Map	Q-Link 15		LFO Amt 1			P3
+Map	Q-Link 16		LFO Rate 1			P3
+Map	Dispositivo		"NAUTILUS;4"			P4
+Map	Q-Link 1		Random Phase 2			P4
+Map	Q-Link 5		Square Volume			P4
+Map	Q-Link 6		Square Pan			P4
+Map	Q-Link 7		Square Phase			P4
+Map	Q-Link 8		Square Tune			P4
+Map	Q-Link 13		Square Shaper			P4
+Map	Q-Link 14		Filter Pre Shaper 2			P4
+Map	Q-Link 15		LFO Amt 2			P4
+Map	Q-Link 16		LFO Rate 2			P4
+Map	Dispositivo		"NAUTILUS;5"			P5
+Map	Q-Link 1		Random Phase 3			P5
+Map	Q-Link 5		Sine Volume			P5
+Map	Q-Link 6		Sine Pan			P5
+Map	Q-Link 7		Sine Phase			P5
+Map	Q-Link 8		Sine Tune			P5
+Map	Q-Link 13		Sine Shaper			P5
+Map	Q-Link 14		Filter Pre Shaper 3			P5
+Map	Q-Link 15		LFO Amt 3			P5
+Map	Q-Link 16		LFO Rate 3			P5
+Map	Dispositivo		"NAUTILUS;6"			P6
+Map	Q-Link 1		Mono Retrig			P6
+Map	Q-Link 2		Bend Range			P6
+Map	Q-Link 3		Mod Wheel			P6
+Map	Q-Link 4		Expression			P6
+Map	Q-Link 5		Filter LFO Rate			P6
+Map	Q-Link 6		Filter LFO Amt			P6
+Map	Q-Link 7		Octave			P6
+Map	Q-Link 8		Polyphony			P6
+
+Scope	SonicProjects	vst3.9DA206A9EDF74A4AA517159867CB6948.OP-X PRO-3
+Define Group	Pagina	P1	P2	P3	P4	P5	P6	P7	P8	P9	P10	P11	P12
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	F7		Pagina=P7
+Map	F8		Pagina=P8
+Map	F9		Pagina=P9
+Map	F10		Pagina=P10
+Map	F11		Pagina=P11
+Map	F12		Pagina=P12
+Map	Patch		Patch Name
+Map	PRESET		MIDI CC  102
+Map	Dispositivo		"OP-X PRO-3;1"			P1
+Map	Q-Link 1		Saw Osc2			P1
+Map	Q-Link 2		Pulse Osc2			P1
+Map	Q-Link 3		Freq Osc2			P1
+Map	Q-Link 4		Pitch Osc2			P1
+Map	Q-Link 5		Saw Osc1			P1
+Map	Q-Link 6		Pulse Osc1			P1
+Map	Q-Link 7		Freq Osc1			P1
+Map	Q-Link 8		Pitch Osc1			P1
+Map	Q-Link 9		Quant Freq2			P1
+Map	Q-Link 10		Osc2 Detune			P1
+Map	Q-Link 11		Spread			P1
+Map	Q-Link 12		X-Mod			P1
+Map	Q-Link 13		Quant Freq1			P1
+Map	Q-Link 14		Osc1 On			P1
+Map	Q-Link 15		Pulse Width			P1
+Map	Q-Link 16		Sync			P1
+Map	Dispositivo		"OP-X PRO-3;2"			P2
+Map	Q-Link 1		A Filter			P2
+Map	Q-Link 2		D Filter			P2
+Map	Q-Link 3		S Filter			P2
+Map	Q-Link 4		R Filter			P2
+Map	Q-Link 5		Cutoff			P2
+Map	Q-Link 6		Resonance			P2
+Map	Q-Link 7		Env Amt			P2
+Map	Q-Link 8		Key Track Amt			P2
+Map	Dispositivo		"OP-X PRO-3;3"			P3
+Map	Q-Link 1		Volume			P3
+Map	Q-Link 2		Velocity			P3
+Map	Q-Link 3		Vel Top			P3
+Map	Q-Link 4		Vel Bottom			P3
+Map	Q-Link 5		A Amp			P3
+Map	Q-Link 6		D Amp			P3
+Map	Q-Link 7		S Amp			P3
+Map	Q-Link 8		R Amp			P3
+Map	Dispositivo		"OP-X PRO-3;4"			P4
+Map	Q-Link 1		LFO to Osc1			P4
+Map	Q-Link 2		LFO to Osc2			P4
+Map	Q-Link 3		LFO to Filter			P4
+Map	Q-Link 4		LFO to Filt Mix			P4
+Map	Q-Link 5		LFO Rate			P4
+Map	Q-Link 6		LFO Sine			P4
+Map	Q-Link 7		LFO Square			P4
+Map	Q-Link 8		LFO S/H			P4
+Map	Q-Link 9		LFO to PW1			P4
+Map	Q-Link 10		LFO to PW2			P4
+Map	Q-Link 11		LFO to Amp			P4
+Map	Q-Link 13		LFO Sync			P4
+Map	Q-Link 14		LFO Freq Depth			P4
+Map	Q-Link 15		LFO PW Depth			P4
+Map	Q-Link 16		LFO Osc Phase			P4
+Map	Dispositivo		"OP-X PRO-3;5"			P5
+Map	Q-Link 1		Effects On			P5
+Map	Q-Link 5		Delay Amt			P5
+Map	Q-Link 6		Delay Time			P5
+Map	Q-Link 7		Delay Feed			P5
+Map	Q-Link 8		Delay Sync			P5
+Map	Q-Link 13		Reverb Amt			P5
+Map	Q-Link 14		Reverb Size			P5
+Map	Q-Link 15		Reverb Damp			P5
+Map	Q-Link 16		Reverb Width			P5
+Map	Dispositivo		"OP-X PRO-3;6"			P6
+Map	Q-Link 1		Oct Low			P6
+Map	Q-Link 2		Oct Mid			P6
+Map	Q-Link 3		Oct High			P6
+Map	Q-Link 4		Pitchbend UP			P6
+Map	Q-Link 5		Polyphony			P6
+Map	Q-Link 6		Unisono			P6
+Map	Q-Link 7		Portamento			P6
+Map	Q-Link 8		Port Detune			P6
+Map	Q-Link 9		Pitchbend DN			P6
+Map	Q-Link 10		Pedal Hold			P6
+Map	Q-Link 11		Modulation			P6
+Map	Q-Link 12		Volume			P6
+Map	Q-Link 13		Legato			P6
+Map	Q-Link 14		Legato Mode			P6
+Map	Q-Link 15		Master Tune			P6
+Map	Q-Link 16		Osc Tune			P6
+Map	Dispositivo		"OP-X PRO-3;7"			P7
+Map	Q-Link 1		Osc2 Full			P7
+Map	Q-Link 2		Osc2 Half			P7
+Map	Q-Link 3		Ring			P7
+Map	Q-Link 4		XMd Depth			P7
+Map	Q-Link 5		Filt Type			P7
+Map	Q-Link 6		Filt Mix			P7
+Map	Q-Link 7		P24dB			P7
+Map	Q-Link 8		P+12			P7
+Map	Q-Link 9		Env4 Rise			P7
+Map	Q-Link 10		Env4 DR			P7
+Map	Q-Link 11		Env4 Release			P7
+Map	Q-Link 12		PWM Track			P7
+Map	Q-Link 13		Filt Tune			P7
+Map	Q-Link 14		Key Track			P7
+Map	Q-Link 15		Noise Full			P7
+Map	Q-Link 16		Noise Half			P7
+Map	Dispositivo		"OP-X PRO-3;8"			P8
+Map	Q-Link 1		LFO3 Rate			P8
+Map	Q-Link 2		LFO3 Wave			P8
+Map	Q-Link 3		LFO3 Delay			P8
+Map	Q-Link 4		LFO3 Sync			P8
+Map	Q-Link 5		MEnv Rise			P8
+Map	Q-Link 6		MEnv DR			P8
+Map	Q-Link 7		MEnv Release			P8
+Map	Q-Link 8		PEnv Amt			P8
+Map	Q-Link 9		LFO3 Keytrig			P8
+Map	Q-Link 10		V-LFO Rate			P8
+Map	Q-Link 11		V-LFO Wave			P8
+Map	Q-Link 12		V-LFO Keytrig			P8
+Map	Q-Link 13		PEnv Time			P8
+Map	Q-Link 14		PEnv Release			P8
+Map	Q-Link 15		PEnv Pol			P8
+Map	Q-Link 16		PEnv Osc1-2			P8
+Map	Dispositivo		"OP-X PRO-3;9"			P9
+Map	Q-Link 5		ArpOn			P9
+Map	Q-Link 6		ArpSpeed			P9
+Map	Q-Link 7		ArpSteps			P9
+Map	Q-Link 8		Arp Sync			P9
+Map	Dispositivo		"OP-X PRO-3;10"			P10
+Map	Q-Link 1		MxM3 Source			P10
+Map	Q-Link 2		MxM3 Dest			P10
+Map	Q-Link 3		MxM3 Amt			P10
+Map	Q-Link 4		MxM3 LoAmt			P10
+Map	Q-Link 5		MxM1 Source			P10
+Map	Q-Link 6		MxM1 Dest			P10
+Map	Q-Link 7		MxM1 Amt			P10
+Map	Q-Link 8		MxM1 LoAmt			P10
+Map	Q-Link 9		Matrix ON			P10
+Map	Q-Link 10		MxP1 Source			P10
+Map	Q-Link 11		MxP1 Dest			P10
+Map	Q-Link 12		MxP1  Amt			P10
+Map	Q-Link 13		MxM2 Source			P10
+Map	Q-Link 14		MxM2 Dest			P10
+Map	Q-Link 15		MxM2 Amt			P10
+Map	Q-Link 16		MxM2 LoAmt			P10
+Map	Dispositivo		"OP-X PRO-3;11"			P11
+Map	Q-Link 1		v1 mute			P11
+Map	Q-Link 2		v2 mute			P11
+Map	Q-Link 3		v3 mute			P11
+Map	Q-Link 4		v4 mute			P11
+Map	Q-Link 5		Pan1			P11
+Map	Q-Link 6		Pan2			P11
+Map	Q-Link 7		Pan3			P11
+Map	Q-Link 8		Pan4			P11
+Map	Q-Link 9		v5 mute			P11
+Map	Q-Link 10		v6 mute			P11
+Map	Q-Link 13		Pan5			P11
+Map	Q-Link 14		Pan6			P11
+Map	Q-Link 15		Pan Mod			P11
+Map	Q-Link 16		Voice Reset			P11
+Map	Dispositivo		"OP-X PRO-3;12"			P12
+Map	Q-Link 1		Trim DEC1			P12
+Map	Q-Link 2		Trim DEC2			P12
+Map	Q-Link 3		Trim DEC3			P12
+Map	Q-Link 4		Trim DEC4			P12
+Map	Q-Link 5		Trim VCF1			P12
+Map	Q-Link 6		Trim VCF2			P12
+Map	Q-Link 7		Trim VCF3			P12
+Map	Q-Link 8		Trim VCF4			P12
+Map	Q-Link 9		Trim DEC5			P12
+Map	Q-Link 10		Trim DEC6			P12
+Map	Q-Link 13		Trim VCF5			P12
+Map	Q-Link 14		Trim VCF6			P12
+
+Scope	AZOPSOFT	vst3.ABCDEF019182FAEB5262333352333338.RB338 SMUGGLER
+Define Group	Pagina	P1	P2	P3	P4	P5	P6	P7	P8	P9
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	F7		Pagina=P7
+Map	F8		Pagina=P8
+Map	F9		Pagina=P9
+Map	Patch		Patch Name
+Map	PATCH+		Select Next Program
+Map	PATCH-		Select Previous Program
+Map	R PATCH		Select Program Delta
+Map	Dispositivo		"RB338 SMUGGLER;1"			P1
+Map	Q-Link 1		P303-1 Pan (MIX)			P1
+Map	Q-Link 2		P303-1 Delay (MIX)			P1
+Map	Q-Link 3		S1 > Dist (EN)			P1
+Map	Q-Link 4		S1 > PCF (EN)			P1
+Map	Q-Link 5		S1 Waveform (303-1)			P1
+Map	Q-Link 6		S1 Tune (303-1)			P1
+Map	Q-Link 7		S1 Cutoff (303-1)			P1
+Map	Q-Link 8		S1 Resonance (303-1)			P1
+Map	Q-Link 9		S1 > Comp (EN)			P1
+Map	Q-Link 10		S1 > Mix (EN)			P1
+Map	Q-Link 13		S1 Env Mod (303-1)			P1
+Map	Q-Link 14		S1 Decay (303-1)			P1
+Map	Q-Link 15		S1 Accent (303-1)			P1
+Map	Q-Link 16		P303-1 Level (MIX)			P1
+Map	Dispositivo		"RB338 SMUGGLER;2"			P2
+Map	Q-Link 1		P303-2 Pan (MIX)			P2
+Map	Q-Link 2		P303-2 Delay (MIX)			P2
+Map	Q-Link 3		S2 > Dist (EN)			P2
+Map	Q-Link 4		S2 > PCF (EN)			P2
+Map	Q-Link 5		S2 Waveform (303-2)			P2
+Map	Q-Link 6		S2 Tune (303-2)			P2
+Map	Q-Link 7		S2 Cutoff (303-2)			P2
+Map	Q-Link 8		S2 Resonance (303-2)			P2
+Map	Q-Link 9		S2 > Comp (EN)			P2
+Map	Q-Link 10		S2 > Mix (EN)			P2
+Map	Q-Link 13		S2 Env Mod (303-2)			P2
+Map	Q-Link 14		S2 Decay (303-2)			P2
+Map	Q-Link 15		S2 Accent (303-2)			P2
+Map	Q-Link 16		P303-2 Level (MIX)			P2
+Map	Dispositivo		"RB338 SMUGGLER;3"			P3
+Map	Q-Link 1		P808 OH Decay (808)			P3
+Map	Q-Link 2		P808 CP Level (808)			P3
+Map	Q-Link 3		P808 RS Level (808)			P3
+Map	Q-Link 4		P808 CB Level (808)			P3
+Map	Q-Link 5		P808 BD Level (808)			P3
+Map	Q-Link 6		P808 BD Tone (808)			P3
+Map	Q-Link 7		P808 BD Decay (808)			P3
+Map	Q-Link 8		P808 SD Level (808)			P3
+Map	Q-Link 9		P808 CY Level (808)			P3
+Map	Q-Link 10		P808 CY Tone (808)			P3
+Map	Q-Link 11		P808 CY Decay (808)			P3
+Map	Q-Link 12		P808 AC Level (808)			P3
+Map	Q-Link 13		P808 SD Tone (808)			P3
+Map	Q-Link 14		P808 SD Snappy (808)			P3
+Map	Q-Link 15		P808 CH Level (808)			P3
+Map	Q-Link 16		P808 OH Level (808)			P3
+Map	Dispositivo		"RB338 SMUGGLER;4"			P4
+Map	Q-Link 1		P909 HH Level (909)			P4
+Map	Q-Link 2		P909 CH Decay (909)			P4
+Map	Q-Link 3		P909 OH Decay (909)			P4
+Map	Q-Link 4		P909 CP Level (909)			P4
+Map	Q-Link 5		P909 BD Level (909)			P4
+Map	Q-Link 6		P909 BD Tune (909)			P4
+Map	Q-Link 7		P909 BD Attack (909)			P4
+Map	Q-Link 8		P909 BD Decay (909)			P4
+Map	Q-Link 9		P909 RS Level (909)			P4
+Map	Q-Link 10		P909 CC Level (909)			P4
+Map	Q-Link 11		P909 RC Level (909)			P4
+Map	Q-Link 12		P909 AC Level (909)			P4
+Map	Q-Link 13		P909 SD Level (909)			P4
+Map	Q-Link 14		P909 SD Tune (909)			P4
+Map	Q-Link 15		P909 SD Tone (909)			P4
+Map	Q-Link 16		P909 SD Snappy (909)			P4
+Map	Dispositivo		"RB338 SMUGGLER;5"			P5
+Map	Q-Link 1		P303-1 Pan (MIX)			P5
+Map	Q-Link 2		P303-2 Pan (MIX)			P5
+Map	Q-Link 3		P808 Pan (MIX)			P5
+Map	Q-Link 4		P909 Pan (MIX)			P5
+Map	Q-Link 5		P303-1 Level (MIX)			P5
+Map	Q-Link 6		P303-2 Level (MIX)			P5
+Map	Q-Link 7		P808 Level (808)			P5
+Map	Q-Link 8		P909 Level (909)			P5
+Map	Q-Link 9		P303-1 Delay (MIX)			P5
+Map	Q-Link 10		P303-2 Delay (MIX)			P5
+Map	Q-Link 11		P808 Delay (MIX)			P5
+Map	Q-Link 12		P909 Delay (MIX)			P5
+Map	Q-Link 13		Master Level (MIX)			P5
+Map	Q-Link 14		Shuffle (MIX)			P5
+Map	Dispositivo		"RB338 SMUGGLER;6"			P6
+Map	Q-Link 1		Delay On (EN)			P6
+Map	Q-Link 2		Delay Steps (DLY)			P6
+Map	Q-Link 3		Delay Fdbk (DLY)			P6
+Map	Q-Link 4		Delay Pan (DLY)			P6
+Map	Q-Link 5		PCF On (EN)			P6
+Map	Q-Link 6		PCF Freq (PCF)			P6
+Map	Q-Link 7		PCF Q (PCF)			P6
+Map	Q-Link 8		PCF Amount (PCF)			P6
+Map	Q-Link 9		Delay 3plet (DLY)			P6
+Map	Q-Link 10		Dist On (EN)			P6
+Map	Q-Link 11		Dist Amount (DST)			P6
+Map	Q-Link 12		Dist Shape (DST)			P6
+Map	Q-Link 13		PCF Decay (PCF)			P6
+Map	Q-Link 14		PCF Pattern (PCF)			P6
+Map	Q-Link 15		PCF LP/HP (PCF)			P6
+Map	Q-Link 16		Comp On (EN)			P6
+Map	Dispositivo		"RB338 SMUGGLER;7"			P7
+Map	Q-Link 1		P808 HT Level (808)			P7
+Map	Q-Link 2		P808 HT Tune (808)			P7
+Map	Q-Link 3		P808 HT Switch (808)			P7
+Map	Q-Link 4		P808 RS Switch (808)			P7
+Map	Q-Link 5		P808 LT Level (808)			P7
+Map	Q-Link 6		P808 LT Tune (808)			P7
+Map	Q-Link 7		P808 LT Switch (808)			P7
+Map	Q-Link 8		P808 MT Level (808)			P7
+Map	Q-Link 9		P808 CP Switch (808)			P7
+Map	Q-Link 13		P808 MT Tune (808)			P7
+Map	Q-Link 14		P808 MT Switch (808)			P7
+Map	Dispositivo		"RB338 SMUGGLER;8"			P8
+Map	Q-Link 1		P909 HT Level (909)			P8
+Map	Q-Link 2		P909 HT Tune (909)			P8
+Map	Q-Link 3		P909 HT Decay (909)			P8
+Map	Q-Link 4		P909 CC Tune (909)			P8
+Map	Q-Link 5		P909 LT Level (909)			P8
+Map	Q-Link 6		P909 LT Tune (909)			P8
+Map	Q-Link 7		P909 LT Decay (909)			P8
+Map	Q-Link 8		P909 MT Level (909)			P8
+Map	Q-Link 9		P909 RC Tune (909)			P8
+Map	Q-Link 10		P909 Flam (909)			P8
+Map	Q-Link 13		P909 MT Tune (909)			P8
+Map	Q-Link 14		P909 MT Decay (909)			P8
+Map	Dispositivo		"RB338 SMUGGLER;9"			P9
+Map	Q-Link 1		Master > Comp (EN)			P9
+Map	Q-Link 2		Comp Ratio (CMP)			P9
+Map	Q-Link 3		Comp Thresh (CMP)			P9
+Map	Q-Link 4		Bypass			P9
+Map	Q-Link 5		P808 > Dist (EN)			P9
+Map	Q-Link 6		P808 > PCF (EN)			P9
+Map	Q-Link 7		P808 > Comp (EN)			P9
+Map	Q-Link 8		P808 > Mix (EN)			P9
+Map	Q-Link 13		P909 > Dist (EN)			P9
+Map	Q-Link 14		P909 > PCF (EN)			P9
+Map	Q-Link 15		P909 > Comp (EN)			P9
+Map	Q-Link 16		P909 > Mix (EN)			P9
+
+Scope	Noise Engineering	us.noiseengineering.RS_VIV
+Define Group	Pagina	P1	P2	P3
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	Patch		Patch Name
+Map	Dispositivo		"RS VIV;1"			P1
+Map	Q-Link 1		Mode			P1
+Map	Q-Link 2		Pitch Octave			P1
+Map	Q-Link 3		Pitch Semitone			P1
+Map	Q-Link 4		Pitch Cent			P1
+Map	Q-Link 5		Flavor			P1
+Map	Q-Link 6		Tang			P1
+Map	Q-Link 7		Noise			P1
+Map	Q-Link 8		Chorus			P1
+Map	Dispositivo		"RS VIV;2"			P2
+Map	Q-Link 1		Attack			P2
+Map	Q-Link 2		Decay			P2
+Map	Q-Link 3		Sustain			P2
+Map	Q-Link 4		Release			P2
+Map	Q-Link 5		Cutoff			P2
+Map	Q-Link 6		Resonance			P2
+Map	Q-Link 7		Env Amount			P2
+Map	Q-Link 8		Filter Mix			P2
+Map	Dispositivo		"RS VIV;3"			P3
+Map	Q-Link 1		Polyphony			P3
+Map	Q-Link 2		Legato Time			P3
+Map	Q-Link 3		Legato Curve			P3
+Map	Q-Link 4		Bend Range			P3
+Map	Q-Link 5		Filter Type			P3
+Map	Q-Link 6		Slope			P3
+Map	Q-Link 7		Pitch Track			P3
+Map	Q-Link 8		Volume			P3
+
+Scope	Synthetech Sound	au.com.synthetechsound.Spectra
+Define Group	Pagina	P1	P2	P3	P4	P5	P6	P7	P8
+Map	F1		Pagina=P1
+Map	F2		Pagina=P2
+Map	F3		Pagina=P3
+Map	F4		Pagina=P4
+Map	F5		Pagina=P5
+Map	F6		Pagina=P6
+Map	F7		Pagina=P7
+Map	F8		Pagina=P8
+Map	Patch		Patch Name
+Map	Dispositivo		"SPECTRA;1"			P1
+Map	Q-Link 1		GEN1 Multi Amt			P1
+Map	Q-Link 2		GEN1 Single Amt			P1
+Map	Q-Link 3		GEN1 Morph1 Amt			P1
+Map	Q-Link 4		GEN1 Morph2 Amt			P1
+Map	Q-Link 5		Gen1 On/Off			P1
+Map	Q-Link 6		GEN1 Spectrum			P1
+Map	Q-Link 7		GEN1 Level			P1
+Map	Q-Link 8		GEN1 Pan			P1
+Map	Q-Link 9		GEN1 HEnv Range			P1
+Map	Q-Link 10		GEN1 XSynth Amt			P1
+Map	Q-Link 11		GEN1 Uni Tuning Amt			P1
+Map	Q-Link 12		GEN1 Unison Spread			P1
+Map	Q-Link 13		GEN1 Tuning Coarse			P1
+Map	Q-Link 14		GEN1 Tuning Fine			P1
+Map	Q-Link 15		GEN1 Navigator			P1
+Map	Q-Link 16		GEN1 Unison			P1
+Map	Dispositivo		"SPECTRA;2"			P2
+Map	Q-Link 1		GEN2 Multi Amt			P2
+Map	Q-Link 2		GEN2 Single Amt			P2
+Map	Q-Link 3		GEN2 Morph1 Amt			P2
+Map	Q-Link 4		GEN2 Morph2 Amt			P2
+Map	Q-Link 5		Gen2 On/Off			P2
+Map	Q-Link 6		GEN2 Spectrum			P2
+Map	Q-Link 7		GEN2 Level			P2
+Map	Q-Link 8		GEN2 Pan			P2
+Map	Q-Link 9		GEN2 HEnv Range			P2
+Map	Q-Link 10		GEN2 XSynth Amt			P2
+Map	Q-Link 11		GEN2 Uni Tuning Amt			P2
+Map	Q-Link 12		GEN2 Unison Spread			P2
+Map	Q-Link 13		GEN2 Tuning Coarse			P2
+Map	Q-Link 14		GEN2 Tuning Fine			P2
+Map	Q-Link 15		GEN2 Navigator			P2
+Map	Q-Link 16		GEN2 Unison			P2
+Map	Dispositivo		"SPECTRA;3"			P3
+Map	Q-Link 1		FIL2 Frequency			P3
+Map	Q-Link 2		FIL2 Type			P3
+Map	Q-Link 3		FIL2 Morph Amount			P3
+Map	Q-Link 4		FIL2 Tracking Amount			P3
+Map	Q-Link 5		FIL1 Frequency			P3
+Map	Q-Link 6		FIL1 Type			P3
+Map	Q-Link 7		FIL1 Morph Amount			P3
+Map	Q-Link 8		FIL1 Tracking Amount			P3
+Map	Q-Link 9		FIL2 Env2 Amount			P3
+Map	Q-Link 10		FIL2 Vel to Env2			P3
+Map	Q-Link 11		GEN1 to FIL2			P3
+Map	Q-Link 12		GEN2 to FIL2			P3
+Map	Q-Link 13		FIL1 Env1 Amount			P3
+Map	Q-Link 14		FIL1 Vel to Env1			P3
+Map	Q-Link 15		GEN1 to FIL1			P3
+Map	Q-Link 16		GEN2 to FIL1			P3
+Map	Dispositivo		"SPECTRA;4"			P4
+Map	Q-Link 1		LFO2 WaveForm			P4
+Map	Q-Link 2		LFO2 Rate			P4
+Map	Q-Link 3		LFO2 Sync			P4
+Map	Q-Link 4		LFO2 Rate Sync			P4
+Map	Q-Link 5		LFO1 WaveForm			P4
+Map	Q-Link 6		LFO1 Rate			P4
+Map	Q-Link 7		LFO1 Sync			P4
+Map	Q-Link 8		LFO1 Rate Sync			P4
+Map	Q-Link 9		LFO2 Mode			P4
+Map	Q-Link 10		LFO2 Trigger			P4
+Map	Q-Link 11		LFO2 Delay			P4
+Map	Q-Link 12		LFO2 Fade			P4
+Map	Q-Link 13		LFO1 Mode			P4
+Map	Q-Link 14		LFO1 Trigger			P4
+Map	Q-Link 15		LFO1 Delay			P4
+Map	Q-Link 16		LFO1 Fade			P4
+Map	Dispositivo		"SPECTRA;5"			P5
+Map	Q-Link 1		Mod Source 3			P5
+Map	Q-Link 2		Mod Dest 3			P5
+Map	Q-Link 3		Mod Amount 3			P5
+Map	Q-Link 4		Mod Map 3			P5
+Map	Q-Link 5		Mod Source 1			P5
+Map	Q-Link 6		Mod Dest 1			P5
+Map	Q-Link 7		Mod Amount 1			P5
+Map	Q-Link 8		Mod Map 1			P5
+Map	Q-Link 9		MOd Source 4			P5
+Map	Q-Link 10		Mod Dest 4			P5
+Map	Q-Link 11		Mod Amount 4			P5
+Map	Q-Link 12		Mod Map 4			P5
+Map	Q-Link 13		Mod Source 2			P5
+Map	Q-Link 14		Mod Dest 2			P5
+Map	Q-Link 15		Mod Amount 2			P5
+Map	Q-Link 16		Mod Map 2			P5
+Map	Dispositivo		"SPECTRA;6"			P6
+Map	Q-Link 1		Polyphony			P6
+Map	Q-Link 2		Keyboard Mode			P6
+Map	Q-Link 3		Portamento Time			P6
+Map	Q-Link 4		Portamento Amount			P6
+Map	Q-Link 5		Volume			P6
+Map	Q-Link 6		Amp Level			P6
+Map	Q-Link 7		Noise On/Off			P6
+Map	Q-Link 8		Noise Level			P6
+Map	Q-Link 9		XY1X			P6
+Map	Q-Link 10		XY1Y			P6
+Map	Q-Link 11		XY2X			P6
+Map	Q-Link 12		XY2Y			P6
+Map	Q-Link 13		Noise Pan			P6
+Map	Q-Link 14		Noise to FIL1			P6
+Map	Q-Link 15		Noise to FIL2			P6
+Map	Q-Link 16		Ring Depth			P6
+Map	Dispositivo		"SPECTRA;7"			P7
+Map	Q-Link 1		Mod Source 7			P7
+Map	Q-Link 2		Mod Dest 7			P7
+Map	Q-Link 3		Mod Amount 7			P7
+Map	Q-Link 4		Mod Map 7			P7
+Map	Q-Link 5		Mod Source 5			P7
+Map	Q-Link 6		Mod Dest 5			P7
+Map	Q-Link 7		Mod Amount 5			P7
+Map	Q-Link 8		Mod Map 5			P7
+Map	Q-Link 9		Mod Source 8			P7
+Map	Q-Link 10		Mod Dest 8			P7
+Map	Q-Link 11		Mod Amount 8			P7
+Map	Q-Link 12		Mod Map 8			P7
+Map	Q-Link 13		Mod Source 6			P7
+Map	Q-Link 14		Mod Dest 6			P7
+Map	Q-Link 15		Mod Amount 6			P7
+Map	Q-Link 16		Mod Map 6			P7
+Map	Dispositivo		"SPECTRA;8"			P8
+Map	Q-Link 1		Mod Source 10			P8
+Map	Q-Link 2		Mod Dest 10			P8
+Map	Q-Link 3		Mod Amount 10			P8
+Map	Q-Link 4		Mod Map 10			P8
+Map	Q-Link 5		Mod Source 9			P8
+Map	Q-Link 6		Mod Dest 9			P8
+Map	Q-Link 7		Mod Amount 9			P8
+Map	Q-Link 8		Mod Map 9			P8
+
+//	VST FIN
+
+Scope	Propellerheads	Reason Document
+Map	Dispositivo		"NINGUNO;1"
+Map	STOP		Stop
+Map	PLAY		Play
+Map	INICIO		Return To Zero
+Map	REC		Record
+Map	OVERDUB		New Overdub
+Map	TOMA		New Alternative Take
+Map	AUTOREC		Target Track Enable Automation Recording
+Map	ARRIBA		Target Previous Track
+Map	ABAJO		Target Next Track
+Map	COMPAS-		Bar Position Down
+Map	COMPAS+		Bar Position Up
+Map	LOOP-		Move Loop One bar Left
+Map	LOOP+		Move Loop One bar Right
+Map	LOC IZQ		Goto Left Locator
+Map	LOC DER		Goto Right Locator
+Map	PATCH+		Select Next Patch for Target Device
+Map	PATCH-		Select Prev Patch for Target Device
+Map	BPM+		Tempo BPM Up
+Map	BPM-		Tempo BPM Down
+Map	UNDO		Undo
+Map	REDO		Redo
+Map	LOOP		Loop On/Off
+Map	CLICK		Click On/Off
+Map	PRECUENTA		Precount On/Off
+Map	TAP		Tap Tempo
+Map	CUANTIZAR		Auto-quantize
+Map	AUTOMAT		Reset Automation Override
+Map	T MUTE		Target Track Mute
+Map	T SOLO		Target Track Solo
+Map	R PATCH		Select Patch for Target Device (Delta)
+Map	R PISTA		Target Track (Delta)
+Map	R SEIS		Sixteenth Position
+Map	Pista		Target Track Name
+Map	Compas		Bar Position
+Map	Pulso		Beat Position
+Map	Tempo		Tempo BPM
+Map	TempoV		Tempo
+Map	Cancion		Song Position
+
+Scope	Propellerheads	Master Keyboard
+Map	Keyboard		Keyboard

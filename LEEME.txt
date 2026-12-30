@@ -1,0 +1,98 @@
+MPC RENAISSANCE PARA REASON - HP STUDIO - version 2.8
+
+INSTALAR O ACTUALIZAR
+1. Cierra Reason y abre INSTALAR.bat. Prepara Python si falta, copia los
+   archivos y deja el icono HP Studio MPC en el escritorio.
+2. Solo la primera vez: descarga loopMIDI de
+   https://www.tobias-erichsen.de/software/loopmidi.html e instalalo.
+   Crea un puerto llamado HP STUDIO con el boton + y activa Autostart en su icono.
+3. Solo la primera vez: en las preferencias de Reason anade la superficie
+   HP Studio - MPC Renaissance Turbo.
+      Entrada 1: MPC Public
+      Entrada 2 (reloj): HP STUDIO    necesaria para NOTE REPEAT
+      Salida: HP STUDIO
+
+PANEL HP STUDIO MPC (icono del escritorio)
+  REASON               La MPC trabaja con Reason
+  SOFTWARE DE AKAI     Libera la MPC para el programa de Akai
+  Ver la pantalla      Muestra la pantalla de la MPC en el PC
+  Arrancar con Windows Deja la MPC lista al encender el PC, si el modo es REASON
+  Salir                Cierra todo y deja la MPC como viene de fabrica
+La X solo cierra el panel: la MPC sigue lista. Al abrir el icono se activa sola.
+No tengas abiertos a la vez Reason y el software de Akai.
+Registro, si algo falla: %APPDATA%\HP Studio\Turbo\registro.txt
+
+ANADIR UN VST
+1. En Reason, selecciona el VST en el rack y elige
+   File > Export Device Remote Info. Guarda el archivo de texto.
+2. En el panel, pulsa Anadir VST de Reason y elige esos archivos.
+3. Cierra Reason y vuelve a abrirlo.
+Hay hasta 12 paginas por VST: F1-F6, y SHIFT + F1-F6 para las siguientes.
+En los VST, DATA + / - y la rueda en PROG recorren los presets del plugin.
+Ya incluidos: OP-X PRO-3, RB338 SMUGGLER, SPECTRA, NAUTILUS, RS VIV,
+LITTLE LFO, MUNT MT-32 y MPC64 (este solo ofrece presets, no mandos).
+PRESETS DEL OP-X (solo la primera vez): en el OP-X pulsa LEA, gira la rueda
+de la MPC (en modo PROG) y haz clic en el numero de preset.
+La pantalla muestra el nombre del preset. Con la ventana del OP-X abierta, el
+banco se detecta solo. Con la ventana cerrada se usa el ultimo banco detectado;
+si no es ese, elige otro con SHIFT + DATA + / -.
+Si un Q-Link de un VST va al reves: muevelo y pulsa SHIFT + Q-LINK TRIGGER.
+Se queda guardado. Repitelo para volver a dejarlo normal.
+Para cambiar el reparto, edita los archivos .paginas.txt de
+%APPDATA%\HP Studio\Turbo\VST y vuelve a usar Anadir VST de Reason.
+
+CONTROLES                 (entre parentesis, con SHIFT pulsado)
+
+Paginas e instrumento
+  F1-F6            Paginas del instrumento
+  PROG EDIT        Salta al filtro (o a los tambores)
+  SAMPLE EDIT      Salta al oscilador o sonido
+  SEQ EDIT         Salta a envolventes o modulacion
+  PROG MIX         Salta a niveles, global o master
+  CURSOR ARR/ABA   Pista anterior / siguiente
+  DATA + / -       Patch siguiente / anterior  (tempo +1 / -1)
+  Q-Links          Izquierda de la pantalla: Q1-Q8; derecha: Q9-Q16
+  Q-LINK TRIGGER   Ajuste fino de los Q-Links  (invierte el ultimo movido, en VST)
+
+Rueda: los botones de debajo eligen que hace
+  PROG             Cambia de patch
+  SAMPLE           Cambia de pista
+  SEQ              Se mueve por compases
+  PROJECT          Cambia el tempo
+  NO FILTER        Mueve el loop
+  TAP TEMPO + rueda   Tempo, sin cambiar de modo
+
+Pads
+  PAD BANK A-D     Octavas
+  FULL LEVEL       Fuerza maxima
+  16 LEVEL         El ultimo sonido en 16 fuerzas  (SHIFT + pad: otro sonido)
+  STEP SEQ         Pasos de Redrum  (SHIFT + pad: otro tambor)
+  NEXT SEQ         Patrones de Redrum: pads 1-16 = A1-B8  (C1-D8)
+  TRACK MUTE       En Kong, Redrum y mezclador, pads = mute  (solo)
+                   En los demas, silencia la pista  (pista en solo)
+  ERASE            Restaura la automatizacion
+                   En STEP SEQ: (borra los pasos del tambor)
+  PAD ASSIGN       Escalas: cromatica, mayor, menor, pentatonica, blues
+                   SHIFT + pad 1-12: nota base, de DO a SI
+  NOTE REPEAT      Activa o desactiva la repeticion; manten un pad
+                   Con la cancion en marcha, va clavado al compas
+                   Mantenido + F1-F6: 1/4 1/8 1/8T 1/16 1/16T 1/32
+
+Transporte
+  PLAY START       Al principio y reproducir
+  PLAY, STOP, REC  (REC: nueva toma)
+  OVER DUB         Nuevo overdub  (grabar automatizacion si/no)
+  STEP < >         Un pulso  (una semicorchea)
+  BAR << >>        Un compas  (localizador izquierdo / derecho)
+  CURSOR IZQ/DER   Un compas  (mueve el loop un compas)
+  GO TO            Localizador izquierdo  (derecho)
+  MAIN             Loop si/no  (redibujar la pantalla)
+  WINDOW           Metronomo  (precuenta)
+  TAP TEMPO        Marcar el tempo
+  NUMERIC          Auto-cuantizar
+  UNDO             Deshacer  (rehacer)
+  SONG             Vista de cancion: compas, tempo y estados
+  BROWSER          Abre o cierra la pantalla de la MPC en el PC
+
+Si un boton no tiene funcion, la pantalla muestra su numero.
+AVISO: SHIFT + rueda cambia el contraste de la pantalla en la propia MPC.

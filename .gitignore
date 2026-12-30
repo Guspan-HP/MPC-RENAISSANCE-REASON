@@ -1,0 +1,9 @@
+# loopMIDI no se puede redistribuir
+loopMIDI*
+__pycache__/
+*.pyc
+# ajustes de cada usuario
+invertidos.json
+bancos.json
+estado.json
+registro.txt

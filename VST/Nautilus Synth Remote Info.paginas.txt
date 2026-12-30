@@ -1,0 +1,7 @@
+TITULO: NAUTILUS
+FILTRO [F1,2 E5,6,7,8]: FREQ=Filter Cutoff, RES=Filter Resonance, ENV AMT=Filter Env, VELOC=Filter Velocity, ATTACK=Filter Attack, DECAY=Filter Decay, SUSTAIN=Filter Sustain, RELEASE=Filter Release
+AMP [E1,2,3,4]: ATTACK=Amp Attack, DECAY=Amp Decay, SUSTAIN=Amp Sustain, RELEASE=Amp Release, VELOC=Amp Velocity, VOLUME=Master Volume, COMP=Compressor, GLIDE=Glide Time
+SAW: VOLUME=Saw Volume, PAN=Saw Pan, PHASE=Saw Phase, TUNE=Saw Tune, SHAPER=Saw Shaper, PRE SHP=Filter Pre Shaper 1, LFO AMT=LFO Amt 1, LFO RAT=LFO Rate 1, RND PHS=Random Phase
+SQUARE: VOLUME=Square Volume, PAN=Square Pan, PHASE=Square Phase, TUNE=Square Tune, SHAPER=Square Shaper, PRE SHP=Filter Pre Shaper 2, LFO AMT=LFO Amt 2, LFO RAT=LFO Rate 2, RND PHS=Random Phase 2
+SINE: VOLUME=Sine Volume, PAN=Sine Pan, PHASE=Sine Phase, TUNE=Sine Tune, SHAPER=Sine Shaper, PRE SHP=Filter Pre Shaper 3, LFO AMT=LFO Amt 3, LFO RAT=LFO Rate 3, RND PHS=Random Phase 3
+GLOBAL: F LFO R=Filter LFO Rate, F LFO A=Filter LFO Amt, OCTAVE=Octave, POLY=Polyphony, RETRIG=Mono Retrig, BEND=Bend Range, MODW=Mod Wheel, EXPRES=Expression

@@ -1,0 +1,17 @@
+# Reparto de HP Studio. Se puede editar; despues, Anadir VST en el panel.
+TITULO: OP-X PRO-3
+# En el OP-X: LEA, girar la rueda de la MPC y clic en el numero de preset
+PRESET: MIDI CC  102
+BANCOS: C:\Users\Public\Documents\SonicProjects\OP-X PRO-3\Presetbase
+OSC: SAW 1=Saw Osc1, PULSE 1=Pulse Osc1, FREQ 1=Freq Osc1, PITCH 1=Pitch Osc1, QUANT 1=Quant Freq1, OSC1 ON=Osc1 On, PW=Pulse Width, SYNC=Sync, SAW 2=Saw Osc2, PULSE 2=Pulse Osc2, FREQ 2=Freq Osc2, PITCH 2=Pitch Osc2, QUANT 2=Quant Freq2, DETUNE=Osc2 Detune, SPREAD=Spread, X-MOD=X-Mod
+FILTRO [F1,2 E5,6,7,8]: FREQ=Cutoff, RES=Resonance, ENV AMT=Env Amt, KBD=Key Track Amt, ATTACK=A Filter, DECAY=D Filter, SUSTAIN=S Filter, RELEASE=R Filter
+AMP [E1,2,3,4]: ATTACK=A Amp, DECAY=D Amp, SUSTAIN=S Amp, RELEASE=R Amp, VOLUME=Volume, VELOC=Velocity, VEL TOP=Vel Top, VEL BOT=Vel Bottom
+LFO: RATE=LFO Rate, SINE=LFO Sine, SQUARE=LFO Square, S/H=LFO S/H, SYNC=LFO Sync, F DEPTH=LFO Freq Depth, PW DEPT=LFO PW Depth, PHASE=LFO Osc Phase, OSC 1=LFO to Osc1, OSC 2=LFO to Osc2, FILTER=LFO to Filter, FLT MIX=LFO to Filt Mix, PW 1=LFO to PW1, PW 2=LFO to PW2, AMP=LFO to Amp
+FX: DLY AMT=Delay Amt, DLY TIM=Delay Time, DLY FB=Delay Feed, DLY SYN=Delay Sync, REV AMT=Reverb Amt, REV SIZ=Reverb Size, REV DMP=Reverb Damp, REV WID=Reverb Width, FX ON=Effects On
+GLOBAL: POLY=Polyphony, UNISON=Unisono, PORTA=Portamento, PORTDET=Port Detune, LEGATO=Legato, LEG MOD=Legato Mode, M TUNE=Master Tune, OSC TUN=Osc Tune, OCT LOW=Oct Low, OCT MID=Oct Mid, OCT HI=Oct High, BEND UP=Pitchbend UP, BEND DN=Pitchbend DN, PEDAL=Pedal Hold, MODW=Modulation, VOLUME=Volume
+FILTRO 2: TYPE=Filt Type, MIX=Filt Mix, P24DB=P24dB, P+12=P+12, F TUNE=Filt Tune, KEYTRK=Key Track, NOISE F=Noise Full, NOISE H=Noise Half, OSC2 FL=Osc2 Full, OSC2 HF=Osc2 Half, RING=Ring, XMD DEP=XMd Depth, ENV4 RI=Env4 Rise, ENV4 DR=Env4 DR, ENV4 RE=Env4 Release, PWM TRK=PWM Track
+MOD ENV: MENV RI=MEnv Rise, MENV DR=MEnv DR, MENV RE=MEnv Release, PENV AM=PEnv Amt, PENV TI=PEnv Time, PENV RE=PEnv Release, PENV PO=PEnv Pol, PENV OS=PEnv Osc1-2, L3 RATE=LFO3 Rate, L3 WAVE=LFO3 Wave, L3 DLY=LFO3 Delay, L3 SYNC=LFO3 Sync, L3 KEY=LFO3 Keytrig, VIB RAT=V-LFO Rate, VIB WAV=V-LFO Wave, VIB KEY=V-LFO Keytrig
+ARP: ARP ON=ArpOn, SPEED=ArpSpeed, STEPS=ArpSteps, SYNC=Arp Sync
+MATRIZ: M1 SRC=MxM1 Source, M1 DST=MxM1 Dest, M1 AMT=MxM1 Amt, M1 LOW=MxM1 LoAmt, M2 SRC=MxM2 Source, M2 DST=MxM2 Dest, M2 AMT=MxM2 Amt, M2 LOW=MxM2 LoAmt, M3 SRC=MxM3 Source, M3 DST=MxM3 Dest, M3 AMT=MxM3 Amt, M3 LOW=MxM3 LoAmt, MATR ON=Matrix ON, P1 SRC=MxP1 Source, P1 DST=MxP1 Dest, P1 AMT=MxP1  Amt
+VOCES: PAN 1=Pan1, PAN 2=Pan2, PAN 3=Pan3, PAN 4=Pan4, PAN 5=Pan5, PAN 6=Pan6, PAN MOD=Pan Mod, RESET=Voice Reset, MUTE 1=v1 mute, MUTE 2=v2 mute, MUTE 3=v3 mute, MUTE 4=v4 mute, MUTE 5=v5 mute, MUTE 6=v6 mute
+AJUSTE: VCF 1=Trim VCF1, VCF 2=Trim VCF2, VCF 3=Trim VCF3, VCF 4=Trim VCF4, VCF 5=Trim VCF5, VCF 6=Trim VCF6, -, -, DEC 1=Trim DEC1, DEC 2=Trim DEC2, DEC 3=Trim DEC3, DEC 4=Trim DEC4, DEC 5=Trim DEC5, DEC 6=Trim DEC6
