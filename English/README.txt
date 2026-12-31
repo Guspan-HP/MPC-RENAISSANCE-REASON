@@ -56,6 +56,14 @@ RD-9: red kick, orange snare and clap, amber toms, green cymbals and hats.
 Other drums: one colour per row. Changing track or bank sweeps a light
 across the pads.
 
+NOTE REPEAT LOCKED TO THE GRID (one-time setup)
+In Reason: Settings > Sync > MIDI Clock Sync Out > Sync Output Port, tick
+HP STUDIO (you can have several). In Options > Sync, enable Send MIDI Clock.
+Leave Send Song Position Pointer and Send Stop/Continue ticked.
+Fine tuning: while a pad is repeating, DATA + plays the hits earlier and
+DATA - later, in 5 ms steps. It starts at 20 and is saved. It shows (CLOCK)
+if MIDI Clock arrives.
+
 IF THE PADS PLAY SCRAMBLED NOTES OR THE BANK DOES NOT CHANGE
 Akai's software is holding the MPC. It is usually an Akai VST (MPC64) inside
 the Reason song: delete it from the rack, it is not needed. The program tries

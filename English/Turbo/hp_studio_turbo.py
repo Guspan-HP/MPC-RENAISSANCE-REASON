@@ -423,16 +423,55 @@ class Oyente:
         return si
 
 
+class Compas:
+    """Cuenta el MIDI Clock que Reason manda por el cable (24 por negra) y avisa al empezar cada negra."""
+    def __init__(self, reloj):
+        self.reloj, self.n, self.corre = reloj, 0, False
+
+    def recibe(self, b):
+        if b[0] == 0xF8:
+            if self.corre:
+                if self.n % 24 == 0:
+                    self.reloj.pulso = time.perf_counter()
+                self.n += 1
+        elif b[0] == 0xFA:                                 # desde el principio
+            self.n, self.corre = 0, True
+        elif b[0] == 0xF2 and len(b) > 2:                  # posicion, en semicorcheas
+            self.n = (b[1] + b[2] * 128) * 6
+        elif b[0] == 0xFB:
+            self.corre = True
+        elif b[0] == 0xFC:
+            self.corre, self.reloj.pulso, self.reloj.para = False, None, True
+        self.reloj.vivo = self.corre
+
+
 class Reloj(threading.Thread):
     """Mientras NOTE REPEAT esta activo, avisa a Reason cada 4 ms por el cable virtual."""
     def __init__(self, sal):
         super().__init__(daemon=True)
         self.sal, self.activo, self.fin, self.preset, self.pagina = sal, False, False, None, None
-        self.bateria, self.luces = None, None
+        self.bateria, self.luces, self.rep = None, None, None
+        self.pulso, self.para, self.vivo = None, False, False
         self.start()
+
+    def tic(self):
+        """La hora en ms (14 bits), en un mensaje normal: el reloj que Reason da a los codecs se atrasa."""
+        ms = int(time.perf_counter() * 1000) & 0x3FFF
+        self.sal.send_message([0xEF, ms & 0x7F, ms >> 7])
 
     def run(self):
         while not self.fin:
+            if self.para or self.pulso is not None:        # la negra del MIDI Clock, con los ms que lleva de retraso
+                t, self.pulso = self.pulso, None
+                para, self.para = self.para, False
+                try:
+                    if para:
+                        self.sal.send_message([0xF0, 0x7D, 0x48, 0x59, 0xF7])
+                    if t is not None:
+                        self.tic()
+                        self.sal.send_message([0xBF, 0x58, min(127, int((time.perf_counter() - t) * 1000))])
+                except Exception:
+                    pass
             if self.pagina is not None:                    # pagina del aparato MIDI de esta pista
                 n, self.pagina = self.pagina, None
                 try:
@@ -443,6 +482,12 @@ class Reloj(threading.Thread):
                 n, self.bateria = self.bateria, None
                 try:
                     self.sal.send_message([0xF0, 0x7D, 0x48, 0x55, n[0], n[1], 0xF7])
+                except Exception:
+                    pass
+            if self.rep is not None:                       # adelanto guardado de NOTE REPEAT
+                n, self.rep = self.rep, None
+                try:
+                    self.sal.send_message([0xF0, 0x7D, 0x48, 0x57, n, 0xF7])
                 except Exception:
                     pass
             if self.luces is not None:                     # estilo de luces guardado
@@ -459,12 +504,12 @@ class Reloj(threading.Thread):
                     pass
             if self.activo:
                 try:
-                    self.sal.send_message([0xF0, 0x7D, 0x48, 0x51, 0xF7])
+                    self.tic()
                 except Exception:
                     time.sleep(0.5)
                 time.sleep(0.004)
             else:
-                time.sleep(0.02)
+                time.sleep(0.004 if self.vivo else 0.02)
 
 
 # ---------------------------------------------------------------- puente
@@ -613,6 +658,34 @@ class Aparatos:
         except (OSError, ValueError):
             pass
 
+        self.arch_rep, self.rep, self.pedida_rep = os.path.join(CARPETA, "VST", "repeat.txt"), None, 0
+        try:
+            with open(self.arch_rep) as f:
+                self.rep = max(-100, min(300, int(f.read())))   # ms de adelanto de NOTE REPEAT
+        except (OSError, ValueError):
+            pass
+
+    def repeticion(self, fichas, ahora):
+        """Adelanto de NOTE REPEAT que hay que mandar a la MPC, o None. Si el usuario lo cambia, lo guarda."""
+        t = trozos(fichas.get(24, ""), 5)
+        if not t[0]:
+            return None
+        try:
+            n = int(t[4])
+        except ValueError:
+            if self.rep is not None and ahora - self.pedida_rep > 0.5:
+                self.pedida_rep = ahora
+                return (self.rep + 100) // 5
+            return None
+        if n != self.rep:
+            self.rep = n
+            try:
+                with open(self.arch_rep, "w") as f:
+                    f.write(str(n))
+            except OSError:
+                pass
+        return None
+
     def luces(self, fichas, ahora):
         """Estilo de luces que hay que mandar a la MPC, o None. Si el usuario lo cambia, lo guarda."""
         if 24 not in fichas:
@@ -684,17 +757,21 @@ class Puente:
         self.enviar, self.fichas, self.pant = enviar, {}, Pantalla(enviar, MODELO)
         self.toca, self.recibido, self.adios, self.pide = False, 0, False, None
         self.nombres = Nombres()
-        self.aparatos = Aparatos()
+        self.aparatos, self.compas = Aparatos(), None
 
     def recibe(self, b):
-        if b[:4] == [0xF0, 0x7D, 0x48, 0x50] and b[-1] == 0xF7:
+        if b[0] in (0xF8, 0xFA, 0xFB, 0xFC, 0xF2):
+            if self.compas:
+                self.compas.recibe(b)
+        elif b[:4] == [0xF0, 0x7D, 0x48, 0x50] and b[-1] == 0xF7:
             if b[4] == 0:
                 self.toca = True
             elif b[4] == 126:                              # Reason se cierra
                 self.adios = True
                 return
             else:
-                self.fichas[b[4]] = bytes(b[5:-1]).decode("ascii")
+                t = bytes(b[5:-1]).decode("ascii")
+                self.fichas[b[4]] = t
             self.recibido += 1
         elif b[:4] == [0xF0, 0x7D, 0x48, 0x52]:            # luces: tipo, numero, color
             for k in range(4, len(b) - 3, 3):
@@ -814,7 +891,7 @@ def principal(rtmidi):
         estado("ocupado")
         return 1
     ent.open_port(i)
-    ent.ignore_types(sysex=False, timing=True, active_sense=True)
+    ent.ignore_types(sysex=False, timing=False, active_sense=True)
     tic = rtmidi.MidiOut()
     tic.open_port(next(k for k, x in enumerate(tic.get_ports()) if nombre(x) == nombre(ni)))
     reloj = Reloj(tic)
@@ -825,6 +902,7 @@ def principal(rtmidi):
     sal.send_message([0xF0, 0x47, 0x7F, MODELO, 0x62, 0x00, 0x01, 0x02, 0xF7])
     time.sleep(0.3)
     p = Puente(sal.send_message)
+    p.compas = Compas(reloj)
     p.pant.dibuja(portada("STARTING", 0))
     for k, n in enumerate(PADS):                           # barrido de pads y carga
         sal.send_message([0xB9, n, 36])
@@ -920,6 +998,9 @@ def principal(rtmidi):
                 b = p.aparatos.luces(p.fichas, ahora)
                 if b:
                     reloj.luces = b
+                b = p.aparatos.repeticion(p.fichas, ahora)
+                if b is not None:
+                    reloj.rep = b
                 a = trozos(p.fichas[24], 1)[0] if 24 in p.fichas else None
                 if a is not None and a != ajena:
                     if ajena is not None and a != "0" and ahora > freno:

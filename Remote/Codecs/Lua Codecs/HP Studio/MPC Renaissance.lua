@@ -233,6 +233,7 @@ FIGURAS = {{"1/4",1},{"1/8",2},{"1/8T",3},{"1/16",4},{"1/16T",6},{"1/32",8},{"1/
 modo = ""                  -- modo de los pads: "", MUTE, SOLO o PATRON
 rueda, escala, raiz, fino, cancion = 46, 1, 0, false, false
 repetir, figura, nr_pulsado, siguiente, ultgolpe = false, 4, false, {}, {}
+adelanto, adelanto_puesto = 20, false                -- ms que se adelantan los golpes: Reason avisa tarde de su posicion
 tecla = {}                 -- pagina que pidio cada F al pulsarla
 PPQ = 15360                -- pulsos por negra de Reason
 ritmo = {}                 -- fase de la cancion, para clavar NOTE REPEAT al compas
@@ -648,7 +649,8 @@ function fichas()
   m[21] = tostring(ventana)
   m[24] = tostring(ajena) .. SEP .. clave_pista() .. SEP
   if bateria[clave_pista()] ~= nil then if bateria[clave_pista()] then m[24] = m[24] .. "1" else m[24] = m[24] .. "0" end end
-  m[24] = m[24] .. SEP .. (estilo or "")
+  m[24] = m[24] .. SEP .. (estilo or "") .. SEP
+  if adelanto_puesto then m[24] = m[24] .. adelanto end
   m[22] = invertidos
   m[23] = tostring(bancos) .. SEP
   if activo("PRESET") and (valor("PRESET") > 0 or visto[texto("Pista")]) then m[23] = m[23] .. (numero_preset() + 1) end
@@ -914,6 +916,24 @@ function gira(ev, i, nuevo)
   aviso, aviso_t, giro_t, sucio = i, ahora, ahora, true
 end
 
+-- remote.get_time_ms() se atrasa si se consulta a menudo (pierde la fraccion en cada llamada):
+-- la hora buena la manda Turbo en cada tic, en ms modulo 16384
+hora_t, hora_g, hora_m = nil, 0, nil
+function hora()
+  local g = remote.get_time_ms()
+  if not hora_t then hora_t, hora_g = g, g end
+  return hora_t + math.max(0, math.min(g - hora_g, 100000))
+end
+function tic(m)
+  local ahora = hora()
+  if hora_m then
+    local d = resto(m - hora_m, 16384)
+    -- si ha pasado mucho sin tics, las vueltas completas las dice el otro reloj
+    d = d + 16384 * math.max(0, math.floor((ahora - hora_t - d) / 16384 + 0.5))
+    hora_t = hora_t + d
+  else hora_t = ahora end
+  hora_m, hora_g = m, remote.get_time_ms()
+end
 function suena(ev, nota, vel)
   local v = 0; if vel > 0 then v = 1 else vel = 64 end
   if v == 1 then
@@ -973,8 +993,35 @@ function nota_de(i)                                  -- nota del pad segun banco
 end
 -- Reason informa de la posicion a saltos y con retraso variable. Se guarda la fase de
 -- cada aviso y manda la mas adelantada de las ultimas: es la que llego con menos retraso.
+function pulso(ev, edad)                                 -- MIDI Clock de Reason: acaba de empezar una negra (hace "edad" ms)
+  local ahora = hora() - edad
+  local vel = valor("TempoV") / 60000000 * PPQ
+  if vel <= 0 then return end
+  if not ritmo.reloj or ritmo.vel ~= vel then ritmo = {vel = vel, n = 0, f = {}, reloj = true, raro = 0} end
+  local fase = -vel * ahora
+  if ritmo.n > 0 then
+    local d = resto(fase - ritmo.fase + PPQ / 2, PPQ) - PPQ / 2
+    fase = ritmo.fase + d
+    ritmo.t = ahora
+    if math.abs(d) > PPQ / 16 then                   -- uno suelto que llega tarde no cuenta; dos seguidos, si
+      ritmo.raro = ritmo.raro + 1
+      if ritmo.raro < 2 then return end
+      ritmo.n, ritmo.f = 0, {}
+    end
+  end
+  ritmo.raro = 0
+  ritmo.n = ritmo.n + 1
+  ritmo.f[resto(ritmo.n, 8) + 1] = fase
+  ritmo.fase = fase
+  for i = 1, 8 do if ritmo.f[i] and ritmo.f[i] > ritmo.fase then ritmo.fase = ritmo.f[i] end end
+  ritmo.t = ahora
+end
 function marca_cancion()
-  local ahora, pos = remote.get_time_ms(), valor("Cancion")
+  local ahora, pos = hora(), valor("Cancion")
+  if ritmo.reloj then
+    if ahora - ritmo.t < 3500 then return end        -- el reloj manda sobre la posicion, que llega con retraso
+    ritmo = {}
+  end
   local vel = valor("TempoV") / 60000000 * PPQ        -- pulsos por ms
   if vel <= 0 then return end
   if ritmo.vel ~= vel then ritmo = {vel = vel, n = 0, f = {}} end
@@ -987,12 +1034,13 @@ function marca_cancion()
   ritmo.t = ahora
 end
 function a_compas(ahora)                             -- solo con la cancion en marcha y datos coherentes
+  if ritmo.reloj then return valor("PLAY") > 0 and ahora - ritmo.t < 3500 end
   return ritmo.n and ritmo.n >= 6 and valor("PLAY") > 0 and ahora - ritmo.t < 600
 end
 function golpe(desde)                                -- momento del siguiente punto de la rejilla
   local g = PPQ / FIGURAS[figura][2]
-  local p = ritmo.fase + ritmo.vel * desde
-  return ((math.floor(p / g + 0.0001) + 1) * g - ritmo.fase) / ritmo.vel
+  local p = ritmo.fase + ritmo.vel * (desde + adelanto)
+  return ((math.floor(p / g + 0.0001) + 1) * g - ritmo.fase) / ritmo.vel - adelanto
 end
 function periodo()                                   -- ms entre repeticiones
   local t = valor("TempoV"); if t < 1000 then t = 120000 end
@@ -1030,7 +1078,7 @@ function pad(ev, i, vel)
     if ultimo ~= sonando[i] then ultimo = sonando[i]; if niveles or en_pads() then sucio = true end end
     if lleno_on then vel = 127 end
   end
-  local ahora, cada = remote.get_time_ms(), periodo()
+  local ahora, cada = hora(), periodo()
   siguiente[i], corte[i], fuerza[i], ultgolpe[i] = ahora + cada, ahora + cada / 2, vel, ahora
   if repetir then sucio = true end
   if repetir and a_compas(ahora) then
@@ -1048,10 +1096,10 @@ function repitiendo()                                -- hay un pad pulsado repit
 end
 function ponfigura(n)                                -- cambia la velocidad en vivo, sin esperar al golpe siguiente
   figura, repetir = math.max(1, math.min(table.getn(FIGURAS), n)), true
-  local ahora, cada = remote.get_time_ms(), periodo()
+  local ahora, cada = hora(), periodo()
   for i = 1, 16 do
     if sonando[i] and siguiente[i] then
-      if a_compas(ahora) then siguiente[i] = golpe(ahora)
+      if a_compas(ahora) then siguiente[i] = golpe(math.max(ahora, (ultgolpe[i] or 0) + cada / 2))   -- sin repetir el golpe recien dado
       else
         local s = (ultgolpe[i] or ahora) + cada
         if s < ahora then s = s + math.ceil((ahora - s) / cada) * cada end
@@ -1063,8 +1111,8 @@ function ponfigura(n)                                -- cambia la velocidad en v
 end
 -- la llaman el reloj de Turbo (cada 4 ms) y, si no lo hay, la presion de los pads
 function repite(ev)
+  local ahora, cada = hora(), periodo()
   if not repetir then return end
-  local ahora, cada = remote.get_time_ms(), periodo()
   for i = 1, 16 do
     if sonando[i] and siguiente[i] then
       if corte[i] ~= 0 and ahora >= corte[i] then suena(ev, sonando[i], 0); corte[i] = 0 end
@@ -1109,6 +1157,14 @@ function boton(ev, nota, on)
     return
   end
   if nota == 53 then tap_pulsado = on end
+  if on and (nota == 54 or nota == 55) and repitiendo() and not tap_pulsado then   -- repitiendo: DATA + / - ajusta el compas
+    if nota == 54 then adelanto = math.min(300, adelanto + 5) else adelanto = math.max(-100, adelanto - 5) end
+    adelanto_puesto = true; tecla[nota] = nil
+    ponfigura(figura)
+    if ritmo.reloj then di("REPEAT: ADELANTO " .. adelanto .. " MS  (RELOJ)")
+    else di("REPEAT: ADELANTO " .. adelanto .. " MS") end
+    return
+  end
   if on and DIRECTOS[nota] == "F6" and en_pads() and base_bateria() and activo("PROGRAMA") and not repitiendo() then
     bateria[clave_pista()] = not es_bateria(); tecla[nota] = nil
     if es_bateria() then di("PADS: BATERIA") else di("PADS: NOTAS SEGUIDAS") end
@@ -1245,11 +1301,16 @@ end
 
 function remote_process_midi(ev)
   local a, b, c = ev[1], ev[2], ev[3] or 0
-  if ev.port and ev.port > 1 or a == 240 then         -- cable virtual: solo interesa el reloj
-    if a == 240 and b == 125 and ev[4] == 81 then repite(ev) end
+  if ev.port and ev.port > 1 or a == 240 or a == 191 or a == 239 then         -- cable virtual: solo interesa el reloj
+    if a == 240 and b == 125 and ev[4] == 81 or a == 191 and b == 81 then repite(ev) end
+    if a == 239 then tic(b + c * 128); repite(ev) end   -- tic con la hora
+    if a == 191 and b == 88 then pulso(ev, c) end
     if a == 240 and b == 125 and ev[4] == 83 and activo("PRESET") then    -- preset elegido en la ventana del VST
       visto[texto("Pista")] = math.min(127, ev[5]); sucio = true
     end
+    if a == 240 and b == 125 and ev[4] == 88 then pulso(ev, ev[5]) end
+    if a == 240 and b == 125 and ev[4] == 89 then ritmo = {} end   -- cancion parada
+    if a == 240 and b == 125 and ev[4] == 87 and not adelanto_puesto then adelanto = ev[5] * 5 - 100; adelanto_puesto = true end   -- ajuste guardado
     if a == 240 and b == 125 and ev[4] == 86 and not estilo then estilo = math.max(1, math.min(4, ev[5])); sucio = true end   -- luces guardadas
     if a == 240 and b == 125 and ev[4] == 85 and ev[6] == suma(clave_pista()) then   -- pista guardada como bateria
       bateria[clave_pista()] = ev[5] == 1; sucio = true

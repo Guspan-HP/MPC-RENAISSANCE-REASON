@@ -19,7 +19,7 @@ Usa la **Akai MPC Renaissance** como controlador completo de **Reason**, sin el 
 - **Pantalla para cada instrumento:** Subtractor, Thor, Europa, Grain, Malström, Monotone, Kong, Redrum, NN-XT, NN19, Dr. Octo Rex, Combinator, mezclador y más.
 - **16 Q-Links:** controlan los parámetros de la página. Las curvas de filtro y envolvente se dibujan mientras giras. Los anillos de luces marcan el valor real: se llenan en los mandos continuos, señalan la posición en las selecciones y salen desde el centro en el panorama.
 - **Pads:** notas, escalas, 16 niveles, pasos y patrones de Redrum, mute y solo.
-- **NOTE REPEAT** ajustado al compás de la canción. La velocidad cambia en vivo con la rueda o F1 a F6, sin soltar el pad.
+- **NOTE REPEAT** sincronizado con el MIDI Clock de Reason. La velocidad cambia en vivo con la rueda o F1 a F6, sin soltar el pad.
 - **Luces en los pads:** colores según el sonido y destello al tocar, con cuatro estilos.
 - **Sintes y samplers externos:** páginas para las pistas MIDI Out. Probado con Roland MC-909, Akai S5000, teenage engineering OP-1, Behringer RD-9 y TD-3.
 - **Transporte:** loop, metrónomo, localizadores, tempo y deshacer.
@@ -48,6 +48,8 @@ Usa la **Akai MPC Renaissance** como controlador completo de **Reason**, sin el 
 | Entrada 1 | `MPC Public` |
 | Entrada 2 (reloj) | `HP STUDIO` (necesaria para NOTE REPEAT) |
 | Salida | `HP STUDIO` |
+
+4. **NOTE REPEAT clavado al compás.** En Reason, abre **Settings > Sync** y marca `HP STUDIO` en **Sync Output Port**. Después activa **Options > Sync > Send MIDI Clock**. Mientras un pad repite, **DATA +** adelanta los golpes y **DATA -** los atrasa, de 5 en 5 ms. El ajuste viene en 20 ms y se recuerda.
 
 ## Uso diario
 
