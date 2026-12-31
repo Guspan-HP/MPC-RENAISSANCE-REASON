@@ -61,7 +61,7 @@ In Reason: Settings > Sync > MIDI Clock Sync Out > Sync Output Port, tick
 HP STUDIO (you can have several). In Options > Sync, enable Send MIDI Clock.
 Leave Send Song Position Pointer and Send Stop/Continue ticked.
 Fine tuning: while a pad is repeating, DATA + plays the hits earlier and
-DATA - later, in 5 ms steps. It starts at 20 and is saved. It shows (CLOCK)
+DATA - later, in 5 ms steps. It starts at 25 and is saved. It shows (CLOCK)
 if MIDI Clock arrives.
 
 IF THE PADS PLAY SCRAMBLED NOTES OR THE BANK DOES NOT CHANGE

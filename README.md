@@ -49,7 +49,7 @@ Usa la **Akai MPC Renaissance** como controlador completo de **Reason**, sin el 
 | Entrada 2 (reloj) | `HP STUDIO` (necesaria para NOTE REPEAT) |
 | Salida | `HP STUDIO` |
 
-4. **NOTE REPEAT clavado al compás.** En Reason, abre **Settings > Sync** y marca `HP STUDIO` en **Sync Output Port**. Después activa **Options > Sync > Send MIDI Clock**. Mientras un pad repite, **DATA +** adelanta los golpes y **DATA -** los atrasa, de 5 en 5 ms. El ajuste viene en 20 ms y se recuerda.
+4. **NOTE REPEAT clavado al compás.** En Reason, abre **Settings > Sync** y marca `HP STUDIO` en **Sync Output Port**. Después activa **Options > Sync > Send MIDI Clock**. Mientras un pad repite, **DATA +** adelanta los golpes y **DATA -** los atrasa, de 5 en 5 ms. El ajuste viene en 25 ms y se recuerda.
 
 ## Uso diario
 

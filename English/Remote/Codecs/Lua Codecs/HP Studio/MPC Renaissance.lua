@@ -173,7 +173,7 @@ FIGURAS = {{"1/4",1},{"1/8",2},{"1/8T",3},{"1/16",4},{"1/16T",6},{"1/32",8},{"1/
 modo = ""                  -- modo de los pads: "", MUTE, SOLO o PATRON
 rueda, escala, raiz, fino, cancion = 46, 1, 0, false, false
 repetir, figura, nr_pulsado, siguiente, ultgolpe = false, 4, false, {}, {}
-adelanto, adelanto_puesto = 20, false                -- ms que se adelantan los golpes: Reason avisa tarde de su posicion
+adelanto, adelanto_puesto = 25, false                -- ms que se adelantan los golpes: Reason avisa tarde de su posicion
 tecla = {}                 -- pagina que pidio cada F al pulsarla
 PPQ = 15360                -- pulsos por negra de Reason
 ritmo = {}                 -- fase de la cancion, para clavar NOTE REPEAT al compas
@@ -933,28 +933,17 @@ function nota_de(i)                                  -- nota del pad segun banco
 end
 -- Reason informa de la posicion a saltos y con retraso variable. Se guarda la fase de
 -- cada aviso y manda la mas adelantada de las ultimas: es la que llego con menos retraso.
-function pulso(ev, edad)                                 -- MIDI Clock de Reason: acaba de empezar una negra (hace "edad" ms)
-  local ahora = hora() - edad
+function pulso(parte)                                 -- MIDI Clock de Reason: a la hora hora_p iba por parte/48 de la negra
+  if not hora_p or not hora_m then return end
   local vel = valor("TempoV") / 60000000 * PPQ
   if vel <= 0 then return end
-  if not ritmo.reloj or ritmo.vel ~= vel then ritmo = {vel = vel, n = 0, f = {}, reloj = true, raro = 0} end
-  local fase = -vel * ahora
-  if ritmo.n > 0 then
-    local d = resto(fase - ritmo.fase + PPQ / 2, PPQ) - PPQ / 2
-    fase = ritmo.fase + d
-    ritmo.t = ahora
-    if math.abs(d) > PPQ / 16 then                   -- uno suelto que llega tarde no cuenta; dos seguidos, si
-      ritmo.raro = ritmo.raro + 1
-      if ritmo.raro < 2 then return end
-      ritmo.n, ritmo.f = 0, {}
-    end
+  local ahora = hora()
+  ritmo = {vel = vel, reloj = true, t = ahora, fase = parte * PPQ / 48 - vel * (hora_t - resto(hora_m - hora_p, 16384))}
+  if not repetir or not a_compas(ahora) then return end
+  local cada = periodo()
+  for i = 1, 16 do                                    -- los golpes ya previstos tambien se corrigen
+    if sonando[i] and siguiente[i] and siguiente[i] > ahora then siguiente[i] = math.max(ahora, golpe(siguiente[i] - cada / 2)) end
   end
-  ritmo.raro = 0
-  ritmo.n = ritmo.n + 1
-  ritmo.f[resto(ritmo.n, 8) + 1] = fase
-  ritmo.fase = fase
-  for i = 1, 8 do if ritmo.f[i] and ritmo.f[i] > ritmo.fase then ritmo.fase = ritmo.f[i] end end
-  ritmo.t = ahora
 end
 function marca_cancion()
   local ahora, pos = hora(), valor("Cancion")
@@ -1241,14 +1230,14 @@ end
 
 function remote_process_midi(ev)
   local a, b, c = ev[1], ev[2], ev[3] or 0
-  if ev.port and ev.port > 1 or a == 240 or a == 191 or a == 239 then         -- cable virtual: solo interesa el reloj
+  if ev.port and ev.port > 1 or a == 240 or a == 191 or a == 239 or a == 238 then         -- cable virtual: solo interesa el reloj
     if a == 240 and b == 125 and ev[4] == 81 or a == 191 and b == 81 then repite(ev) end
     if a == 239 then tic(b + c * 128); repite(ev) end   -- tic con la hora
-    if a == 191 and b == 88 then pulso(ev, c) end
+    if a == 238 then hora_p = b + c * 128 end
+    if a == 191 and b == 88 then pulso(c) end
     if a == 240 and b == 125 and ev[4] == 83 and activo("PRESET") then    -- preset elegido en la ventana del VST
       visto[texto("Pista")] = math.min(127, ev[5]); sucio = true
     end
-    if a == 240 and b == 125 and ev[4] == 88 then pulso(ev, ev[5]) end
     if a == 240 and b == 125 and ev[4] == 89 then ritmo = {} end   -- cancion parada
     if a == 240 and b == 125 and ev[4] == 87 and not adelanto_puesto then adelanto = ev[5] * 5 - 100; adelanto_puesto = true end   -- ajuste guardado
     if a == 240 and b == 125 and ev[4] == 86 and not estilo then estilo = math.max(1, math.min(4, ev[5])); sucio = true end   -- luces guardadas

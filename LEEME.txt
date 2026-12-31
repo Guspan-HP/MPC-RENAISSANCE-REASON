@@ -54,7 +54,7 @@ En Reason: Settings > Sync > MIDI Clock Sync Out > Sync Output Port, marca
 HP STUDIO (puedes tener varios). En Options > Sync, activa Send MIDI Clock.
 Deja marcadas las opciones Send Song Position Pointer y Send Stop/Continue.
 Ajuste fino: mientras un pad repite, DATA + adelanta los golpes y DATA - los
-atrasa, de 5 en 5 ms. Viene en 20 y se recuerda. Pone (RELOJ) si llega el
+atrasa, de 5 en 5 ms. Viene en 25 y se recuerda. Pone (RELOJ) si llega el
 MIDI Clock.
 
 SI LOS PADS TOCAN NOTAS DESORDENADAS O NO CAMBIA EL BANCO

@@ -49,7 +49,7 @@ Use the **Akai MPC Renaissance** as a full **Reason** controller, without Akai's
 | Input 2 (clock) | `HP STUDIO` (required for NOTE REPEAT) |
 | Output | `HP STUDIO` |
 
-4. **NOTE REPEAT locked to the grid.** In Reason, open **Settings > Sync** and tick `HP STUDIO` under **Sync Output Port**. Then turn on **Options > Sync > Send MIDI Clock**. While a pad is repeating, **DATA +** plays the hits earlier and **DATA -** later, in 5 ms steps. The setting starts at 20 ms and is saved.
+4. **NOTE REPEAT locked to the grid.** In Reason, open **Settings > Sync** and tick `HP STUDIO` under **Sync Output Port**. Then turn on **Options > Sync > Send MIDI Clock**. While a pad is repeating, **DATA +** plays the hits earlier and **DATA -** later, in 5 ms steps. The setting starts at 25 ms and is saved.
 
 The Spanish and English versions share the same folders on your PC: the last one you install is the one that runs.
 

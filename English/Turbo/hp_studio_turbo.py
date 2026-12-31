@@ -424,22 +424,28 @@ class Oyente:
 
 
 class Compas:
-    """Cuenta el MIDI Clock que Reason manda por el cable (24 por negra) y avisa al empezar cada negra."""
+    """Sigue el MIDI Clock que Reason manda por el cable (24 avisos por negra).
+    Cada aviso baila unos ms y los del arranque llegan pronto: se usa la media de los ultimos."""
     def __init__(self, reloj):
-        self.reloj, self.n, self.corre = reloj, 0, False
+        self.reloj, self.n, self.corre, self.v, self.van = reloj, 0, False, [], 0
 
     def recibe(self, b):
         if b[0] == 0xF8:
             if self.corre:
-                if self.n % 24 == 0:
-                    self.reloj.pulso = time.perf_counter()
+                self.v.append((self.n, time.perf_counter()))
                 self.n += 1
+                self.van += 1
+                if self.van == 12:                         # los primeros avisos tras arrancar ya no cuentan
+                    self.v = self.v[6:]
+                self.v = self.v[-24:]
+                if self.van < 4 or self.van % 3 == 0:      # (momento medio, posicion media en 1/48 de negra)
+                    self.reloj.pulso = (sum(t for _, t in self.v) / len(self.v), (self.v[0][0] + self.v[-1][0]) % 48)
         elif b[0] == 0xFA:                                 # desde el principio
-            self.n, self.corre = 0, True
+            self.n, self.corre, self.v, self.van = 0, True, [], 0
         elif b[0] == 0xF2 and len(b) > 2:                  # posicion, en semicorcheas
-            self.n = (b[1] + b[2] * 128) * 6
+            self.n, self.v, self.van = (b[1] + b[2] * 128) * 6, [], 0
         elif b[0] == 0xFB:
-            self.corre = True
+            self.corre, self.v, self.van = True, [], 0
         elif b[0] == 0xFC:
             self.corre, self.reloj.pulso, self.reloj.para = False, None, True
         self.reloj.vivo = self.corre
@@ -461,7 +467,7 @@ class Reloj(threading.Thread):
 
     def run(self):
         while not self.fin:
-            if self.para or self.pulso is not None:        # la negra del MIDI Clock, con los ms que lleva de retraso
+            if self.para or self.pulso is not None:        # MIDI Clock: a que hora se paso por que punto de la negra
                 t, self.pulso = self.pulso, None
                 para, self.para = self.para, False
                 try:
@@ -469,7 +475,9 @@ class Reloj(threading.Thread):
                         self.sal.send_message([0xF0, 0x7D, 0x48, 0x59, 0xF7])
                     if t is not None:
                         self.tic()
-                        self.sal.send_message([0xBF, 0x58, min(127, int((time.perf_counter() - t) * 1000))])
+                        ms = int(t[0] * 1000) & 0x3FFF
+                        self.sal.send_message([0xEE, ms & 0x7F, ms >> 7])
+                        self.sal.send_message([0xBF, 0x58, t[1]])
                 except Exception:
                     pass
             if self.pagina is not None:                    # pagina del aparato MIDI de esta pista
